@@ -10,8 +10,8 @@ export const keywordSchema = z
     "Keyword contains invalid characters",
   );
 
-export const kanaTypeSchema = z.enum(["hiragana", "katakana", "all"], {
-  message: "Type must be hiragana, katakana, or all",
+export const kanaTypeSchema = z.enum(["hiragana", "katakana", "all", "pairs"], {
+  message: "Type must be hiragana, katakana, all, or pairs",
 });
 
 export const levelSchema = z.enum(["N5", "N4", "N3", "N2", "N1"], {
@@ -38,9 +38,11 @@ export function validateKeyword(keyword: string | null): string {
   return keywordSchema.parse(keyword);
 }
 
-export function validateKanaType(type: string | null): string {
+export function validateKanaType(
+  type: string | null,
+): z.infer<typeof kanaTypeSchema> | null {
   if (!type) {
-    return "all";
+    return null;
   }
   return kanaTypeSchema.parse(type);
 }
