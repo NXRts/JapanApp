@@ -214,7 +214,7 @@ export const KATAKANA_DAKUON: KanaItem[] = [
   { char: "ダ", romaji: "da" },
   { char: "ヂ", romaji: "dji" },
   { char: "ヅ", romaji: "dzu" },
-  { char: "デ", romaji: "do" },
+  { char: "デ", romaji: "de" },
   { char: "ド", romaji: "do" },
   { char: "バ", romaji: "ba" },
   { char: "ビ", romaji: "bi" },

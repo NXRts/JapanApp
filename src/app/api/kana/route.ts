@@ -119,6 +119,7 @@ export async function GET(request: NextRequest) {
     } else if (validatedType === "all") {
       data = [...HIRAGANA, ...KATAKANA];
     } else {
+      // Default when no ?type= is specified or ?type=pairs
       data = { hiragana: HIRAGANA, katakana: KATAKANA };
     }
 

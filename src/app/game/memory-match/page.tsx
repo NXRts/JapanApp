@@ -1,12 +1,21 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import styled from "styled-components";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { toRomaji } from "wanakana";
 import { useProgress } from "@/context/ProgressContext";
 import { useDeviceMode } from "@/context/DeviceModeContext";
+import { HIRAGANA_GRID, KATAKANA_GRID, KanaItem } from "@/data/kana";
 import Link from "next/link";
+
+const FALLBACK_HIRAGANA = HIRAGANA_GRID.filter(
+  (item): item is KanaItem => item !== null,
+).map((item) => item.char);
+
+const FALLBACK_KATAKANA = KATAKANA_GRID.filter(
+  (item): item is KanaItem => item !== null,
+).map((item) => item.char);
 
 const Container = styled.div`
   display: flex;
@@ -190,27 +199,46 @@ const StatsRow = styled.div`
 
 const CardsGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
+  inline-size: 100%;
 
   @media (max-width: 600px) {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.4rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
   }
 `;
 
-const CardContainer = styled.div<{ $isFlipped: boolean; $isMatched: boolean }>`
+const CardContainer = styled.button<{
+  $isFlipped: boolean;
+  $isMatched: boolean;
+}>`
+  position: relative;
+  display: block;
+  inline-size: 100%;
   aspect-ratio: 1 / 1;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 16px;
   perspective: 1000px;
   cursor: ${({ $isMatched }) => ($isMatched ? "default" : "pointer")};
   opacity: ${({ $isMatched }) => ($isMatched ? 0.5 : 1)};
   transition: opacity 0.3s ease;
+
+  &:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 600px) {
+    border-radius: 8px;
+  }
 `;
 
 const CardInner = styled.div<{ $isFlipped: boolean }>`
-  width: 100%;
-  height: 100%;
-  position: relative;
+  position: absolute;
+  inset: 0;
   transition: transform 0.6s;
   transform-style: preserve-3d;
   transform: ${({ $isFlipped }) =>
@@ -219,9 +247,9 @@ const CardInner = styled.div<{ $isFlipped: boolean }>`
 
 const CardFace = styled.div`
   position: absolute;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   border-radius: 16px;
   display: flex;
   align-items: center;
@@ -334,6 +362,7 @@ export default function MemoryMatchPage() {
 
   const PAIRS_COUNT = isMobileView ? 4 : 8;
   const MAX_MOVES = isMobileView ? 15 : 30;
+  const requestIdRef = useRef(0);
 
   const shuffleArray = <T,>(array: T[]): T[] => {
     const newArray = [...array];
@@ -344,35 +373,32 @@ export default function MemoryMatchPage() {
     return newArray;
   };
 
-  const generateGame = useCallback(async () => {
-    setIsLoading(true);
-    setIsRefreshing(true);
-
-    try {
-      const res = await fetch("/api/kana");
-      const data: { hiragana: string[]; katakana: string[] } = await res.json();
-
-      const { hiragana, katakana } = data;
-      const totalAvailable = Math.min(hiragana.length, katakana.length);
-
+  const buildDeck = useCallback(
+    (hiraganaList: string[], katakanaList: string[]) => {
+      const totalAvailable = Math.min(
+        hiraganaList.length,
+        katakanaList.length,
+      );
       const indices = Array.from({ length: totalAvailable }, (_, i) => i);
       const shuffledIndices = shuffleArray(indices).slice(0, PAIRS_COUNT);
 
       const newCards: Card[] = [];
       shuffledIndices.forEach((dictIndex, i) => {
+        const hChar = hiraganaList[dictIndex];
+        const kChar = katakanaList[dictIndex];
         newCards.push({
-          id: `h-${i}`,
-          char: hiragana[dictIndex],
-          romaji: toRomaji(hiragana[dictIndex]),
+          id: `h-${dictIndex}-${i}`,
+          char: hChar,
+          romaji: toRomaji(hChar),
           type: "hiragana",
           pairId: dictIndex,
           isFlipped: false,
           isMatched: false,
         });
         newCards.push({
-          id: `k-${i}`,
-          char: katakana[dictIndex],
-          romaji: toRomaji(katakana[dictIndex]),
+          id: `k-${dictIndex}-${i}`,
+          char: kChar,
+          romaji: toRomaji(kChar),
           type: "katakana",
           pairId: dictIndex,
           isFlipped: false,
@@ -380,25 +406,58 @@ export default function MemoryMatchPage() {
         });
       });
 
-      setCards(shuffleArray(newCards));
-      setFlippedIndices([]);
-      setMoves(0);
-      setMatches(0);
-      setLives(5);
-      setGameStatus("playing");
+      return shuffleArray(newCards);
+    },
+    [PAIRS_COUNT],
+  );
 
-      setTimeout(() => setIsRefreshing(false), 600);
+  const generateGame = useCallback(async () => {
+    const currentRequestId = ++requestIdRef.current;
+    setIsLoading(true);
+    setIsRefreshing(true);
+
+    let hiragana = FALLBACK_HIRAGANA;
+    let katakana = FALLBACK_KATAKANA;
+
+    try {
+      const res = await fetch("/api/kana?type=pairs");
+      if (res.ok) {
+        const data = await res.json();
+        if (
+          data &&
+          !Array.isArray(data) &&
+          Array.isArray(data.hiragana) &&
+          Array.isArray(data.katakana) &&
+          data.hiragana.length > 0 &&
+          data.katakana.length > 0
+        ) {
+          hiragana = data.hiragana;
+          katakana = data.katakana;
+        }
+      }
     } catch (error) {
-      console.error("Failed to fetch kana for Memory Match", error);
-      setIsRefreshing(false);
+      console.warn(
+        "Falling back to local kana dataset for Memory Match:",
+        error,
+      );
     } finally {
-      setIsLoading(false);
+      if (currentRequestId === requestIdRef.current) {
+        setCards(buildDeck(hiragana, katakana));
+        setFlippedIndices([]);
+        setMoves(0);
+        setMatches(0);
+        setLives(5);
+        setGameStatus("playing");
+        setIsLoading(false);
+        setTimeout(() => setIsRefreshing(false), 600);
+      }
     }
-  }, [PAIRS_COUNT]);
+  }, [buildDeck]);
 
   useEffect(() => {
+    if (!isMounted) return;
     generateGame();
-  }, [generateGame]);
+  }, [isMounted, generateGame]);
 
   const { addExp, recordCharacterActivity } = useProgress();
 
@@ -406,6 +465,7 @@ export default function MemoryMatchPage() {
     if (
       gameStatus !== "playing" ||
       flippedIndices.length >= 2 ||
+      !cards[index] ||
       cards[index].isFlipped ||
       cards[index].isMatched
     ) {
@@ -415,11 +475,11 @@ export default function MemoryMatchPage() {
     const newFlippedIndices = [...flippedIndices, index];
     setFlippedIndices(newFlippedIndices);
 
-    setCards((prev) => {
-      const copy = [...prev];
-      copy[index].isFlipped = true;
-      return copy;
-    });
+    setCards((prev) =>
+      prev.map((card, idx) =>
+        idx === index ? { ...card, isFlipped: true } : card,
+      ),
+    );
 
     if (newFlippedIndices.length === 2) {
       const newMoves = moves + 1;
@@ -439,44 +499,42 @@ export default function MemoryMatchPage() {
           recordCharacterActivity(firstCard.char, "game", true);
           recordCharacterActivity(secondCard.char, "game", true);
         }
+        const nextMatches = matches + 1;
         setTimeout(() => {
-          setCards((prev) => {
-            const copy = [...prev];
-            copy[firstIndex].isMatched = true;
-            copy[secondIndex].isMatched = true;
-            return copy;
-          });
+          setCards((prev) =>
+            prev.map((card, idx) =>
+              idx === firstIndex || idx === secondIndex
+                ? { ...card, isMatched: true }
+                : card,
+            ),
+          );
 
-          setMatches((m) => {
-            const newMatches = m + 1;
-            if (newMatches === PAIRS_COUNT) {
-              setGameStatus("won");
-              addExp(isMobileView ? 60 : 120);
-            } else if (showRomaji && newMoves >= MAX_MOVES) {
-              setGameStatus("lost");
-            }
-            return newMatches;
-          });
+          setMatches(nextMatches);
+          if (nextMatches === PAIRS_COUNT) {
+            setGameStatus("won");
+            addExp(isMobileView ? 60 : 120);
+          } else if (showRomaji && newMoves >= MAX_MOVES) {
+            setGameStatus("lost");
+          }
           setFlippedIndices([]);
         }, 600);
       } else {
+        const nextLives = lives - 1;
         setTimeout(() => {
-          setCards((prev) => {
-            const copy = [...prev];
-            copy[firstIndex].isFlipped = false;
-            copy[secondIndex].isFlipped = false;
-            return copy;
-          });
+          setCards((prev) =>
+            prev.map((card, idx) =>
+              idx === firstIndex || idx === secondIndex
+                ? { ...card, isFlipped: false }
+                : card,
+            ),
+          );
           setFlippedIndices([]);
 
           if (isMobileView) {
-            setLives((prev) => {
-              const next = prev - 1;
-              if (next <= 0) {
-                setGameStatus("lost");
-              }
-              return next;
-            });
+            setLives(nextLives);
+            if (nextLives <= 0) {
+              setGameStatus("lost");
+            }
           } else if (showRomaji && newMoves >= MAX_MOVES) {
             setGameStatus("lost");
           }
@@ -508,7 +566,28 @@ export default function MemoryMatchPage() {
                 $percent={matches > 0 ? (matches / PAIRS_COUNT) * 100 : 0}
               />
             </LessonProgressBarContainer>
-            <LessonHearts>❤️ {lives}</LessonHearts>
+            <LessonHearts>
+              ❤️ {lives}
+              <RefreshButton
+                type="button"
+                $isRefreshing={isRefreshing}
+                onClick={generateGame}
+                title="Acak Ulang Kartu"
+                style={{ marginLeft: "0.25rem" }}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+              </RefreshButton>
+            </LessonHearts>
           </LessonHeader>
         ) : (
           <Header>
@@ -622,7 +701,7 @@ export default function MemoryMatchPage() {
                     cursor: moves > 0 ? "not-allowed" : "pointer",
                   }}
                 >
-                  Show Romaji letters (Max 30 moves limit)
+                  Show Romaji letters (Max {MAX_MOVES} moves limit)
                 </label>
               </div>
               <StatsRow>
@@ -630,7 +709,10 @@ export default function MemoryMatchPage() {
                   Moves:{" "}
                   <span
                     style={{
-                      color: showRomaji && moves >= 25 ? "#ef4444" : "#f59e0b",
+                      color:
+                        showRomaji && moves >= Math.max(1, MAX_MOVES - 5)
+                          ? "#ef4444"
+                          : "#f59e0b",
                     }}
                   >
                     {moves}
@@ -649,6 +731,13 @@ export default function MemoryMatchPage() {
                 {cards.map((card, index) => (
                   <CardContainer
                     key={card.id}
+                    type="button"
+                    aria-label={
+                      card.isFlipped || card.isMatched
+                        ? `Kartu ${card.char}`
+                        : `Kartu tertutup ${index + 1}`
+                    }
+                    disabled={card.isMatched}
                     $isFlipped={card.isFlipped}
                     $isMatched={card.isMatched}
                     onClick={() => handleCardClick(index)}
