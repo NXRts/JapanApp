@@ -6,6 +6,13 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import {
+  BoltSvg,
+  GemSvg,
+  GiftBoxSvg,
+  StreakFireSvg,
+} from "@/components/icons/GamificationIcons";
 import { GAME_CATALOG, GameItem } from "@/data/gameData";
 import { useProgress } from "@/context/ProgressContext";
 
@@ -977,7 +984,7 @@ function RenderGameIcon({ type }: { type: GameItem["iconType"] }) {
         </svg>
       );
     default:
-      return <span>🎮</span>;
+      return <EmojiSvg symbol="🎮" size={24} />;
   }
 }
 
@@ -1071,7 +1078,8 @@ export default function GamesHubPage() {
         {/* HERO HEADER */}
         <HeroHeader>
           <HeroBadge>
-            <span>🎮 Pusat Mini-Game & Latihan Interaktif</span>
+            <EmojiSvg symbol="🎮" size={16} />
+            <span>Pusat Mini-Game &amp; Latihan Interaktif</span>
           </HeroBadge>
           <Title>
             Games Hub
@@ -1087,12 +1095,24 @@ export default function GamesHubPage() {
         {/* PROGRESS BANNER */}
         <ProgressBanner>
           <ProgressInfo>
-            <ProgressIconBadge>⚡</ProgressIconBadge>
+            <ProgressIconBadge>
+              <BoltSvg size={26} />
+            </ProgressIconBadge>
             <ProgressTextGroup>
               <div className="head">
                 Level {userLevel} Pembelajar
-                <span className="stat-pill">🔥 {userStreak} Hari Streak</span>
-                <span className="stat-pill">💎 {userExp} XP</span>
+                <span
+                  className="stat-pill"
+                  style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
+                >
+                  <StreakFireSvg size={14} /> {userStreak} Hari Streak
+                </span>
+                <span
+                  className="stat-pill"
+                  style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
+                >
+                  <GemSvg size={14} /> {userExp} XP
+                </span>
               </div>
               <div className="desc">
                 Bermain game 5 menit sehari dapat melipatgandakan retensi memori
@@ -1101,7 +1121,8 @@ export default function GamesHubPage() {
             </ProgressTextGroup>
           </ProgressInfo>
           <ResumeBtn onClick={() => router.push("/game/speed-typing")}>
-            🚀 Mainkan Speed Typing
+            <EmojiSvg symbol="🚀" size={18} color="#ffffff" /> Mainkan Speed
+            Typing
           </ResumeBtn>
         </ProgressBanner>
 
@@ -1144,43 +1165,43 @@ export default function GamesHubPage() {
               $active={activeTab === "all"}
               onClick={() => setActiveTab("all")}
             >
-              🎮 Semua ({GAME_CATALOG.length})
+              <EmojiSvg symbol="🎮" size={16} /> Semua ({GAME_CATALOG.length})
             </CategoryTabBtn>
             <CategoryTabBtn
               $active={activeTab === "reflex"}
               onClick={() => setActiveTab("reflex")}
             >
-              ⚡ Refleks
+              <BoltSvg size={16} /> Refleks
             </CategoryTabBtn>
             <CategoryTabBtn
               $active={activeTab === "puzzle"}
               onClick={() => setActiveTab("puzzle")}
             >
-              🧩 Puzzle & Memori
+              <EmojiSvg symbol="🧩" size={16} /> Puzzle &amp; Memori
             </CategoryTabBtn>
             <CategoryTabBtn
               $active={activeTab === "grammar"}
               onClick={() => setActiveTab("grammar")}
             >
-              ⛩️ Tata Bahasa
+              <EmojiSvg symbol="⛩️" size={16} /> Tata Bahasa
             </CategoryTabBtn>
             <CategoryTabBtn
               $active={activeTab === "drill"}
               onClick={() => setActiveTab("drill")}
             >
-              📖 Konjugasi
+              <EmojiSvg symbol="📖" size={16} /> Konjugasi
             </CategoryTabBtn>
             <CategoryTabBtn
               $active={activeTab === "quiz"}
               onClick={() => setActiveTab("quiz")}
             >
-              🎯 Kuis & Tantangan
+              <EmojiSvg symbol="🎯" size={16} /> Kuis &amp; Tantangan
             </CategoryTabBtn>
             <CategoryTabBtn
               $active={activeTab === "favorites"}
               onClick={() => setActiveTab("favorites")}
             >
-              ⭐ Favorit ({bookmarks.length})
+              <EmojiSvg symbol="⭐" size={16} /> Favorit ({bookmarks.length})
             </CategoryTabBtn>
           </CategoryTabs>
         </ControlsSection>
@@ -1188,7 +1209,9 @@ export default function GamesHubPage() {
         {/* GAMES GRID */}
         {filteredGames.length === 0 ? (
           <EmptyState>
-            <div className="icon">🎮</div>
+            <div className="icon">
+              <EmojiSvg symbol="🎮" size={44} />
+            </div>
             <div className="head">Game Tidak Ditemukan</div>
             <p>
               Tidak ada game yang cocok dengan pencarian atau filter yang Anda
@@ -1229,7 +1252,11 @@ export default function GamesHubPage() {
                               : "Simpan ke Favorit"
                           }
                         >
-                          {isBookmarked ? "★" : "☆"}
+                          <EmojiSvg
+                            symbol={isBookmarked ? "★" : "☆"}
+                            size={18}
+                            color={isBookmarked ? "#f59e0b" : undefined}
+                          />
                         </BookmarkBtn>
                       </BadgeRow>
                     </CardHeaderRow>
@@ -1244,9 +1271,15 @@ export default function GamesHubPage() {
                     <CardDescription>{item.description}</CardDescription>
 
                     <CardMetaRow>
-                      <span>⏱️ {item.duration}</span>
-                      <span>🎁 +{item.xpReward} XP</span>
-                      <span>🎯 {item.skillFocus}</span>
+                      <span>
+                        <EmojiSvg symbol="⏱️" size={14} /> {item.duration}
+                      </span>
+                      <span>
+                        <GiftBoxSvg size={14} /> +{item.xpReward} XP
+                      </span>
+                      <span>
+                        <EmojiSvg symbol="🎯" size={14} /> {item.skillFocus}
+                      </span>
                     </CardMetaRow>
                   </div>
 
@@ -1266,8 +1299,11 @@ export default function GamesHubPage() {
                     </ActionLinkBtn>
 
                     {item.howToPlayPreview && (
-                      <PreviewBtn onClick={() => setPreviewItem(item)}>
-                        👁️ Cara Main
+                      <PreviewBtn
+                        onClick={() => setPreviewItem(item)}
+                        style={{ display: "inline-flex", alignItems: "center", gap: 5 }}
+                      >
+                        <EmojiSvg symbol="👁️" size={15} /> Cara Main
                       </PreviewBtn>
                     )}
                   </CardFooterRow>
@@ -1283,17 +1319,23 @@ export default function GamesHubPage() {
         <ModalOverlay onClick={() => setPreviewItem(null)}>
           <ModalCard onClick={(e) => e.stopPropagation()}>
             <CloseModalBtn onClick={() => setPreviewItem(null)}>
-              ✕
+              <EmojiSvg symbol="✕" size={20} />
             </CloseModalBtn>
             <ModalTitle>
-              <span>🎮</span> {previewItem.howToPlayPreview.summaryTitle}
+              <EmojiSvg symbol="🎮" size={24} />{" "}
+              {previewItem.howToPlayPreview.summaryTitle}
             </ModalTitle>
             {previewItem.howToPlayPreview.points.map((pt, idx) => (
               <PreviewPoint key={idx}>
                 <div className="point-title">{pt.title}</div>
                 <div className="point-desc">{pt.desc}</div>
                 {pt.example && (
-                  <div className="point-example">💡 Contoh: {pt.example}</div>
+                  <div
+                    className="point-example"
+                    style={{ display: "flex", alignItems: "center", gap: 6 }}
+                  >
+                    <EmojiSvg symbol="💡" size={15} /> Contoh: {pt.example}
+                  </div>
                 )}
               </PreviewPoint>
             ))}

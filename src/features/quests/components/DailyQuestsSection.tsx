@@ -4,6 +4,14 @@ import React from "react";
 import styled from "styled-components";
 import Link from "next/link";
 import { CheckIcon } from "@/components/common/CheckIcon";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import {
+  BoltSvg,
+  FoxMascotSvg,
+  GemSvg,
+  GiftBoxSvg,
+  StreakFireSvg,
+} from "@/components/icons/GamificationIcons";
 
 const SectionCard = styled.div`
   background: var(--surface);
@@ -236,9 +244,13 @@ const QuestGoBtn = styled(Link)`
 
   .hover-text {
     display: none;
+    align-items: center;
+    gap: 4px;
   }
   .default-text {
-    display: inline;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
   }
 
   &:hover {
@@ -252,7 +264,7 @@ const QuestGoBtn = styled(Link)`
       display: none;
     }
     .hover-text {
-      display: inline-block;
+      display: inline-flex;
       font-size: 0.88rem;
       letter-spacing: 0.05em;
     }
@@ -392,8 +404,13 @@ export const DailyQuestsSection: React.FC<DailyQuestsSectionProps> = ({
   return (
     <SectionCard>
       <SectionHeader>
-        <SectionTitle>⚡ Misi Harian</SectionTitle>
-        <TimeTag>🕒 {hoursLeftToday} JAM SISA</TimeTag>
+        <SectionTitle>
+          <BoltSvg size={22} /> Misi Harian
+        </SectionTitle>
+        <TimeTag>
+          <EmojiSvg symbol="🕒" size={14} color="#f59e0b" /> {hoursLeftToday} JAM
+          SISA
+        </TimeTag>
       </SectionHeader>
 
       <QuestStack>
@@ -401,7 +418,9 @@ export const DailyQuestsSection: React.FC<DailyQuestsSectionProps> = ({
           const isClaimed = q.isCompleted && claimedQuests.includes(q.id);
           return (
             <QuestRow key={q.id}>
-              <QuestIconBox>{q.icon}</QuestIconBox>
+              <QuestIconBox>
+                <EmojiSvg symbol={q.icon} size={30} color={q.color} />
+              </QuestIconBox>
               <QuestDetail>
                 <QuestTitleText>{q.title}</QuestTitleText>
                 <QuestTrackOuter>
@@ -414,8 +433,8 @@ export const DailyQuestsSection: React.FC<DailyQuestsSectionProps> = ({
 
               <ActionWrapper>
                 {q.isCompleted && !isClaimed ? (
-                  <ClaimBtn onClick={() => onClaim(q.id, q.rewardGems)}>
-                    Klaim +{q.rewardGems} 💎
+                  <ClaimBtn onClick={() => onClaim(q.id, q.rewardGems)} style={{ gap: 4 }}>
+                    Klaim +{q.rewardGems} <GemSvg size={15} />
                   </ClaimBtn>
                 ) : isClaimed ? (
                   <ClaimBtn $claimed disabled>
@@ -423,8 +442,12 @@ export const DailyQuestsSection: React.FC<DailyQuestsSectionProps> = ({
                   </ClaimBtn>
                 ) : (
                   <QuestGoBtn href={q.actionUrl || "/lessons"}>
-                    <span className="default-text">🎁 +{q.rewardGems} 💎</span>
-                    <span className="hover-text">GO 🚀</span>
+                    <span className="default-text">
+                      <GiftBoxSvg size={16} /> +{q.rewardGems} <GemSvg size={15} />
+                    </span>
+                    <span className="hover-text">
+                      GO <EmojiSvg symbol="🚀" size={14} color="#ffffff" />
+                    </span>
                   </QuestGoBtn>
                 )}
               </ActionWrapper>
@@ -438,10 +461,10 @@ export const DailyQuestsSection: React.FC<DailyQuestsSectionProps> = ({
         <FriendsLeftFlex>
           <FriendsAvatarsBox>
             <AvatarCircle $left={0} $bg="#0284c7">
-              🦊
+              <FoxMascotSvg size={24} />
             </AvatarCircle>
             <AvatarCircle $left={24} $bg="#eab308">
-              🐼
+              <EmojiSvg symbol="🐼" size={22} color="#1e293b" />
             </AvatarCircle>
           </FriendsAvatarsBox>
           <FriendsTextGroup>
@@ -449,7 +472,9 @@ export const DailyQuestsSection: React.FC<DailyQuestsSectionProps> = ({
             <FriendsSub>Progres Bersama: 8 / 10 Selesai</FriendsSub>
           </FriendsTextGroup>
         </FriendsLeftFlex>
-        <FriendsRewardBadge>+100 💎 & Boost 2X EXP 🔥</FriendsRewardBadge>
+        <FriendsRewardBadge>
+          +100 <GemSvg size={16} /> &amp; Boost 2X EXP <StreakFireSvg size={16} />
+        </FriendsRewardBadge>
       </FriendsQuestBanner>
     </SectionCard>
   );

@@ -3,6 +3,8 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import styled from "styled-components";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { HeartSvg } from "@/components/icons/GamificationIcons";
 import { toRomaji } from "wanakana";
 import { useProgress } from "@/context/ProgressContext";
 import { useDeviceMode } from "@/context/DeviceModeContext";
@@ -559,7 +561,7 @@ export default function MemoryMatchPage() {
         {isMobileView ? (
           <LessonHeader>
             <CloseLessonBtn href="/game" title="Tutup Sesi">
-              ✕
+              <EmojiSvg symbol="✕" size={20} />
             </CloseLessonBtn>
             <LessonProgressBarContainer>
               <LessonProgressBarFill
@@ -567,7 +569,7 @@ export default function MemoryMatchPage() {
               />
             </LessonProgressBarContainer>
             <LessonHearts>
-              ❤️ {lives}
+              <HeartSvg size={18} /> {lives}
               <RefreshButton
                 type="button"
                 $isRefreshing={isRefreshing}
@@ -632,9 +634,20 @@ export default function MemoryMatchPage() {
                   fontSize: "2.5rem",
                   marginBottom: "1rem",
                   color: gameStatus === "won" ? "#f59e0b" : "#ef4444",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.5rem",
                 }}
               >
-                {gameStatus === "won" ? "You Won! 🎉" : "Game Over! 😢"}
+                {gameStatus === "won" ? (
+                  <>
+                    You Won! <EmojiSvg symbol="🎉" size={34} />
+                  </>
+                ) : (
+                  <>
+                    Game Over! <EmojiSvg symbol="😢" size={34} />
+                  </>
+                )}
               </h2>
               <p
                 style={{
@@ -664,7 +677,8 @@ export default function MemoryMatchPage() {
                     boxShadow: "0 4px 12px rgba(245, 158, 11, 0.1)",
                   }}
                 >
-                  ⭐ +{isMobileView ? 60 : 120} EXP Gained
+                  <EmojiSvg symbol="⭐" size={20} /> +{isMobileView ? 60 : 120}{" "}
+                  EXP Gained
                 </div>
               )}
               <br />

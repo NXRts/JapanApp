@@ -1,6 +1,13 @@
 "use client";
 
 import { JapanAppLogoIcon } from "@/components/common/JapanAppLogoIcon";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import {
+  CountryFlagSvg,
+  GemSvg,
+  HeartSvg,
+  StreakFireSvg,
+} from "@/components/icons/GamificationIcons";
 import { FloatingDock } from "@/components/mobile/FloatingDock";
 import { useDeviceMode } from "@/context/DeviceModeContext";
 import { useNotifications } from "@/context/NotificationContext";
@@ -2201,18 +2208,7 @@ export function Navbar() {
 
             <SidebarNavItem href="/profile" $active={pathname === "/profile"}>
               {progress.profile?.avatar ? (
-                <span
-                  style={{
-                    fontSize: "1.25rem",
-                    width: "20px",
-                    height: "20px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  {progress.profile.avatar}
-                </span>
+                <EmojiSvg symbol={progress.profile.avatar} size={20} />
               ) : (
                 <ProfileIcon />
               )}
@@ -2278,7 +2274,7 @@ export function Navbar() {
                   onClick={() => setIsLainnyaOpen(false)}
                 >
                   <PopoverItem style={{ color: "#8b5cf6" }}>
-                    <span>🚧</span> Development Labs
+                    <EmojiSvg symbol="🚧" size={18} color="#8b5cf6" /> Development Labs
                   </PopoverItem>
                 </Link>
 
@@ -2384,7 +2380,7 @@ export function Navbar() {
                 href="/"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                🇯🇵 <span>JapanApp</span>
+                <JapanAppLogoIcon size={24} /> <span>JapanApp</span>
               </MobileHeaderLogo>
 
               <AppTopRightGroup ref={notificationsRef}>
@@ -2565,9 +2561,7 @@ export function Navbar() {
 
                   <UserBtn href="/profile" title="Profile">
                     {progress.profile?.avatar ? (
-                      <span style={{ fontSize: "1.2rem", lineHeight: 1 }}>
-                        {progress.profile.avatar}
-                      </span>
+                      <EmojiSvg symbol={progress.profile.avatar} size={20} />
                     ) : (
                       <UserIcon size={20} />
                     )}
@@ -2594,7 +2588,7 @@ export function Navbar() {
           ) : (
             <>
               <Logo href="/landing" onClick={() => setIsMobileMenuOpen(false)}>
-                🇯🇵 <span>JapanApp</span>
+                <JapanAppLogoIcon size={26} /> <span>JapanApp</span>
               </Logo>
 
               <NavList>
@@ -2728,7 +2722,8 @@ export function Navbar() {
                       $isDev={true}
                       suppressHydrationWarning
                     >
-                      🚧 Development Labs
+                      <EmojiSvg symbol="🚧" size={16} style={{ marginRight: 6 }} />
+                      Development Labs
                     </DropdownItem>
                     <DropdownItem href="/about" $active={pathname === "/about"}>
                       About
@@ -2786,9 +2781,7 @@ export function Navbar() {
                     $hideOnMobile={deviceMode === "pc"}
                   >
                     {progress.profile?.avatar ? (
-                      <span style={{ fontSize: "1.3rem", lineHeight: 1 }}>
-                        {progress.profile.avatar}
-                      </span>
+                      <EmojiSvg symbol={progress.profile.avatar} size={22} />
                     ) : (
                       <UserIcon size={22} />
                     )}
@@ -2836,7 +2829,7 @@ export function Navbar() {
               onClick={() => setActiveStatModal("course")}
               title="Pilih Tingkat JLPT"
             >
-              🇯🇵 <span>JP</span>
+              <CountryFlagSvg country="JP" size={18} /> <span>JP</span>
             </MobileFlagBox>
             <MobileStatPill
               $color="#f59e0b"
@@ -2844,7 +2837,7 @@ export function Navbar() {
               title="Streak Hari Ini"
               onClick={() => setActiveStatModal("streak")}
             >
-              🔥 {streak}
+              <StreakFireSvg size={18} /> {streak}
             </MobileStatPill>
             <MobileStatPill
               $color="#3b82f6"
@@ -2852,7 +2845,7 @@ export function Navbar() {
               title="Buka Toko Permata"
               onClick={() => setActiveStatModal("shop")}
             >
-              💎 {gems}
+              <GemSvg size={17} /> {gems}
             </MobileStatPill>
             <MobileStatPill
               $color="#ef4444"
@@ -2860,7 +2853,8 @@ export function Navbar() {
               title="Nyawa"
               onClick={() => setActiveStatModal("hearts")}
             >
-              ❤️ {isSuper ? "♾️" : hearts}
+              <HeartSvg size={17} />{" "}
+              {isSuper ? <EmojiSvg symbol="♾️" size={16} color="#fbbf24" /> : hearts}
             </MobileStatPill>
           </MobileStatsHeaderBar>
         )}

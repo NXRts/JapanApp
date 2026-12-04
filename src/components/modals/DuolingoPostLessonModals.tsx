@@ -4,6 +4,12 @@ import React, { useState, useEffect, useMemo } from "react";
 import styled, { keyframes } from "styled-components";
 import { useProgress } from "@/context/ProgressContext";
 import { CheckIcon } from "@/components/common/CheckIcon";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import {
+  GiftBoxSvg,
+  StreakFireSvg,
+  TrophyColoredSvg,
+} from "@/components/icons/GamificationIcons";
 import { getDailyQuests } from "@/utils/dailyQuests";
 
 /* ─── Keyframe Animations ────────────────────────────────────────────────── */
@@ -232,7 +238,9 @@ export function StreakCelebrationModal({
   return (
     <Overlay>
       <ModalBox>
-        <FlameBox>🔥</FlameBox>
+        <FlameBox>
+          <StreakFireSvg size={80} />
+        </FlameBox>
         <StreakNumber>{streak}</StreakNumber>
         <StreakLabel>hari beruntun</StreakLabel>
 
@@ -249,7 +257,9 @@ export function StreakCelebrationModal({
             <TrackLineFill $pct={fillPct}>
               <GlowingDot />
             </TrackLineFill>
-            <FlameTipIcon>💧</FlameTipIcon>
+            <FlameTipIcon>
+              <StreakFireSvg size={16} inactive />
+            </FlameTipIcon>
           </TrackLineOuter>
 
           <WarningText>
@@ -381,7 +391,9 @@ export function DailyQuestsUpdateModal({
             const isClaimed = q.isCompleted || claimedQuests.includes(q.id);
             return (
               <QuestProgressCard key={q.id}>
-                <QuestIconWrapper>{q.icon}</QuestIconWrapper>
+                <QuestIconWrapper>
+                  <EmojiSvg symbol={q.icon} size={32} color={q.color} />
+                </QuestIconWrapper>
                 <QuestTextGroup>
                   <QuestCardTitle>{q.title}</QuestCardTitle>
                   <YellowTrackOuter>
@@ -391,8 +403,18 @@ export function DailyQuestsUpdateModal({
                     </YellowTrackText>
                   </YellowTrackOuter>
                 </QuestTextGroup>
-                <ChestEndIcon title={isClaimed ? `Hadiah Diklaim (+${q.rewardGems} 💎)` : "Belum Selesai"}>
-                  {isClaimed ? <CheckIcon size={20} color="#10b981" strokeWidth={3.5} /> : "🎁"}
+                <ChestEndIcon
+                  title={
+                    isClaimed
+                      ? `Hadiah Diklaim (+${q.rewardGems} Permata)`
+                      : "Belum Selesai"
+                  }
+                >
+                  {isClaimed ? (
+                    <CheckIcon size={20} color="#10b981" strokeWidth={3.5} />
+                  ) : (
+                    <GiftBoxSvg size={24} />
+                  )}
                 </ChestEndIcon>
               </QuestProgressCard>
             );
@@ -455,7 +477,9 @@ export function ProgressiveAchievementModal({
     <Overlay>
       <ModalBox $maxWidth="480px">
         <MascotEmblemBox>
-          <GoldenOwlIcon>🦉</GoldenOwlIcon>
+          <GoldenOwlIcon>
+            <TrophyColoredSvg size={84} />
+          </GoldenOwlIcon>
           <BadgeBanner>SULTAN RUNTUNAN</BadgeBanner>
         </MascotEmblemBox>
 

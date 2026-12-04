@@ -1,6 +1,8 @@
 "use client";
 
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { BoltSvg } from "@/components/icons/GamificationIcons";
 import { useDeviceMode } from "@/context/DeviceModeContext";
 import { useProgress } from "@/context/ProgressContext";
 import Link from "next/link";
@@ -320,7 +322,7 @@ export default function GamePage() {
         {isMobileView ? (
           <LessonHeader>
             <CloseLessonBtn href="/game" title="Tutup Sesi">
-              ✕
+              <EmojiSvg symbol="✕" size={20} />
             </CloseLessonBtn>
             <LessonProgressBarContainer>
               <LessonProgressBarFill
@@ -406,7 +408,21 @@ export default function GamePage() {
 
           {isGameOver && (
             <div>
-              <h2>{isMobileView ? "Challenge Completed! 🎉" : "Time's Up!"}</h2>
+              <h2
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.5rem",
+                }}
+              >
+                {isMobileView ? (
+                  <>
+                    Challenge Completed! <EmojiSvg symbol="🎉" size={28} />
+                  </>
+                ) : (
+                  "Time's Up!"
+                )}
+              </h2>
               <KanaDisplay style={{ fontSize: "4rem", margin: "1rem 0" }}>
                 {score}
               </KanaDisplay>
@@ -437,7 +453,7 @@ export default function GamePage() {
                   boxShadow: "0 4px 12px rgba(59, 130, 246, 0.1)",
                 }}
               >
-                ⚡ +{isMobileView ? 40 : score * 4} EXP Gained
+                <BoltSvg size={20} /> +{isMobileView ? 40 : score * 4} EXP Gained
               </div>
               <br />
               <Button onClick={startGame}>Play Again</Button>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styled from "styled-components";
 import { CoffeeIcon } from "./icons/AppIcons";
+import { HeartSvg } from "./icons/GamificationIcons";
 import { JapanAppLogoIcon } from "@/components/common/JapanAppLogoIcon";
 
 const FooterRoot = styled.footer`
@@ -547,8 +548,9 @@ export function Footer() {
         <BottomContent>
           <Copyright>
             &copy; {year} Japan Learning App by{" "}
-            <a href="https://github.com/NXRts">NXRts</a>. Built with ❤️ for
-            learners.
+            <a href="https://github.com/NXRts">NXRts</a>. Built with{" "}
+            <HeartSvg size={15} style={{ margin: "0 2px", verticalAlign: "-2px" }} />{" "}
+            for learners.
           </Copyright>
           <SocialLinks>
             <SocialIcon href="#" aria-label="Instagram">
