@@ -3,6 +3,8 @@
 import { useState, useEffect, useCallback } from "react";
 import styled from "styled-components";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { HeartSvg, TrophyColoredSvg } from "@/components/icons/GamificationIcons";
 import {
   DndContext,
   DragOverlay,
@@ -951,7 +953,7 @@ export default function SentenceBuilderPage() {
       {isMobileView ? (
         <LessonHeader>
           <CloseLessonBtn href="/game" title="Tutup Sesi">
-            ✕
+            <EmojiSvg symbol="✕" size={20} />
           </CloseLessonBtn>
           <LessonProgressBarContainer>
             <LessonProgressBarFill
@@ -962,7 +964,9 @@ export default function SentenceBuilderPage() {
               }
             />
           </LessonProgressBarContainer>
-          <LessonHearts>❤️ {lives}</LessonHearts>
+          <LessonHearts>
+            <HeartSvg size={18} /> {lives}
+          </LessonHearts>
         </LessonHeader>
       ) : (
         <Header>
@@ -998,9 +1002,20 @@ export default function SentenceBuilderPage() {
                 fontSize: "2.5rem",
                 marginBottom: "1rem",
                 color: gameStatus === "won" ? "#8b5cf6" : "#ef4444",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.5rem",
               }}
             >
-              {gameStatus === "won" ? "You Won! 🎉" : "Game Over! 😢"}
+              {gameStatus === "won" ? (
+                <>
+                  You Won! <EmojiSvg symbol="🎉" size={34} />
+                </>
+              ) : (
+                <>
+                  Game Over! <EmojiSvg symbol="😢" size={34} />
+                </>
+              )}
             </h2>
             <p
               style={{
@@ -1030,7 +1045,7 @@ export default function SentenceBuilderPage() {
                   boxShadow: "0 4px 12px rgba(139, 92, 246, 0.1)",
                 }}
               >
-                ⭐ +40 EXP Gained
+                <EmojiSvg symbol="⭐" size={20} /> +40 EXP Gained
               </div>
             )}
             <br />
@@ -1091,12 +1106,16 @@ export default function SentenceBuilderPage() {
             {status === "success" ? (
               <>
                 <ActionButton $variant="success" onClick={nextLevel}>
-                  {levelIndex < gameSentences.length - 1
-                    ? "Next Sentence →"
-                    : "Finish Lesson 🎉"}
+                  {levelIndex < gameSentences.length - 1 ? (
+                    "Next Sentence →"
+                  ) : (
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                      Finish Lesson <EmojiSvg symbol="🎉" size={18} color="#ffffff" />
+                    </span>
+                  )}
                 </ActionButton>
                 <FeedbackMessage $success={true}>
-                  🎉 Seikai! (Correct!){" "}
+                  <EmojiSvg symbol="🎉" size={18} /> Seikai! (Correct!){" "}
                   {!isMobileView && (
                     <span
                       style={{
@@ -1113,7 +1132,7 @@ export default function SentenceBuilderPage() {
                         border: "1px solid rgba(16, 185, 129, 0.2)",
                       }}
                     >
-                      🏆 +15 EXP
+                      <TrophyColoredSvg size={15} /> +15 EXP
                     </span>
                   )}
                 </FeedbackMessage>

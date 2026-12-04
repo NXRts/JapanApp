@@ -1,0 +1,100 @@
+======================================================================
+        RINGKASAN PRESENTASI: JAPANAPP (EDTECH & GAMIFIKASI)
+======================================================================
+
+1. PENGENALAN PRODUK & LATAR BELAKANG (Opening Pitch)
+   Banyak pelajar bahasa Jepang berhenti di tengah jalan karena harus
+   menghafal tiga aksara sekaligus (Hiragana, Katakana, dan 2.000+ Kanji)
+   dengan metode buku yang monoton dan mudah dilupakan. Selain itu, pelajar
+   biasanya harus berpindah-pindah ke banyak aplikasi berbeda hanya untuk
+   mencari kamus, latihan menulis Kanji, flashcard hafalan, dan latihan soal.
+
+
+   JapanApp hadir sebagai solusi All-in-One berbasis Web & PWA yang mengemas
+   kurikulum bahasa Jepang dari nol hingga level mahir (JLPT N5–N1) ke dalam
+   pengalaman interaktif layaknya bermain game. Pengguna cukup membuka satu
+   website di laptop maupun HP tanpa instalasi berat untuk belajar secara
+   terarah setiap hari.
+
+
+2. FITUR GAMIFIKASI UTAMA (Inti Pembelajaran Berbasis Game)
+   Gamifikasi di JapanApp dirancang bukan sekadar untuk hiburan, melainkan
+   untuk membentuk kebiasaan belajar harian dan menjaga fokus pengguna. Setiap
+   materi dipecah ke dalam Peta Petualangan (Roadmap Level) bertahap, di mana
+   setiap latihan yang diselesaikan akan memberikan poin EXP untuk menaikkan
+   Level akun serta menyalakan Api Konsistensi Harian (Daily Streak).
+
+   Agar semakin menantang dan kompetitif, sistem dilengkapi fitur berikut:
+   - Nyawa (Hearts) & Permata (Gems): Jawaban salah mengurangi nyawa sehingga
+     pengguna tidak asal menebak, sedangkan Gems dari hadiah misi bisa dipakai
+     untuk isi ulang nyawa atau membeli pelindung Streak (Streak Freeze).
+   - 10 Kasta Liga Mingguan (Leaderboard): Kompetisi sehat dari Liga Perunggu
+     hingga Liga Berlian lengkap dengan podium juara, promosi, dan degradasi.
+   - Misi Harian (Daily Quests) & Lencana: 3 target harian otomatis (Mudah,
+     Menengah, Sulit) serta koleksi badge bulanan.
+   - 7 Mini-Games Edukatif: Memory Match (kartu 3D Hiragana-Katakana), Kana
+     Speed Typing, Sentence Builder (susun kalimat drag-and-drop), Conjugation
+     Drills, Match Pairs, Daily Quiz Rush, dan Reverse Quiz.
+
+
+3. FITUR PEMBELAJARAN UNGGULAN (Kedalaman Materi Akademis)
+   Di balik tampilan gamifikasinya, JapanApp didukung metode belajar ilmiah
+   agar materi benar-benar menempel di ingatan jangka panjang. Tersedia fitur
+   Kanji Stroke Writer untuk berlatih urutan goresan Kanji langsung di kanvas
+   digital lengkap dengan audio pelafalan asli Jepang.
+
+   Untuk mencegah lupa, JapanApp menanamkan algoritma Spaced Repetition System
+   (SRS SuperMemo SM-2 & Kotak Leitner) serta fitur otomatis "Bank Kanji Lemah"
+   yang mendeteksi huruf yang sering salah dijawab untuk dilatih ulang. Selain
+   itu, tersedia Simulasi Ujian Resmi JLPT N5–N1 bertimer dengan standar skor
+   kelulusan asli, cetak Sertifikat Digital, serta Kamus Cerdas yang mendukung
+   pencarian ketik, tulisan tangan, suara, hingga scan kamera (OCR).
+
+
+4. KEGUNAAN & MANFAAT NYATA
+   Bagi pelajar dan mahasiswa, JapanApp mengubah beban belajar berat menjadi
+   sesi ringan 10–15 menit per hari yang konsisten dan tidak membosankan.
+   Kombinasi latihan visual, pendengaran, gerak menulis di kanvas, dan jadwal
+   pengulangan otomatis membuat daya ingat kosakata serta kesiapan menghadapi
+   ujian JLPT meningkat jauh lebih cepat.
+
+   Bagi pengajar, kampus, atau LPK Bahasa Jepang, platform ini sangat cocok
+   dijadikan pendamping belajar mandiri siswa di luar kelas. Kemajuan tiap
+   pengguna tercatat jelas lewat grafik aktivitas harian (Heatmap), persentase
+   penguasaan karakter, dan riwayat skor ujian tanpa membebani perangkat.
+
+
+5. BAHASA PEMROGRAMAN & TEKNOLOGI YANG DIGUNAKAN
+   JapanApp dikembangkan menggunakan teknologi web modern berstandar industri
+   agar berjalan sangat cepat, responsif di semua ukuran layar, dan aman.
+   Bahasa utama yang digunakan adalah TypeScript dan JavaScript di atas
+   HTML5 (Canvas & SVG) serta CSS3.
+
+   Dari sisi arsitektur, aplikasi ini dibangun dengan framework Next.js 16
+   (App Router), React 19, dan Styled Components, serta diperkuat library
+   khusus seperti Wanakana (konversi Romaji-Kana), HanziWriter (animasi vektor
+   goresan Kanji), Tesseract.js (pemindai kamera OCR), dan @dnd-kit. Aplikasi
+   juga mendukung Progressive Web App (PWA) agar tetap responsif saat offline,
+   serta enkripsi lokal AES-GCM 256-bit dan Zod untuk keamanan data progres.
+
+
+6. NILAI PLUS DIBANDING PLATFORM LAIN (Keunggulan Kompetitif)
+   Dibandingkan Duolingo, JapanApp memiliki keseruan gamifikasi yang setara
+   (Streak, Liga, Nyawa, Misi), namun jauh lebih unggul untuk bahasa Jepang
+   karena menyediakan latihan urutan goresan Kanji, tata bahasa mendalam, dan
+   simulasi ujian resmi JLPT hingga level tertinggi N1. Sementara dibanding
+   aplikasi flashcard seperti Anki atau WaniKani, JapanApp jauh lebih modern,
+   otomatis tanpa perlu setting manual yang rumit, dan ramah bagi pemula.
+
+   Nilai jual terbesar lainnya adalah lokalisasi penuh dalam Bahasa Indonesia,
+   penyatuan semua kebutuhan belajar dalam satu pintu (tidak perlu mengunduh
+   banyak aplikasi), ringan dibuka di perangkat spesifikasi rendah sekalipun,
+   serta dapat diakses gratis tanpa penghalang biaya langganan mahal.
+
+
+7. KESIMPULAN PENUTUP
+   Secara keseluruhan, JapanApp membuktikan bahwa penggabungan gamifikasi
+   modern dengan metode edukasi terstruktur mampu mengubah materi bahasa
+   Jepang yang terkenal rumit menjadi pengalaman belajar yang adiktif,
+   terukur, dan menyenangkan bagi siapa saja.
+======================================================================

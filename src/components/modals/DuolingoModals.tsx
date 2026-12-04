@@ -4,6 +4,18 @@ import { useProgress } from "@/context/ProgressContext";
 import { getLeagueById, getRankStatus } from "@/data/leagues";
 import { getDailyQuests, Quest } from "@/utils/dailyQuests";
 import { CheckIcon } from "@/components/common/CheckIcon";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import {
+  BoltSvg,
+  CountryFlagSvg,
+  CrownSvg,
+  GemSvg,
+  GiftBoxSvg,
+  HeartSvg,
+  LeagueEmblemSvg,
+  ShieldFreezeSvg,
+  StreakFireSvg,
+} from "@/components/icons/GamificationIcons";
 import Link from "next/link";
 import { useEffect, useMemo } from "react";
 import styled, { keyframes } from "styled-components";
@@ -177,31 +189,36 @@ export function CourseModal({ onClose }: { onClose: () => void }) {
       id: "n5",
       title: "JLPT N5 - Pemula",
       desc: "Dasar Kanji, Kana, & Percakapan Harian",
-      badge: "🟢 Aktif",
+      badge: "Aktif",
+      active: true,
     },
     {
       id: "n4",
       title: "JLPT N4 - Menengah Bawah",
       desc: "Tata bahasa dasar lanjut & Kanji N4",
-      badge: "🔒 Segera",
+      badge: "Segera",
+      active: false,
     },
     {
       id: "n3",
       title: "JLPT N3 - Menengah",
       desc: "Percakapan alami & Bacaan sedang",
-      badge: "🔒 Segera",
+      badge: "Segera",
+      active: false,
     },
     {
       id: "n2",
       title: "JLPT N2 - Lanjutan",
       desc: "Pemahaman bisnis & Bahasa Jepang kompleks",
-      badge: "🔒 Segera",
+      badge: "Segera",
+      active: false,
     },
     {
       id: "n1",
       title: "JLPT N1 - Mahir",
       desc: "Tingkat penutur asli & Artikel ilmiah",
-      badge: "🔒 Segera",
+      badge: "Segera",
+      active: false,
     },
   ];
 
@@ -209,7 +226,9 @@ export function CourseModal({ onClose }: { onClose: () => void }) {
     <Overlay onClick={onClose}>
       <ModalBox onClick={(e) => e.stopPropagation()}>
         <CloseButton onClick={onClose}>×</CloseButton>
-        <ModalTitle>🇯🇵 Bahasa Jepang (JLPT)</ModalTitle>
+        <ModalTitle>
+          <CountryFlagSvg country="JP" size={24} /> Bahasa Jepang (JLPT)
+        </ModalTitle>
         <ModalSub>
           Pilih tingkat pembelajaran aktif kamu untuk menyesuaikan materi kuis &
           roadmap.
@@ -265,8 +284,12 @@ export function CourseModal({ onClose }: { onClose: () => void }) {
                   padding: "0.2rem 0.5rem",
                   borderRadius: "8px",
                   background: "rgba(255,255,255,0.08)",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "4px",
                 }}
               >
+                <EmojiSvg symbol={lvl.active ? "🟢" : "🔒"} size={13} />
                 {lvl.badge}
               </span>
             </div>
@@ -313,7 +336,9 @@ export function StreakModal({ onClose }: { onClose: () => void }) {
       <ModalBox onClick={(e) => e.stopPropagation()}>
         <CloseButton onClick={onClose}>×</CloseButton>
         <div style={{ textAlign: "center", marginBottom: "1.5rem" }}>
-          <div style={{ fontSize: "3.5rem", marginBottom: "0.5rem" }}>🔥</div>
+          <div style={{ marginBottom: "0.5rem" }}>
+            <StreakFireSvg size={56} />
+          </div>
           <ModalTitle style={{ justifyContent: "center" }}>
             {streak} Hari Streak!
           </ModalTitle>
@@ -379,11 +404,11 @@ export function StreakModal({ onClose }: { onClose: () => void }) {
                 }}
               >
                 {d.hasStudied ? (
-                  "🔥"
+                  <StreakFireSvg size={18} />
                 ) : d.isToday ? (
-                  <span style={{ opacity: 0.7, filter: "brightness(1.1)" }}>🔥</span>
+                  <StreakFireSvg size={18} style={{ opacity: 0.7 }} />
                 ) : (
-                  <span style={{ opacity: 0.25, filter: "grayscale(0.8)" }}>🔥</span>
+                  <StreakFireSvg size={18} inactive style={{ opacity: 0.35 }} />
                 )}
               </div>
             </div>
@@ -403,7 +428,9 @@ export function StreakModal({ onClose }: { onClose: () => void }) {
             gap: "1rem",
           }}
         >
-          <div style={{ fontSize: "2rem" }}>🛡️</div>
+          <div>
+            <ShieldFreezeSvg size={34} />
+          </div>
           <div style={{ flex: 1 }}>
             <div
               style={{ fontWeight: 800, fontSize: "0.95rem", color: "#3b82f6" }}
@@ -426,7 +453,8 @@ export function StreakModal({ onClose }: { onClose: () => void }) {
 
         {!hasFreeze ? (
           <ActionBtn onClick={() => buyStreakFreeze()} disabled={gems < 200}>
-            🛡️ Beli Streak Freeze (200 💎)
+            <ShieldFreezeSvg size={18} /> Beli Streak Freeze (200{" "}
+            <GemSvg size={16} />)
           </ActionBtn>
         ) : (
           <ActionBtn $variant="secondary" onClick={onClose}>
@@ -462,9 +490,12 @@ export function ShopModal({ onClose }: { onClose: () => void }) {
           }}
         >
           <div>
-            <ModalTitle>🛍️ Toko JapanApp</ModalTitle>
+            <ModalTitle>
+              <EmojiSvg symbol="🛍️" size={22} /> Toko JapanApp
+            </ModalTitle>
             <ModalSub style={{ margin: 0 }}>
-              Gunakan Permata 💎 untuk membeli perlengkapan & upgrade.
+              Gunakan Permata <GemSvg size={15} /> untuk membeli perlengkapan &amp;
+              upgrade.
             </ModalSub>
           </div>
           <div
@@ -476,9 +507,12 @@ export function ShopModal({ onClose }: { onClose: () => void }) {
               fontWeight: 900,
               color: "#3b82f6",
               fontSize: "1.1rem",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
             }}
           >
-            💎 {gems}
+            <GemSvg size={20} /> {gems}
           </div>
         </div>
 
@@ -502,10 +536,12 @@ export function ShopModal({ onClose }: { onClose: () => void }) {
               gap: "1rem",
             }}
           >
-            <div style={{ fontSize: "2.2rem" }}>❤️</div>
+            <div>
+              <HeartSvg size={36} />
+            </div>
             <div style={{ flex: 1 }}>
               <div style={{ fontWeight: 800, fontSize: "0.95rem" }}>
-                Isi Ulang Nyawa (Penuh 5 ❤️)
+                Isi Ulang Nyawa (Penuh 5 <HeartSvg size={15} />)
               </div>
               <div
                 style={{
@@ -536,7 +572,15 @@ export function ShopModal({ onClose }: { onClose: () => void }) {
                 opacity: hearts >= 5 || gems < 100 ? 0.6 : 1,
               }}
             >
-              {hearts >= 5 ? <><CheckIcon size={15} style={{ marginRight: "4px" }} /> Penuh</> : "100 💎"}
+              {hearts >= 5 ? (
+                <>
+                  <CheckIcon size={15} style={{ marginRight: "4px" }} /> Penuh
+                </>
+              ) : (
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                  100 <GemSvg size={15} />
+                </span>
+              )}
             </button>
           </div>
 
@@ -552,7 +596,9 @@ export function ShopModal({ onClose }: { onClose: () => void }) {
               gap: "1rem",
             }}
           >
-            <div style={{ fontSize: "2.2rem" }}>🛡️</div>
+            <div>
+              <ShieldFreezeSvg size={36} />
+            </div>
             <div style={{ flex: 1 }}>
               <div style={{ fontWeight: 800, fontSize: "0.95rem" }}>
                 Bekukan Streak (Streak Freeze)
@@ -585,7 +631,15 @@ export function ShopModal({ onClose }: { onClose: () => void }) {
                 opacity: hasFreeze || gems < 200 ? 0.6 : 1,
               }}
             >
-              {hasFreeze ? <><CheckIcon size={15} style={{ marginRight: "4px" }} /> Dimiliki</> : "200 💎"}
+              {hasFreeze ? (
+                <>
+                  <CheckIcon size={15} style={{ marginRight: "4px" }} /> Dimiliki
+                </>
+              ) : (
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                  200 <GemSvg size={15} />
+                </span>
+              )}
             </button>
           </div>
 
@@ -602,7 +656,9 @@ export function ShopModal({ onClose }: { onClose: () => void }) {
               gap: "1rem",
             }}
           >
-            <div style={{ fontSize: "2.2rem" }}>👑</div>
+            <div>
+              <CrownSvg size={36} />
+            </div>
             <div style={{ flex: 1 }}>
               <div
                 style={{
@@ -680,9 +736,17 @@ export function HeartsModal({ onClose }: { onClose: () => void }) {
         <CloseButton onClick={onClose}>×</CloseButton>
 
         <div style={{ textAlign: "center", marginBottom: "1.5rem" }}>
-          <div style={{ fontSize: "3.5rem", marginBottom: "0.5rem" }}>❤️</div>
+          <div style={{ marginBottom: "0.5rem" }}>
+            <HeartSvg size={56} />
+          </div>
           <ModalTitle style={{ justifyContent: "center" }}>
-            {isSuper ? "Nyawa Tak Terbatas! ♾️" : `${hearts} / 7 Nyawa`}
+            {isSuper ? (
+              <>
+                Nyawa Tak Terbatas! <EmojiSvg symbol="♾️" size={22} color="#fbbf24" />
+              </>
+            ) : (
+              `${hearts} / 7 Nyawa`
+            )}
           </ModalTitle>
           <ModalSub style={{ marginBottom: 0 }}>
             {isSuper
@@ -703,9 +767,17 @@ export function HeartsModal({ onClose }: { onClose: () => void }) {
             }}
           >
             <div
-              style={{ fontSize: "0.85rem", fontWeight: 800, color: "#f59e0b" }}
+              style={{
+                fontSize: "0.85rem",
+                fontWeight: 800,
+                color: "#f59e0b",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+              }}
             >
-              ⏱️ Auto-Refill Nyawa Otomatis (3 Jam Penuh)
+              <EmojiSvg symbol="⏱️" size={16} color="#f59e0b" /> Auto-Refill Nyawa
+              Otomatis (3 Jam Penuh)
             </div>
             <div
               style={{
@@ -714,7 +786,7 @@ export function HeartsModal({ onClose }: { onClose: () => void }) {
                 marginTop: "0.3rem",
               }}
             >
-              +1 ❤️ berikut dalam:{" "}
+              +1 <HeartSvg size={14} /> berikut dalam:{" "}
               <strong style={{ color: "white" }}>
                 {formatTimer(timeUntilNextHeart)}
               </strong>
@@ -726,7 +798,7 @@ export function HeartsModal({ onClose }: { onClose: () => void }) {
                 marginTop: "0.2rem",
               }}
             >
-              Terisi Penuh (7/7 ❤️) dalam:{" "}
+              Terisi Penuh (7/7 <HeartSvg size={13} />) dalam:{" "}
               <strong style={{ color: "#f59e0b" }}>
                 {formatTimer(timeUntilFullRefill)}
               </strong>
@@ -750,7 +822,7 @@ export function HeartsModal({ onClose }: { onClose: () => void }) {
               }}
               disabled={hearts >= 7 || gems < 100}
             >
-              ❤️ Isi Penuh 7 Nyawa (100 💎)
+              <HeartSvg size={18} /> Isi Penuh 7 Nyawa (100 <GemSvg size={16} />)
             </ActionBtn>
 
             <ActionBtn
@@ -760,7 +832,7 @@ export function HeartsModal({ onClose }: { onClose: () => void }) {
               style={{ textDecoration: "none" }}
               onClick={onClose}
             >
-              💪 Latihan Bebas di Practice Hub
+              <EmojiSvg symbol="💪" size={18} /> Latihan Bebas di Practice Hub
             </ActionBtn>
           </div>
         )}
@@ -772,7 +844,7 @@ export function HeartsModal({ onClose }: { onClose: () => void }) {
           style={{ textDecoration: "none" }}
           onClick={onClose}
         >
-          👑 Dapatkan Nyawa Tak Terbatas dengan Super
+          <CrownSvg size={18} /> Dapatkan Nyawa Tak Terbatas dengan Super
         </ActionBtn>
       </ModalBox>
     </Overlay>
@@ -857,8 +929,8 @@ export function SuperModal({ onClose }: { onClose: () => void }) {
                 textAlign: "center",
               }}
             >
-              <div style={{ fontSize: "1.75rem", marginBottom: "0.4rem" }}>
-                {p.icon}
+              <div style={{ marginBottom: "0.4rem" }}>
+                <EmojiSvg symbol={p.icon} size={30} />
               </div>
               <div
                 style={{
@@ -885,9 +957,13 @@ export function SuperModal({ onClose }: { onClose: () => void }) {
             onClose();
           }}
         >
-          {isSuper
-            ? "Kembali ke Mode Standar"
-            : "⚡ Aktifkan Super JapanApp Gratis"}
+          {isSuper ? (
+            "Kembali ke Mode Standar"
+          ) : (
+            <>
+              <BoltSvg size={18} /> Aktifkan Super JapanApp Gratis
+            </>
+          )}
         </ActionBtn>
       </ModalBox>
     </Overlay>
@@ -929,8 +1005,8 @@ export function LeaderboardModal({ onClose }: { onClose: () => void }) {
         <CloseButton onClick={onClose}>×</CloseButton>
 
         <div style={{ textAlign: "center", marginBottom: "1.25rem" }}>
-          <div style={{ fontSize: "3rem", marginBottom: "0.3rem" }}>
-            {leagueInfo.icon}
+          <div style={{ marginBottom: "0.4rem" }}>
+            <LeagueEmblemSvg leagueId={leagueInfo.id} size={48} />
           </div>
           <ModalTitle style={{ justifyContent: "center" }}>
             {leagueInfo.name} ({leagueInfo.englishName})
@@ -1003,7 +1079,9 @@ export function LeaderboardModal({ onClose }: { onClose: () => void }) {
                 >
                   #{actualRank}
                 </div>
-                <div style={{ fontSize: "1.4rem" }}>{c.avatar}</div>
+                <div>
+                  <EmojiSvg symbol={c.avatar} size={24} />
+                </div>
                 <div
                   style={{
                     flex: 1,
@@ -1033,7 +1111,7 @@ export function LeaderboardModal({ onClose }: { onClose: () => void }) {
           style={{ textDecoration: "none" }}
           onClick={onClose}
         >
-          ⚡ Pelajari Soal & Naikkan Peringkat
+          <BoltSvg size={18} /> Pelajari Soal &amp; Naikkan Peringkat
         </ActionBtn>
       </ModalBox>
     </Overlay>
@@ -1060,9 +1138,13 @@ const ModalQuestGoBtn = styled(Link)`
 
   .hover-label {
     display: none;
+    align-items: center;
+    gap: 4px;
   }
   .default-label {
-    display: inline;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
   }
 
   &:hover {
@@ -1074,7 +1156,7 @@ const ModalQuestGoBtn = styled(Link)`
       display: none;
     }
     .hover-label {
-      display: inline;
+      display: inline-flex;
       font-weight: 900;
     }
   }
@@ -1097,10 +1179,12 @@ export function AllQuestsModal({ onClose }: { onClose: () => void }) {
       <ModalBox $maxWidth="520px" onClick={(e) => e.stopPropagation()}>
         <CloseButton onClick={onClose}>×</CloseButton>
 
-        <ModalTitle>🎯 Misi & Lencana Bulanan</ModalTitle>
+        <ModalTitle>
+          <EmojiSvg symbol="🎯" size={22} /> Misi &amp; Lencana Bulanan
+        </ModalTitle>
         <ModalSub>
-          Selesaikan misi harian untuk mengumpulkan Permata 💎 dan Lencana
-          Pahlawan.
+          Selesaikan misi harian untuk mengumpulkan Permata <GemSvg size={15} />{" "}
+          dan Lencana Pahlawan.
         </ModalSub>
 
         <div
@@ -1126,7 +1210,9 @@ export function AllQuestsModal({ onClose }: { onClose: () => void }) {
                   gap: "0.85rem",
                 }}
               >
-                <div style={{ fontSize: "1.75rem" }}>{q.icon}</div>
+                <div>
+                  <EmojiSvg symbol={q.icon} size={28} color={q.color} />
+                </div>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontWeight: 800, fontSize: "0.9rem" }}>
                     {q.title}
@@ -1139,7 +1225,7 @@ export function AllQuestsModal({ onClose }: { onClose: () => void }) {
                     }}
                   >
                     Progres: {q.current} / {q.target} (Hadiah: +{q.rewardGems}{" "}
-                    💎)
+                    <GemSvg size={14} />)
                   </div>
                 </div>
                 {q.isCompleted && !isClaimed ? (
@@ -1161,9 +1247,10 @@ export function AllQuestsModal({ onClose }: { onClose: () => void }) {
                       display: "inline-flex",
                       alignItems: "center",
                       justifyContent: "center",
+                      gap: "4px",
                     }}
                   >
-                    Klaim 🎁
+                    Klaim <GiftBoxSvg size={16} />
                   </button>
                 ) : isClaimed ? (
                   <span
@@ -1183,8 +1270,12 @@ export function AllQuestsModal({ onClose }: { onClose: () => void }) {
                     href={q.actionUrl || "/lesson"}
                     onClick={onClose}
                   >
-                    <span className="default-label">🎁 +{q.rewardGems} 💎</span>
-                    <span className="hover-label">GO 🚀</span>
+                    <span className="default-label">
+                      <GiftBoxSvg size={15} /> +{q.rewardGems} <GemSvg size={14} />
+                    </span>
+                    <span className="hover-label">
+                      GO <EmojiSvg symbol="🚀" size={14} color="#ffffff" />
+                    </span>
                   </ModalQuestGoBtn>
                 )}
               </div>

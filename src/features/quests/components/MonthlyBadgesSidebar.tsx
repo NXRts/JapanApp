@@ -2,6 +2,8 @@
 
 import React, { useState } from "react";
 import styled from "styled-components";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { TrophyColoredSvg } from "@/components/icons/GamificationIcons";
 
 const SectionCard = styled.div`
   background: var(--surface);
@@ -455,7 +457,9 @@ export const MonthlyBadgesSidebar: React.FC<MonthlyBadgesSidebarProps> = ({
     <SectionCard>
       <HeaderRow>
         <SideTitle>
-          <span>🏆 Lencana Bulanan</span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+            <TrophyColoredSvg size={20} /> Lencana Bulanan
+          </span>
         </SideTitle>
         <CountChip>{hasPastBadges ? `${userUnlockedPastBadges.length + 1}` : "1 AKTIF"}</CountChip>
       </HeaderRow>
@@ -478,13 +482,28 @@ export const MonthlyBadgesSidebar: React.FC<MonthlyBadgesSidebarProps> = ({
         {filteredBadges.map((b) => (
           <BadgeItem key={b.id} $status={b.status} onClick={() => setSelectedBadge(b)}>
             <BadgeIconCircle $color={b.color} $status={b.status}>
-              {b.status === "locked" ? "🔒" : b.icon}
+              <EmojiSvg
+                symbol={b.status === "locked" ? "🔒" : b.icon}
+                size={24}
+              />
             </BadgeIconCircle>
             <BadgeTextGroup>
               <BadgeNameRow>
                 <BadgeName>{b.name}</BadgeName>
                 <BadgeStatusTag $status={b.status}>
-                  {b.status === "active" ? "Aktif ⚡" : b.status === "unlocked" ? "Didapat ✅" : "Locked 🔒"}
+                  {b.status === "active" ? (
+                    <>
+                      Aktif <EmojiSvg symbol="⚡" size={12} />
+                    </>
+                  ) : b.status === "unlocked" ? (
+                    <>
+                      Didapat <EmojiSvg symbol="✅" size={12} />
+                    </>
+                  ) : (
+                    <>
+                      Locked <EmojiSvg symbol="🔒" size={12} />
+                    </>
+                  )}
                 </BadgeStatusTag>
               </BadgeNameRow>
               <BadgeDate>{b.date}</BadgeDate>
@@ -496,7 +515,9 @@ export const MonthlyBadgesSidebar: React.FC<MonthlyBadgesSidebarProps> = ({
       {/* Encouraging info banner for new / clean accounts */}
       {!hasPastBadges && (
         <EmptyStateBox>
-          <EmptyIcon>✨</EmptyIcon>
+          <EmptyIcon>
+            <EmojiSvg symbol="✨" size={32} />
+          </EmptyIcon>
           <EmptyTitle>Lencana Pertama Menantimu!</EmptyTitle>
           <EmptySub>
             Selesaikan 50 misi harian di bulan ini untuk mengklaim lencana pertamamu. Lencana bulanan yang berhasil kamu raih akan tersimpan di sini!
@@ -508,9 +529,16 @@ export const MonthlyBadgesSidebar: React.FC<MonthlyBadgesSidebarProps> = ({
       {selectedBadge && (
         <ModalOverlay onClick={() => setSelectedBadge(null)}>
           <ModalBox onClick={(e) => e.stopPropagation()}>
-            <ModalCloseBtn onClick={() => setSelectedBadge(null)}>✕</ModalCloseBtn>
+            <ModalCloseBtn onClick={() => setSelectedBadge(null)}>
+              <EmojiSvg symbol="✕" size={18} />
+            </ModalCloseBtn>
             <BigModalBadgeIcon $color={selectedBadge.color}>
-              {selectedBadge.status === "locked" ? "🔒" : selectedBadge.icon}
+              <EmojiSvg
+                symbol={
+                  selectedBadge.status === "locked" ? "🔒" : selectedBadge.icon
+                }
+                size={44}
+              />
             </BigModalBadgeIcon>
             <ModalBadgeTitle>{selectedBadge.name}</ModalBadgeTitle>
             <ModalBadgeSub>{selectedBadge.description}</ModalBadgeSub>

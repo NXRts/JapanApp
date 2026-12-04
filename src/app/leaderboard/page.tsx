@@ -6,6 +6,15 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useProgress } from "@/context/ProgressContext";
 import { LEAGUES_DATA, getLeagueById } from "@/data/leagues";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import {
+  BoltSvg,
+  CrownSvg,
+  LeagueEmblemSvg,
+  MedalSvg,
+  StreakFireSvg,
+} from "@/components/icons/GamificationIcons";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 
 /* ─── Styled Components ──────────────────────────────────────────────────── */
@@ -748,7 +757,7 @@ export default function LeaderboardPage() {
 
   const handleStatusChange = (emoji: string) => {
     setStatusEmoji(emoji);
-    setToastMsg(`Status diperbarui: ${emoji}!`);
+    setToastMsg("Status liga berhasil diperbarui!");
     setTimeout(() => setToastMsg(""), 3000);
   };
 
@@ -792,7 +801,7 @@ export default function LeaderboardPage() {
             animate={{ opacity: 1, y: 0, x: "-50%" }}
             exit={{ opacity: 0, y: -20, x: "-50%" }}
           >
-            ✨ {toastMsg}
+            <EmojiSvg symbol="✨" size={16} /> {toastMsg}
           </ToastBanner>
         )}
       </AnimatePresence>
@@ -815,7 +824,7 @@ export default function LeaderboardPage() {
                   $color={l.color}
                   title={`${l.name} (${l.englishName})`}
                 >
-                  {l.icon}
+                  <LeagueEmblemSvg leagueId={l.id} size={26} />
                 </TierBadgeItem>
               );
             })}
@@ -823,11 +832,14 @@ export default function LeaderboardPage() {
 
           {/* 2. League Banner Header */}
           <BannerCard $borderColor={currentLeague.borderColor}>
-            <LargeLeagueIcon>{currentLeague.icon}</LargeLeagueIcon>
+            <LargeLeagueIcon>
+              <LeagueEmblemSvg leagueId={currentLeague.id} size={56} />
+            </LargeLeagueIcon>
             <LeagueTitle>{currentLeague.name}</LeagueTitle>
             <LeagueSubtitle>{currentLeague.description}</LeagueSubtitle>
             <CountdownPill>
-              ⏱️ Musim liga berakhir dalam 2 hari 14 jam
+              <EmojiSvg symbol="⏱️" size={15} /> Musim liga berakhir dalam 2 hari
+              14 jam
             </CountdownPill>
           </BannerCard>
 
@@ -844,13 +856,27 @@ export default function LeaderboardPage() {
                   transition={{ duration: 0.3, delay: comp.rank * 0.1 }}
                 >
                   <CrownOrMedal $rank={comp.rank}>
-                    {comp.rank === 1 ? "👑" : comp.rank === 2 ? "🥈" : "🥉"}
+                    {comp.rank === 1 ? (
+                      <CrownSvg size={28} />
+                    ) : comp.rank === 2 ? (
+                      <MedalSvg tier="silver" size={26} />
+                    ) : (
+                      <MedalSvg tier="bronze" size={26} />
+                    )}
                   </CrownOrMedal>
 
                   <PodiumAvatarWrapper $rank={comp.rank}>
-                    <PodiumAvatar $rank={comp.rank}>{comp.avatar}</PodiumAvatar>
+                    <PodiumAvatar $rank={comp.rank}>
+                      <EmojiSvg
+                        symbol={comp.avatar}
+                        size={comp.rank === 1 ? 36 : 30}
+                      />
+                    </PodiumAvatar>
                     <PodiumStatusBadge>
-                      {comp.isUser ? activeStatus : comp.status || "😎"}
+                      <EmojiSvg
+                        symbol={comp.isUser ? activeStatus : comp.status || "😎"}
+                        size={14}
+                      />
                     </PodiumStatusBadge>
                   </PodiumAvatarWrapper>
 
@@ -886,10 +912,15 @@ export default function LeaderboardPage() {
                     <UserInfo>
                       <AvatarContainer>
                         <AvatarCircle $rank={comp.rank}>
-                          {comp.avatar}
+                          <EmojiSvg symbol={comp.avatar} size={22} />
                         </AvatarCircle>
                         <StatusEmojiBadge>
-                          {comp.isUser ? activeStatus : comp.status || "😎"}
+                          <EmojiSvg
+                            symbol={
+                              comp.isUser ? activeStatus : comp.status || "😎"
+                            }
+                            size={13}
+                          />
                         </StatusEmojiBadge>
                       </AvatarContainer>
 
@@ -897,7 +928,9 @@ export default function LeaderboardPage() {
                         <Username $isUser={comp.isUser} title={comp.name}>
                           {comp.name} {comp.isUser && "(Kamu)"}
                         </Username>
-                        <StreakTag>🔥 {comp.streak}</StreakTag>
+                        <StreakTag>
+                          <StreakFireSvg size={14} /> {comp.streak}
+                        </StreakTag>
                       </NameGroup>
                     </UserInfo>
 
@@ -907,14 +940,18 @@ export default function LeaderboardPage() {
                   {/* Promotion Zone Divider */}
                   {isPromotionBoundary && (
                     <ZoneDivider $color="#10b981">
-                      ⬆️ ZONA PROMOSI (TOP 5 NAIK LIGA) ⬆️
+                      <ArrowUp size={15} style={{ verticalAlign: "-2px" }} /> ZONA
+                      PROMOSI (TOP 5 NAIK LIGA){" "}
+                      <ArrowUp size={15} style={{ verticalAlign: "-2px" }} />
                     </ZoneDivider>
                   )}
 
                   {/* Demotion Zone Divider */}
                   {isDemotionBoundary && (
                     <ZoneDivider $color="#ef4444">
-                      ⬇️ ZONA DEGRADASI (BOTTOM 5 TURUN LIGA) ⬇️
+                      <ArrowDown size={15} style={{ verticalAlign: "-2px" }} />{" "}
+                      ZONA DEGRADASI (BOTTOM 5 TURUN LIGA){" "}
+                      <ArrowDown size={15} style={{ verticalAlign: "-2px" }} />
                     </ZoneDivider>
                   )}
                 </React.Fragment>
@@ -925,7 +962,7 @@ export default function LeaderboardPage() {
           {/* Static Bottom Action Banner */}
           <ActionBannerContainer>
             <StartQuizBtn href="/lesson">
-              ⚡ Pelajari Soal & Naikkan Peringkat
+              <BoltSvg size={18} /> Pelajari Soal &amp; Naikkan Peringkat
             </StartQuizBtn>
           </ActionBannerContainer>
         </MainSection>
@@ -937,8 +974,10 @@ export default function LeaderboardPage() {
 
             <StatusAvatarBox>
               <BigAvatar>
-                {profile.avatar || "🦊"}
-                <BigStatusBubble>{activeStatus}</BigStatusBubble>
+                <EmojiSvg symbol={profile.avatar || "🦊"} size={34} />
+                <BigStatusBubble>
+                  <EmojiSvg symbol={activeStatus} size={15} />
+                </BigStatusBubble>
               </BigAvatar>
               <div>
                 <div style={{ fontWeight: 800, fontSize: "0.95rem" }}>
@@ -951,7 +990,7 @@ export default function LeaderboardPage() {
                     marginTop: "2px",
                   }}
                 >
-                  Pilih emoji untuk status liga!
+                  Pilih ikon untuk status liga!
                 </div>
               </div>
             </StatusAvatarBox>
@@ -962,9 +1001,9 @@ export default function LeaderboardPage() {
                   key={emoji}
                   $active={activeStatus === emoji}
                   onClick={() => handleStatusChange(emoji)}
-                  title={`Pilih ${emoji}`}
+                  title="Pilih ikon status"
                 >
-                  {emoji}
+                  <EmojiSvg symbol={emoji} size={20} />
                 </EmojiBtn>
               ))}
             </StatusGrid>

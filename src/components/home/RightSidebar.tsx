@@ -5,6 +5,15 @@ import styled from "styled-components";
 import Link from "next/link";
 import { useProgress } from "@/context/ProgressContext";
 import { CheckIcon } from "@/components/common/CheckIcon";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import {
+  CountryFlagSvg,
+  GemSvg,
+  GiftBoxSvg,
+  HeartSvg,
+  LeagueEmblemSvg,
+  StreakFireSvg,
+} from "@/components/icons/GamificationIcons";
 import {
   CourseModal,
   StreakModal,
@@ -401,12 +410,15 @@ const SidebarQuestGoBtn = styled(Link)`
 
   .hover-text {
     display: none;
+    align-items: center;
+    gap: 4px;
     font-size: 0.78rem;
     font-weight: 900;
     color: white;
   }
   .default-text {
-    display: inline;
+    display: inline-flex;
+    align-items: center;
   }
 
   &:hover {
@@ -418,7 +430,7 @@ const SidebarQuestGoBtn = styled(Link)`
       display: none;
     }
     .hover-text {
-      display: inline-block;
+      display: inline-flex;
     }
   }
 `;
@@ -459,16 +471,17 @@ export function RightSidebar() {
         {/* 1. Stat Header Row */}
         <StatHeaderRow>
           <FlagBox onClick={() => setActiveModal("course")} title="Pilih Tingkat JLPT">
-            🇯🇵 <span>JP</span>
+            <CountryFlagSvg country="JP" size={18} /> <span>JP</span>
           </FlagBox>
           <StatPill $color="#f59e0b" title="Streak Hari Ini" onClick={() => setActiveModal("streak")}>
-            🔥 {streak}
+            <StreakFireSvg size={19} /> {streak}
           </StatPill>
           <StatPill $color="#3b82f6" title="Buka Toko Permata" onClick={() => setActiveModal("shop")}>
-            💎 {gems}
+            <GemSvg size={18} /> {gems}
           </StatPill>
           <StatPill $color="#ef4444" title="Nyawa" onClick={() => setActiveModal("hearts")}>
-            ❤️ {isSuper ? "♾️" : hearts}
+            <HeartSvg size={18} />{" "}
+            {isSuper ? <EmojiSvg symbol="♾️" size={16} color="#fbbf24" /> : hearts}
           </StatPill>
         </StatHeaderRow>
 
@@ -494,7 +507,7 @@ export function RightSidebar() {
           </WidgetHeader>
           <LeagueBody as={Link} href="/leaderboard" style={{ textDecoration: "none" }}>
             <ShieldIconBox style={{ background: leagueInfo.badgeBg, borderColor: leagueInfo.borderColor }}>
-              {leagueInfo.icon}
+              <LeagueEmblemSvg leagueId={leagueInfo.id} size={24} />
               <WarningBadge style={{ background: rankInfo.color }}>
                 {rankInfo.zone === "demotion" ? "!" : rankInfo.zone === "promotion" ? "▲" : "✓"}
               </WarningBadge>
@@ -519,7 +532,9 @@ export function RightSidebar() {
               const isClaimed = q.isCompleted && claimedQuests.includes(q.id);
               return (
                 <QuestItem key={q.id}>
-                  <QuestIcon>{q.icon}</QuestIcon>
+                  <QuestIcon>
+                    <EmojiSvg symbol={q.icon} size={24} color={q.color} />
+                  </QuestIcon>
                   <QuestContent>
                     <QuestTitle>{q.title}</QuestTitle>
                     <ProgressTrack>
@@ -531,9 +546,9 @@ export function RightSidebar() {
                     <ChestButton
                       $completed
                       onClick={() => claimQuestReward(q.id, q.rewardGems)}
-                      title={`Klaim +${q.rewardGems} 💎`}
+                      title={`Klaim +${q.rewardGems} Permata`}
                     >
-                      🎁
+                      <GiftBoxSvg size={22} />
                     </ChestButton>
                   ) : isClaimed ? (
                     <ChestButton $claimed disabled title="Diklaim">
@@ -541,8 +556,12 @@ export function RightSidebar() {
                     </ChestButton>
                   ) : (
                     <SidebarQuestGoBtn href={q.actionUrl || "/lesson"} title={`Kerjakan Misi: ${q.title}`}>
-                      <span className="default-text">🎁</span>
-                      <span className="hover-text">GO 🚀</span>
+                      <span className="default-text">
+                        <GiftBoxSvg size={20} />
+                      </span>
+                      <span className="hover-text">
+                        GO <EmojiSvg symbol="🚀" size={14} color="#ffffff" />
+                      </span>
                     </SidebarQuestGoBtn>
                   )}
                 </QuestItem>

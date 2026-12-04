@@ -210,8 +210,16 @@ export const GamificationAlert = ({
           </IconBubble>
 
           <TextGroup>
-            <Tag $type={data.type}>
-              {data.type === "level" ? "⬆ Level Up" : "🏆 Achievement"}
+            <Tag $type={data.type} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+              {data.type === "level" ? (
+                <>
+                  <SparklesIcon size={12} /> Level Up
+                </>
+              ) : (
+                <>
+                  <TrophyIcon size={12} /> Achievement
+                </>
+              )}
             </Tag>
             <Title>{data.title}</Title>
             <Description>{data.description}</Description>

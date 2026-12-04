@@ -1,6 +1,8 @@
 "use client";
 
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { HeartSvg, TrophyColoredSvg } from "@/components/icons/GamificationIcons";
 import { useDeviceMode } from "@/context/DeviceModeContext";
 import { useProgress } from "@/context/ProgressContext";
 import { conjugationData, ConjugationVerb } from "@/data/conjugation_drills";
@@ -605,7 +607,7 @@ export default function ConjugationDrillsPage() {
         {isMobileView && gameState === "playing" ? (
           <LessonHeader>
             <CloseLessonBtn href="/game" title="Tutup Sesi">
-              ✕
+              <EmojiSvg symbol="✕" size={20} />
             </CloseLessonBtn>
             <LessonProgressBarContainer>
               <LessonProgressBarFill
@@ -619,7 +621,9 @@ export default function ConjugationDrillsPage() {
                 }
               />
             </LessonProgressBarContainer>
-            <LessonHearts>❤️ {lives}</LessonHearts>
+            <LessonHearts>
+              <HeartSvg size={18} /> {lives}
+            </LessonHearts>
           </LessonHeader>
         ) : null}
 
@@ -772,7 +776,7 @@ export default function ConjugationDrillsPage() {
             <ResultScreen>
               <Header>
                 <Title>
-                  {isMobileView && lives === 0 ? "Game Over! 😢" : "Selesai!"}
+                  {isMobileView && lives === 0 ? "Game Over!" : "Selesai!"}
                 </Title>
                 <Subtitle>
                   {isMobileView && lives === 0
@@ -800,7 +804,8 @@ export default function ConjugationDrillsPage() {
                     boxShadow: "0 4px 12px rgba(16, 185, 129, 0.1)",
                   }}
                 >
-                  🏆 +{isMobileView ? 40 : score * 15} EXP Gained
+                  <TrophyColoredSvg size={20} /> +
+                  {isMobileView ? 40 : score * 15} EXP Gained
                 </div>
               )}
               <ResultMessage>

@@ -2,6 +2,8 @@
 
 import React from "react";
 import styled from "styled-components";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { FoxMascotSvg, TrophyColoredSvg } from "@/components/icons/GamificationIcons";
 
 const CardContainer = styled.div`
   background: var(--surface);
@@ -319,9 +321,9 @@ export const MonthlyQuestHero: React.FC<MonthlyQuestHeroProps> = ({
   const pct = (completedCount / totalTarget) * 100;
 
   const milestones = [
-    { target: 15, pos: 30, reward: "+50 💎", icon: "🎁", label: "15 Misi" },
-    { target: 30, pos: 60, reward: "+100 💎", icon: "💎", label: "30 Misi" },
-    { target: 50, pos: 94, reward: "Lencana September 🏆", icon: "🏆", label: "50 Misi" },
+    { target: 15, pos: 30, reward: "+50 Permata", icon: "🎁", label: "15 Misi" },
+    { target: 30, pos: 60, reward: "+100 Permata", icon: "💎", label: "30 Misi" },
+    { target: 50, pos: 94, reward: "Lencana September", icon: "🏆", label: "50 Misi" },
   ];
 
   const monthFormatted = currentMonthName.charAt(0) + currentMonthName.slice(1).toLowerCase();
@@ -330,8 +332,12 @@ export const MonthlyQuestHero: React.FC<MonthlyQuestHeroProps> = ({
     <CardContainer>
       <TopMetaRow>
         <MonthBadge>{currentMonthName} 2026</MonthBadge>
-        <TimerBadge>⏱️ {daysLeft} HARI SISA</TimerBadge>
-        <RewardBadgeHeader>🏆 Lencana {monthFormatted}</RewardBadgeHeader>
+        <TimerBadge>
+          <EmojiSvg symbol="⏱️" size={13} color="#fbbf24" /> {daysLeft} HARI SISA
+        </TimerBadge>
+        <RewardBadgeHeader>
+          <TrophyColoredSvg size={14} /> Lencana {monthFormatted}
+        </RewardBadgeHeader>
       </TopMetaRow>
 
       <MainContentFlex>
@@ -343,7 +349,9 @@ export const MonthlyQuestHero: React.FC<MonthlyQuestHeroProps> = ({
         </HeaderGroup>
 
         <MascotWrapper>
-          <MascotEmoji>🦊</MascotEmoji>
+          <MascotEmoji>
+            <FoxMascotSvg size={52} />
+          </MascotEmoji>
           <MascotLabel>Kitsune</MascotLabel>
         </MascotWrapper>
       </MainContentFlex>
@@ -371,7 +379,7 @@ export const MonthlyQuestHero: React.FC<MonthlyQuestHeroProps> = ({
                   title={`Target: ${m.target} Misi -> Hadiah: ${m.reward}`}
                 >
                   <NodeIconCircle $reached={isReached}>
-                    {isReached ? "✅" : m.icon}
+                    <EmojiSvg symbol={isReached ? "✅" : m.icon} size={18} />
                   </NodeIconCircle>
                   <NodeLabel $reached={isReached}>{m.label}</NodeLabel>
                 </MilestoneNode>
