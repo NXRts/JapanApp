@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { speakingExercises } from "@/data/speaking";
 import { useProgress } from "@/context/ProgressContext";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const Container = styled.div`
   display: flex;
@@ -123,7 +124,9 @@ export default function SpeakingHub() {
 
       <ContentWrapper>
         <Header>
-          <Title>Speaking Roleplay 🗣️</Title>
+          <Title style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "0.6rem" }}>
+            Speaking Roleplay <EmojiSvg symbol="🗣️" size={40} />
+          </Title>
           <p
             style={{
               color: "var(--text-secondary)",
@@ -189,9 +192,12 @@ export default function SpeakingHub() {
                     color: "var(--text-secondary)",
                     fontSize: "0.95rem",
                     fontWeight: 600,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "5px",
                   }}
                 >
-                  ⏱ {exercise.estimatedTime}
+                  <EmojiSvg symbol="⏱" size={16} /> {exercise.estimatedTime}
                 </span>
               </CardHeader>
               <CardTitle>{exercise.title}</CardTitle>

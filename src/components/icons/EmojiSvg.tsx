@@ -3,6 +3,8 @@
 import React from "react";
 import {
   AlarmClock,
+  ArrowLeft,
+  ArrowRight,
   Award,
   Backpack,
   Banknote,
@@ -26,6 +28,8 @@ import {
   Cat,
   Check,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Circle,
   Clapperboard,
   ClipboardList,
@@ -130,7 +134,6 @@ import {
   Wrench,
   X,
   XCircle,
-  ArrowRight,
   Ban,
   Crown,
   Flower2,
@@ -300,6 +303,15 @@ export function EmojiSvg({
     case "➡️":
     case "👉":
       return <ArrowRight {...lucideProps} />;
+    case "⬅":
+    case "⬅️":
+      return <ArrowLeft {...lucideProps} />;
+    case "◀":
+    case "◀️":
+      return <ChevronLeft {...lucideProps} />;
+    case "▶":
+    case "▶️":
+      return <ChevronRight {...lucideProps} />;
     case "👆":
       return <Hand {...lucideProps} />;
     case "⌫":
@@ -392,6 +404,7 @@ export function EmojiSvg({
       return <Hash {...lucideProps} color={color || "#0ea5e9"} />;
     case "🈸":
     case "🉐":
+    case "🈁":
       return <Languages {...lucideProps} color={color || "#e11d48"} />;
     case "🎓":
       return <GraduationCap {...lucideProps} color={color || "#6366f1"} />;

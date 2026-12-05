@@ -5,6 +5,7 @@ import styled from "styled-components";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { DrawingCanvas, DrawingCanvasRef } from "@/components/Practice/Canvas";
+import { TrophyColoredSvg } from "@/components/icons/GamificationIcons";
 
 // --- Styled Components ---
 
@@ -498,7 +499,9 @@ export default function KanjiWritingQuizPage() {
           }}
         >
           <GlassCard style={{ textAlign: "center" }}>
-            <div style={{ fontSize: "4rem", marginBottom: "1rem" }}>🏆</div>
+            <div style={{ marginBottom: "1rem", display: "flex", justifyContent: "center" }}>
+              <TrophyColoredSvg size={64} />
+            </div>
             <h2 style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>
               Quiz Finished!
             </h2>

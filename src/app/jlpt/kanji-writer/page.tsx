@@ -1,6 +1,8 @@
 "use client";
 
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { StreakFireSvg } from "@/components/icons/GamificationIcons";
 import { KANJI_DATA } from "@/data/kanji";
 import { allKanji, allVocabulary } from "@/lib/dictionary";
 import confetti from "canvas-confetti";
@@ -1761,7 +1763,7 @@ export default function KanjiWriterPage() {
                   padding: "10px",
                 }}
               >
-                Smart Practice 🧠
+                Smart Practice <EmojiSvg symbol="🧠" size={16} color="#ffffff" />
               </Btn>
             </div>
             <KanjiSearch>
@@ -1967,7 +1969,9 @@ export default function KanjiWriterPage() {
                               $on={isRandomized}
                               onClick={handleToggleRandomized}
                             />
-                            <span>Acak 🎲</span>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                              Acak <EmojiSvg symbol="🎲" size={14} />
+                            </span>
                           </HintToggle>
                           <StrokeIndicator>
                             Stroke {strokeCount} / {currentKanji.strokes}
@@ -1978,8 +1982,9 @@ export default function KanjiWriterPage() {
                             disabled={
                               isAnimating || isChecking || svgPaths.length === 0
                             }
+                            style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
                           >
-                            Play Demo 🎬
+                            Play Demo <EmojiSvg symbol="🎬" size={14} color="currentColor" />
                           </PlayDemoBtn>
                         </ControlGroup>
 
@@ -2016,9 +2021,13 @@ export default function KanjiWriterPage() {
                               flex: 1.5,
                               padding: "10px",
                               fontSize: "0.85rem",
+                              display: "inline-flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              gap: "5px",
                             }}
                           >
-                            Check ✓
+                            Check <EmojiSvg symbol="✓" size={15} color="#ffffff" />
                           </Btn>
                           {result && result.score >= 80 && (
                             <Btn
@@ -2029,9 +2038,13 @@ export default function KanjiWriterPage() {
                                 borderColor: "#10b981",
                                 flex: 1,
                                 padding: "10px",
+                                display: "inline-flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                gap: "5px",
                               }}
                             >
-                              Next ➔
+                              Next <EmojiSvg symbol="➔" size={15} color="#ffffff" />
                             </Btn>
                           )}
                         </ActionGroup>
@@ -2072,14 +2085,22 @@ export default function KanjiWriterPage() {
                                     ? "#f6ad55"
                                     : "#ef4444",
                               fontWeight: 700,
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: "5px",
                             }}
                           >
                             {result.grade}{" "}
-                            {result.score >= 80
-                              ? "🎉"
-                              : result.score >= 60
-                                ? "👍"
-                                : "💪"}
+                            <EmojiSvg
+                              symbol={
+                                result.score >= 80
+                                  ? "🎉"
+                                  : result.score >= 60
+                                    ? "👍"
+                                    : "💪"
+                              }
+                              size={16}
+                            />
                           </span>
                           <br />
                           <span>{result.feedback}</span>
@@ -2237,9 +2258,12 @@ export default function KanjiWriterPage() {
                       fontSize: "0.85rem",
                       fontWeight: 700,
                       color: "var(--foreground)",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "4px",
                     }}
                   >
-                    🔥 {session.streak}
+                    <StreakFireSvg size={15} /> {session.streak}
                   </span>
                 </StatRow>
               </div>

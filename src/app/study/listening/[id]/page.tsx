@@ -9,6 +9,7 @@ import { listeningExercises, ListeningQuiz } from "@/data/listening";
 import { useProgress } from "@/context/ProgressContext";
 import { ClickableJapaneseText } from "@/components/common/ClickableJapaneseText";
 import { playJapaneseAudio } from "@/lib/audio";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const Container = styled.div`
   display: flex;
@@ -702,9 +703,13 @@ export default function ListeningDetailPage() {
               marginTop: "3rem",
               color: "var(--text-secondary)",
               fontWeight: 600,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "0.5rem",
             }}
           >
-            🎧 Please answer the question to mark this listening as completed.
+            <EmojiSvg symbol="🎧" size={18} /> Please answer the question to mark this listening as completed.
           </div>
         )}
 
@@ -740,10 +745,12 @@ export default function ListeningDetailPage() {
 
         {isCompleted && (
           <NextStepsContainer>
-            <NavBtn href="/study/listening">⬅ Back to List</NavBtn>
+            <NavBtn href="/study/listening" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <EmojiSvg symbol="⬅" size={16} color="currentColor" /> Back to List
+            </NavBtn>
             {nextExercise && (
-              <NavBtn href={`/study/listening/${nextExercise.id}`} $primary>
-                Next Exercise ➡
+              <NavBtn href={`/study/listening/${nextExercise.id}`} $primary style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                Next Exercise <EmojiSvg symbol="➡" size={16} color="currentColor" />
               </NavBtn>
             )}
           </NextStepsContainer>

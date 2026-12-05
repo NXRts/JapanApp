@@ -6,6 +6,7 @@ import { useProgress } from "@/context/ProgressContext";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import Link from "next/link";
 import { allVocabulary, allNumbers } from "@/lib/dictionary";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const PageWrapper = styled.div`
   min-height: 90vh;
@@ -340,7 +341,9 @@ export default function ReviewPage() {
             current="SRS Review"
           />
           <EmptyState>
-            <h2>Semua Beres! 🎉</h2>
+            <h2 style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+              Semua Beres! <EmojiSvg symbol="🎉" size={28} />
+            </h2>
             <p style={{ marginBottom: "0" }}>
               Tidak ada item yang perlu diulas hari ini. Kerja bagus!
             </p>
@@ -517,7 +520,7 @@ export default function ReviewPage() {
                           gap: "0.5rem",
                         }}
                       >
-                        🔊 Suara
+                        <EmojiSvg symbol="🔊" size={16} color="#ffffff" /> Suara
                       </button>
                     </>
                   )}

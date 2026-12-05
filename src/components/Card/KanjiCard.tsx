@@ -20,6 +20,7 @@ import {
 } from "./KanjiCard.styled";
 import { playJapaneseAudio } from "@/lib/audio";
 import { KANJI_DATA } from "@/data/kanji";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 interface ReadingDetail {
   onyomi: { kana: string; romaji: string }[];
@@ -170,7 +171,9 @@ export function KanjiCard({ char }: { char: string }) {
           {/* Network/API error */}
           {!loading && fetchError && (
             <ErrorNote>
-              ⚠️ Could not load details.
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                <EmojiSvg symbol="⚠️" size={15} /> Could not load details.
+              </span>
               <br />
               Check your connection.
             </ErrorNote>

@@ -4,6 +4,7 @@ import React from "react";
 import styled from "styled-components";
 import Link from "next/link";
 import { ReadingPassage } from "@/data/reading";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const CardWrapper = styled(Link)`
   background: var(--surface);
@@ -151,7 +152,9 @@ export const StoryCard: React.FC<StoryCardProps> = ({ passage, isCompleted }) =>
     <CardWrapper href={`/study/reading/${passage.id}`}>
       <TopRow>
         <LevelBadge $level={passage.level}>{passage.level}</LevelBadge>
-        <TimeChip>⏱️ {passage.estimatedTime}</TimeChip>
+        <TimeChip style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+          <EmojiSvg symbol="⏱️" size={14} /> {passage.estimatedTime}
+        </TimeChip>
       </TopRow>
 
       <ContentGroup>
@@ -168,8 +171,16 @@ export const StoryCard: React.FC<StoryCardProps> = ({ passage, isCompleted }) =>
       </TagsRow>
 
       <BottomRow>
-        <StatusText $isDone={isCompleted}>
-          {isCompleted ? "Selesai ✅" : "Mulai Baca 📖"}
+        <StatusText $isDone={isCompleted} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+          {isCompleted ? (
+            <>
+              Selesai <EmojiSvg symbol="✅" size={15} />
+            </>
+          ) : (
+            <>
+              Mulai Baca <EmojiSvg symbol="📖" size={15} />
+            </>
+          )}
         </StatusText>
         <ActionArrow>Baca →</ActionArrow>
       </BottomRow>

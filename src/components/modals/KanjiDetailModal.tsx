@@ -5,6 +5,7 @@ import styled, { keyframes } from "styled-components";
 import { playJapaneseAudio } from "@/lib/audio";
 import { useProgress } from "@/context/ProgressContext";
 import { getStroke } from "perfect-freehand";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 // ==========================================
 // ANIMATIONS & STYLED COMPONENTS
@@ -450,14 +451,16 @@ export function KanjiDetailModal({ kanji, onClose, onPractice }: KanjiDetailModa
             </BadgesRow>
 
             <AudioBtn onClick={() => handleAudioPlay(kanji.char)}>
-              🔊 Pelafalan Kanji
+              <EmojiSvg symbol="🔊" size={16} color="currentColor" /> Pelafalan Kanji
             </AudioBtn>
           </HeaderInfo>
         </HeroHeader>
 
         {/* Readings */}
         <SectionBlock>
-          <SectionLabel>📖 Cara Baca (Readings)</SectionLabel>
+          <SectionLabel style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+            <EmojiSvg symbol="📖" size={16} /> Cara Baca (Readings)
+          </SectionLabel>
           <ReadingsGrid>
             <ReadingCard>
               <ReadingType>Onyomi (音読み)</ReadingType>
@@ -472,7 +475,9 @@ export function KanjiDetailModal({ kanji, onClose, onPractice }: KanjiDetailModa
 
         {/* Canvas Stroke Writer */}
         <SectionBlock>
-          <SectionLabel>✏️ Latih Coretan Kanji di Sini</SectionLabel>
+          <SectionLabel style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+            <EmojiSvg symbol="✏️" size={16} /> Latih Coretan Kanji di Sini
+          </SectionLabel>
           <CanvasWrapper
             ref={canvasContainerRef}
             onPointerDown={handlePointerDown}
@@ -513,7 +518,9 @@ export function KanjiDetailModal({ kanji, onClose, onPractice }: KanjiDetailModa
         {/* Example Vocabulary */}
         {kanji.examples && kanji.examples.length > 0 && (
           <SectionBlock>
-            <SectionLabel>📚 Contoh Kosakata Terkait</SectionLabel>
+            <SectionLabel style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <EmojiSvg symbol="📚" size={16} /> Contoh Kosakata Terkait
+            </SectionLabel>
             <ExampleList>
               {kanji.examples.map((ex, idx) => (
                 <ExampleItem key={idx}>
@@ -522,14 +529,18 @@ export function KanjiDetailModal({ kanji, onClose, onPractice }: KanjiDetailModa
                     <RomajiRead>{ex.reading}</RomajiRead>
                     <IndoMeaning>{ex.meaning}</IndoMeaning>
                   </ExampleWord>
-                  <SmallPlayBtn onClick={() => handleAudioPlay(ex.word)}>🔊</SmallPlayBtn>
+                  <SmallPlayBtn onClick={() => handleAudioPlay(ex.word)}>
+                    <EmojiSvg symbol="🔊" size={16} color="currentColor" />
+                  </SmallPlayBtn>
                 </ExampleItem>
               ))}
             </ExampleList>
           </SectionBlock>
         )}
 
-        <PracticeCTA onClick={handlePracticeClick}>🎴 Hafalkan di JLPT Flashcards (+10 XP)</PracticeCTA>
+        <PracticeCTA onClick={handlePracticeClick} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+          <EmojiSvg symbol="🎴" size={18} color="#ffffff" /> Hafalkan di JLPT Flashcards (+10 XP)
+        </PracticeCTA>
       </ModalBox>
     </Overlay>
   );

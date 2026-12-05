@@ -4,6 +4,7 @@ import React from "react";
 import styled from "styled-components";
 import { ReadingParagraph } from "@/data/reading";
 import { InspectedWordData } from "../hooks/useReading";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const ViewerContainer = styled.div`
   display: flex;
@@ -168,7 +169,7 @@ export const InteractivePassageViewer: React.FC<InteractivePassageViewerProps> =
               {showTranslation && <TranslationText>{translation}</TranslationText>}
 
               <AudioPlayBtn onClick={() => onPlayTTS(p.japanese)}>
-                🔊 Dengarkan
+                <EmojiSvg symbol="🔊" size={15} color="currentColor" /> Dengarkan
               </AudioPlayBtn>
             </ParagraphActionRow>
           </ParagraphCard>

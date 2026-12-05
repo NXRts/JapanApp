@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 import { ReadingQuiz } from "@/data/reading";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { BoltSvg, GemSvg, GiftBoxSvg } from "@/components/icons/GamificationIcons";
 
 const QuizCard = styled.div`
   background: var(--surface);
@@ -223,7 +225,9 @@ export const ReadingQuizSection: React.FC<ReadingQuizSectionProps> = ({
 
   return (
     <QuizCard>
-      <QuizTitleHeader>📝 Kuis Pemahaman Reading</QuizTitleHeader>
+      <QuizTitleHeader style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+        <EmojiSvg symbol="📝" size={22} /> Kuis Pemahaman Reading
+      </QuizTitleHeader>
 
       {quizzes.map((q, qIdx) => (
         <QuestionBox key={qIdx}>
@@ -244,20 +248,33 @@ export const ReadingQuizSection: React.FC<ReadingQuizSectionProps> = ({
                   onClick={() => handleSelectOption(qIdx, oIdx)}
                 >
                   <span>{opt}</span>
-                  {isSubmitted && isCorrect && <span>✅</span>}
-                  {isSubmitted && isSelected && !isCorrect && <span>❌</span>}
+                  {isSubmitted && isCorrect && (
+                    <span style={{ display: "inline-flex" }}>
+                      <EmojiSvg symbol="✅" size={18} />
+                    </span>
+                  )}
+                  {isSubmitted && isSelected && !isCorrect && (
+                    <span style={{ display: "inline-flex" }}>
+                      <EmojiSvg symbol="❌" size={18} />
+                    </span>
+                  )}
                 </OptionBtn>
               );
             })}
           </OptionsGrid>
 
-          {isSubmitted && <ExplanationBox>💡 {q.explanation}</ExplanationBox>}
+          {isSubmitted && (
+            <ExplanationBox style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
+              <EmojiSvg symbol="💡" size={18} style={{ marginTop: "2px" }} />
+              <span>{q.explanation}</span>
+            </ExplanationBox>
+          )}
         </QuestionBox>
       ))}
 
       {!isSubmitted ? (
-        <SubmitBtn disabled={!allAnswered} onClick={handleSubmit}>
-          Kirim Jawaban & Klaim Hadiah 🎁
+        <SubmitBtn disabled={!allAnswered} onClick={handleSubmit} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
+          Kirim Jawaban & Klaim Hadiah <GiftBoxSvg size={18} />
         </SubmitBtn>
       ) : (
         <CompletionCard>
@@ -269,7 +286,9 @@ export const ReadingQuizSection: React.FC<ReadingQuizSectionProps> = ({
               Selamat! Kamu telah menyelesaikan evaluasi pemahaman cerita ini.
             </CompletionSub>
           </RewardTextGroup>
-          <RewardChip>+40 EXP ⚡ | +20 Gems 💎</RewardChip>
+          <RewardChip style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+            +40 EXP <BoltSvg size={16} /> | +20 Gems <GemSvg size={16} />
+          </RewardChip>
         </CompletionCard>
       )}
     </QuizCard>

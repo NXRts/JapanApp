@@ -9,6 +9,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import styled from "styled-components";
 import { toRomaji } from "wanakana";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { TrophyColoredSvg } from "@/components/icons/GamificationIcons";
 
 // Styled Components (Reusing similar style to KanaQuizPage for consistency)
 const Container = styled.div`
@@ -459,7 +461,9 @@ export default function KanaQuizPage() {
         </BreadcrumbWrapper>
         <ContentWrapper>
           <ResultOverlay>
-            <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>🏆</div>
+            <div style={{ marginBottom: "1rem", display: "flex", justifyContent: "center" }}>
+              <TrophyColoredSvg size={54} />
+            </div>
             <h2 style={{ marginBottom: "2rem" }}>Daily Challenge Complete!</h2>
 
             <TestResultStats
@@ -521,9 +525,14 @@ export default function KanaQuizPage() {
                         fontSize: "0.8rem",
                         color: ua.isCorrect ? "#10b981" : "#ef4444",
                         fontWeight: 700,
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: "4px",
                       }}
                     >
-                      {ua.isCorrect ? "✓ " + ua.answer : "✗ " + ua.selected}
+                      <EmojiSvg symbol={ua.isCorrect ? "✓" : "✗"} size={14} color={ua.isCorrect ? "#10b981" : "#ef4444"} />
+                      {ua.isCorrect ? ua.answer : ua.selected}
                     </div>
                     {!ua.isCorrect && (
                       <div
@@ -626,9 +635,13 @@ export default function KanaQuizPage() {
                 color: "#10b981",
                 letterSpacing: "0.05em",
                 zIndex: 10,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "5px",
               }}
             >
-              ✓ TODAY'S CHALLENGE COMPLETED
+              <EmojiSvg symbol="✓" size={14} color="#10b981" /> TODAY&apos;S CHALLENGE COMPLETED
             </div>
           )}
           <ProgressInfo>

@@ -16,6 +16,8 @@ import {
 } from "@/data/kana";
 import { KANJI_DATA } from "@/data/kanji";
 import { isLeitnerDue, LEITNER_INTERVALS } from "@/lib/leitner";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { StreakFireSvg, TrophyColoredSvg } from "@/components/icons/GamificationIcons";
 
 // --- Types ---
 export interface LeitnerCardItem {
@@ -816,7 +818,11 @@ export default function LeitnerHafalanPage() {
               <BoxInterval>
                 {boxNum === 0 ? "Antrean Baru" : `Review tiap ${LEITNER_INTERVALS[boxNum]} hr`}
               </BoxInterval>
-              {boxNum > 0 && due > 0 && <DueBadge>🔥 {due} Due</DueBadge>}
+              {boxNum > 0 && due > 0 && (
+                <DueBadge style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                  <StreakFireSvg size={13} /> {due} Due
+                </DueBadge>
+              )}
             </BoxCard>
           );
         })}
@@ -824,17 +830,17 @@ export default function LeitnerHafalanPage() {
 
       {/* Category Tabs */}
       <TabBar>
-        <TabBtn $active={activeCategory === "all"} onClick={() => setActiveCategory("all")}>
-          🌐 Semua Karakter ({allCards.length})
+        <TabBtn $active={activeCategory === "all"} onClick={() => setActiveCategory("all")} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+          <EmojiSvg symbol="🌐" size={16} color={activeCategory === "all" ? "#ffffff" : undefined} /> Semua Karakter ({allCards.length})
         </TabBtn>
-        <TabBtn $active={activeCategory === "hiragana"} onClick={() => setActiveCategory("hiragana")}>
-          🎌 Hiragana
+        <TabBtn $active={activeCategory === "hiragana"} onClick={() => setActiveCategory("hiragana")} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+          <EmojiSvg symbol="🎌" size={16} color={activeCategory === "hiragana" ? "#ffffff" : undefined} /> Hiragana
         </TabBtn>
-        <TabBtn $active={activeCategory === "katakana"} onClick={() => setActiveCategory("katakana")}>
-          🈁 Katakana
+        <TabBtn $active={activeCategory === "katakana"} onClick={() => setActiveCategory("katakana")} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+          <EmojiSvg symbol="🈁" size={16} color={activeCategory === "katakana" ? "#ffffff" : undefined} /> Katakana
         </TabBtn>
-        <TabBtn $active={activeCategory === "kanji"} onClick={() => setActiveCategory("kanji")}>
-          🈸 Kanji
+        <TabBtn $active={activeCategory === "kanji"} onClick={() => setActiveCategory("kanji")} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+          <EmojiSvg symbol="🈸" size={16} color={activeCategory === "kanji" ? "#ffffff" : undefined} /> Kanji
         </TabBtn>
       </TabBar>
 
@@ -847,17 +853,17 @@ export default function LeitnerHafalanPage() {
           </div>
           <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
             <ActionButton $variant="secondary" onClick={handleStartStudy} disabled={filteredCards.length === 0}>
-              📖 Modul Belajar (Flipcards)
+              <EmojiSvg symbol="📖" size={17} color="currentColor" /> Modul Belajar (Flipcards)
             </ActionButton>
             
             {unlearnedCards.length > 0 && (
               <ActionButton $variant="success" onClick={handleStartNewBatchQuiz}>
-                ✨ Belajar 5 Kartu Baru
+                <EmojiSvg symbol="✨" size={17} color="#ffffff" /> Belajar 5 Kartu Baru
               </ActionButton>
             )}
 
             <ActionButton onClick={handleStartReviewQuiz} disabled={dueQuizCards.length === 0}>
-              🚀 Uji Kuis Review ({dueQuizCards.length} Due)
+              <EmojiSvg symbol="🚀" size={17} color="#ffffff" /> Uji Kuis Review ({dueQuizCards.length} Due)
             </ActionButton>
           </div>
         </ActionBar>
@@ -890,7 +896,7 @@ export default function LeitnerHafalanPage() {
         <div>
           <ActionBar>
             <ActionButton $variant="secondary" onClick={() => setMode("overview")}>
-              ⬅️ Kembali ke Overview
+              <EmojiSvg symbol="⬅️" size={16} color="currentColor" /> Kembali ke Overview
             </ActionButton>
             <div style={{ fontWeight: 700 }}>
               Kartu {studyIndex + 1} dari {filteredCards.length}
@@ -924,7 +930,7 @@ export default function LeitnerHafalanPage() {
                 )}
 
                 <AudioBtn onClick={(e) => { e.stopPropagation(); playJapaneseAudio(currentStudyCard.char); }}>
-                  🔊
+                  <EmojiSvg symbol="🔊" size={20} color="currentColor" />
                 </AudioBtn>
               </CardFaceBack>
             </FlipcardInner>
@@ -935,14 +941,14 @@ export default function LeitnerHafalanPage() {
                 disabled={studyIndex === 0}
                 onClick={() => { setStudyIndex(prev => prev - 1); setIsFlipped(false); }}
               >
-                ◀️ Sebelumnya
+                <EmojiSvg symbol="◀️" size={16} color="currentColor" /> Sebelumnya
               </ActionButton>
 
               <ActionButton
                 disabled={studyIndex === filteredCards.length - 1}
                 onClick={() => { setStudyIndex(prev => prev + 1); setIsFlipped(false); }}
               >
-                Berikutnya ▶️
+                Berikutnya <EmojiSvg symbol="▶️" size={16} color="currentColor" />
               </ActionButton>
             </NavRow>
           </FlipcardContainer>
@@ -954,7 +960,7 @@ export default function LeitnerHafalanPage() {
         <div>
           <ActionBar>
             <ActionButton $variant="secondary" onClick={() => setMode("overview")}>
-              ⬅️ Keluar Kuis
+              <EmojiSvg symbol="⬅️" size={16} color="currentColor" /> Keluar Kuis
             </ActionButton>
             <div style={{ fontWeight: 700 }}>
               Kuis Leitner: {quizIndex + 1} / {activeQuizPool.length}
@@ -998,26 +1004,34 @@ export default function LeitnerHafalanPage() {
               {isAnswerChecked && (
                 <div>
                   <FeedbackBox $isCorrect={selectedAnswer === (currentQuizCard.type === "kanji" ? currentQuizCard.meaning : currentQuizCard.romaji)}>
-                    <span>
-                      {selectedAnswer === (currentQuizCard.type === "kanji" ? currentQuizCard.meaning : currentQuizCard.romaji)
-                        ? "🎉 Luar Biasa! Kartu naik ke Box berikutnya!"
-                        : "😅 Kurang Tepat! Kartu di-reset kembali ke Box 1."}
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                      {selectedAnswer === (currentQuizCard.type === "kanji" ? currentQuizCard.meaning : currentQuizCard.romaji) ? (
+                        <>
+                          <EmojiSvg symbol="🎉" size={18} /> Luar Biasa! Kartu naik ke Box berikutnya!
+                        </>
+                      ) : (
+                        <>
+                          <EmojiSvg symbol="😅" size={18} /> Kurang Tepat! Kartu di-reset kembali ke Box 1.
+                        </>
+                      )}
                     </span>
                     <span>+10 XP</span>
                   </FeedbackBox>
 
                   <ActionButton
-                    style={{ width: "100%", marginTop: "1.25rem" }}
+                    style={{ width: "100%", marginTop: "1.25rem", justifyContent: "center" }}
                     onClick={handleNextQuizQuestion}
                   >
-                    Lanjutkan ➡️
+                    Lanjutkan <EmojiSvg symbol="➡️" size={17} color="#ffffff" />
                   </ActionButton>
                 </div>
               )}
             </QuizContainer>
           ) : (
             <QuizContainer style={{ textAlign: "center" }}>
-              <div style={{ fontSize: "3rem", marginBottom: "1rem" }}>🏆</div>
+              <div style={{ marginBottom: "1rem", display: "flex", justifyContent: "center" }}>
+                <TrophyColoredSvg size={56} />
+              </div>
               <h2 style={{ fontSize: "1.75rem", fontWeight: 800, marginBottom: "0.5rem" }}>
                 Sesi Hafalan Leitner Selesai!
               </h2>
@@ -1025,7 +1039,7 @@ export default function LeitnerHafalanPage() {
                 Anda telah menyelesaikan semua kartu dalam sesi ini. Pertahankan streak hafalan Anda!
               </p>
               <ActionButton onClick={() => setMode("overview")} style={{ margin: "0 auto" }}>
-                Kembali ke Overview 🏠
+                Kembali ke Overview <EmojiSvg symbol="🏠" size={17} color="#ffffff" />
               </ActionButton>
             </QuizContainer>
           )}

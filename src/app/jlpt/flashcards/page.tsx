@@ -2,6 +2,7 @@
 /* eslint-disable react-hooks/preserve-manual-memoization */
 
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 import { playJapaneseAudio } from "@/lib/audio";
 import {
   allGrammar,
@@ -2285,7 +2286,7 @@ function FlashcardContent() {
                   }, 200);
                 }}
               >
-                ✕
+                <EmojiSvg symbol="✕" size={18} color="currentColor" />
               </CloseModalBtn>
             </ModalHeader>
             <ModalLayout>
@@ -3762,9 +3763,9 @@ function FlashcardContent() {
                               <div style={{ marginTop: "2rem" }}>
                                 <EduNote>
                                   <span
-                                    style={{ fontSize: "1rem", lineHeight: 1 }}
+                                    style={{ display: "inline-flex", lineHeight: 1 }}
                                   >
-                                    💡
+                                    <EmojiSvg symbol="💡" size={17} />
                                   </span>
                                   <div>
                                     <strong>Catatan Level:</strong> Kosakata
@@ -4596,8 +4597,8 @@ function FlashcardContent() {
                           ].includes(k.level || ""),
                       ) && (
                         <EduNote>
-                          <span style={{ fontSize: "1rem", lineHeight: 1 }}>
-                            💡
+                          <span style={{ display: "inline-flex", lineHeight: 1 }}>
+                            <EmojiSvg symbol="💡" size={17} />
                           </span>
                           <div>
                             <strong>Catatan Level:</strong> Kosakata tingkat

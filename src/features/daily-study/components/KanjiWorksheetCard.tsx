@@ -5,6 +5,7 @@ import styled from "styled-components";
 import { DetailedItemData } from "../types";
 import { playJapaneseAudio } from "@/lib/audio";
 import { getStrokePaths } from "../utils/strokePaths";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const CardContainer = styled.div`
   background: var(--surface);
@@ -162,6 +163,7 @@ const AudioButtons = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 6px;
     padding: 0.55rem 0.85rem;
     border-radius: 12px;
     font-size: 0.85rem;
@@ -353,8 +355,12 @@ export function KanjiWorksheetCard({ item }: Props) {
           <StrokeBadge>({strokeCount} strokes)</StrokeBadge>
 
           <AudioButtons>
-            <button onClick={() => handleAudio(1.0)}>🔊 Suara (1x)</button>
-            <button onClick={() => handleAudio(0.7)}>🐢 0.7x</button>
+            <button onClick={() => handleAudio(1.0)}>
+              <EmojiSvg symbol="🔊" size={15} color="currentColor" /> Suara (1x)
+            </button>
+            <button onClick={() => handleAudio(0.7)}>
+              <EmojiSvg symbol="🐢" size={15} color="currentColor" /> 0.7x
+            </button>
           </AudioButtons>
 
           <KanaInfoGrid>
@@ -396,8 +402,12 @@ export function KanjiWorksheetCard({ item }: Props) {
               <StrokeBadge>({strokeCount} strokes)</StrokeBadge>
 
               <AudioButtons>
-                <button onClick={() => handleAudio(1.0)}>🔊 Suara (1x)</button>
-                <button onClick={() => handleAudio(0.7)}>🐢 0.7x</button>
+                <button onClick={() => handleAudio(1.0)}>
+                  <EmojiSvg symbol="🔊" size={15} color="currentColor" /> Suara (1x)
+                </button>
+                <button onClick={() => handleAudio(0.7)}>
+                  <EmojiSvg symbol="🐢" size={15} color="currentColor" /> 0.7x
+                </button>
               </AudioButtons>
             </HeroBox>
           </Cell>
@@ -488,8 +498,12 @@ export function KanjiWorksheetCard({ item }: Props) {
             <StrokeBadge>({strokeCount} strokes)</StrokeBadge>
 
             <AudioButtons>
-              <button onClick={() => handleAudio(1.0)}>🔊 Suara (1x)</button>
-              <button onClick={() => handleAudio(0.7)}>🐢 0.7x</button>
+              <button onClick={() => handleAudio(1.0)}>
+                <EmojiSvg symbol="🔊" size={15} color="currentColor" /> Suara (1x)
+              </button>
+              <button onClick={() => handleAudio(0.7)}>
+                <EmojiSvg symbol="🐢" size={15} color="currentColor" /> 0.7x
+              </button>
             </AudioButtons>
           </HeroBox>
         </Cell>

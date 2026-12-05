@@ -9,6 +9,7 @@ import { speakingExercises, KaiwaLine } from "@/data/speaking";
 import { useProgress } from "@/context/ProgressContext";
 import { ClickableJapaneseText } from "@/components/common/ClickableJapaneseText";
 import { playJapaneseAudio } from "@/lib/audio";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const Container = styled.div`
   display: flex;
@@ -494,8 +495,8 @@ export default function KaiwaRoleplayPage() {
         <ControlsArea>
           {status === "fin" ? (
             <>
-              <StatusIndicator $status="fin">
-                🎉 Roleplay Complete!
+              <StatusIndicator $status="fin" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+                <EmojiSvg symbol="🎉" size={22} /> Roleplay Complete!
               </StatusIndicator>
               <HintBox>You did a great job completing the scenario.</HintBox>
             </>
@@ -611,9 +612,13 @@ export default function KaiwaRoleplayPage() {
               marginTop: "3rem",
               color: "var(--text-secondary)",
               fontWeight: 600,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "0.5rem",
             }}
           >
-            🗣️ Please complete the roleplay scenario to mark it as completed.
+            <EmojiSvg symbol="🗣️" size={18} /> Please complete the roleplay scenario to mark it as completed.
           </div>
         )}
 
@@ -646,10 +651,12 @@ export default function KaiwaRoleplayPage() {
 
         {isCompleted && (
           <NextStepsContainer>
-            <NavBtn href="/study/speaking">⬅ Back to List</NavBtn>
+            <NavBtn href="/study/speaking" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <EmojiSvg symbol="⬅" size={16} color="currentColor" /> Back to List
+            </NavBtn>
             {nextExercise && (
-              <NavBtn href={`/study/speaking/${nextExercise.id}`} $primary>
-                Next Roleplay ➡
+              <NavBtn href={`/study/speaking/${nextExercise.id}`} $primary style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                Next Roleplay <EmojiSvg symbol="➡" size={16} color="currentColor" />
               </NavBtn>
             )}
           </NextStepsContainer>

@@ -5,6 +5,7 @@ import styled from "styled-components";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { useReading } from "./hooks/useReading";
 import { StoryCard } from "./components/StoryCard";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const Container = styled.div`
   max-width: 1400px;
@@ -164,7 +165,9 @@ export default function ReadingListFeature() {
       <Breadcrumbs items={[{ label: "Home", href: "/" }]} current="Modul Bacaan" />
 
       <HeaderSection>
-        <Title>📖 Modul Bacaan Interaktif</Title>
+        <Title style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
+          <EmojiSvg symbol="📖" size={34} /> Modul Bacaan Interaktif
+        </Title>
         <Subtitle>
           Tingkatkan pemahaman bacaan (*Dokkai*) dan kosakata bahasa Jepang melalui cerita pendek & artikel tergradasi.
         </Subtitle>
@@ -216,8 +219,8 @@ export default function ReadingListFeature() {
           ))}
         </Grid>
       ) : (
-        <EmptyBox>
-          🔍 Tidak ada bacaan yang cocok dengan kata kunci/filter pilihanmu.
+        <EmptyBox style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
+          <EmojiSvg symbol="🔍" size={18} /> Tidak ada bacaan yang cocok dengan kata kunci/filter pilihanmu.
         </EmptyBox>
       )}
     </Container>
