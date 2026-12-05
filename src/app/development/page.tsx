@@ -513,7 +513,7 @@ export default function DevelopmentPage() {
       {/* Flagship Feature: Kanji Kaiwa Studio */}
       <FlagshipCard style={{ background: "linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.18) 100%)", borderColor: "rgba(99, 102, 241, 0.4)" }}>
         <FlagshipBadge style={{ background: "#6366f1", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-          Fitur Baru • Experimental Kaiwa Labs <EmojiSvg symbol="💬" size={14} color="#ffffff" />
+          Dirilis Resmi • Menu Utama <EmojiSvg symbol="💬" size={14} color="#ffffff" />
         </FlagshipBadge>
         <FlagshipContent>
           <FlagshipInfo>
@@ -539,8 +539,8 @@ export default function DevelopmentPage() {
               </FeaturePill>
             </FeaturePillGrid>
 
-            <PrimaryCTAButton href="/development/kanji-kaiwa" style={{ background: "linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)", display: "inline-flex", alignItems: "center", gap: "8px" }}>
-              <EmojiSvg symbol="💬" size={18} color="#ffffff" /> Coba Kanji Kaiwa Studio
+            <PrimaryCTAButton href="/study/kanji-kaiwa" style={{ background: "linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+              <EmojiSvg symbol="💬" size={18} color="#ffffff" /> Buka Kanji Kaiwa Studio
             </PrimaryCTAButton>
           </FlagshipInfo>
         </FlagshipContent>
@@ -549,38 +549,38 @@ export default function DevelopmentPage() {
       {/* Flagship Feature 1: Simulasi Ujian JLPT N5 */}
       <FlagshipCard style={{ background: "linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(59, 130, 246, 0.15) 100%)", borderColor: "rgba(16, 185, 129, 0.4)" }}>
         <FlagshipBadge style={{ background: "#10b981", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-          Beta Siap Dicoba • Module Baru <TrophyColoredSvg size={14} />
+          Tersedia Penuh • N5 – N1 <TrophyColoredSvg size={14} />
         </FlagshipBadge>
         <FlagshipContent>
           <FlagshipInfo>
             <h2 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
-              <TrophyColoredSvg size={24} /> Simulasi Ujian Resmi JLPT N5 (Single-Page Quiz)
+              <TrophyColoredSvg size={24} /> Simulasi Ujian Resmi JLPT N5 – N1
             </h2>
             <p>
-              Simulasi ujian resmi JLPT N5 lengkap (70 Soal: Moji/Goi, Bunpou/Dokkai, Choukai) dengan countdown timer per seksi, lembar jawab digital, audio percakapan, &amp; sertifikat kelulusan.
+              Simulasi ujian resmi JLPT lengkap untuk seluruh level N5, N4, N3, N2, dan N1 (70 Soal: Moji/Goi, Bunpou/Dokkai, Choukai) dengan countdown timer resmi, lembar jawab digital, audio percakapan, &amp; sertifikat kelulusan per level.
             </p>
 
             <FeaturePillGrid>
               <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                <EmojiSvg symbol="⏱️" size={15} /> Timer Ujian 90 Menit
+                <EmojiSvg symbol="⏱️" size={15} /> Timer Ujian Resmi
               </FeaturePill>
               <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                <EmojiSvg symbol="📝" size={15} /> 70 Soal Standar JEES
+                <EmojiSvg symbol="📝" size={15} /> 70 Soal per Level
               </FeaturePill>
               <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
                 <EmojiSvg symbol="🎧" size={15} /> Pemutar Audio Choukai
               </FeaturePill>
               <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                <EmojiSvg symbol="📜" size={15} /> Sertifikat &amp; Rapor Poin
+                <EmojiSvg symbol="📜" size={15} /> Sertifikat N5 – N1
               </FeaturePill>
             </FeaturePillGrid>
 
             <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
               <PrimaryCTAButton href="/development/jlpt-simulasi" style={{ background: "linear-gradient(135deg, #10b981 0%, #059669 100%)", display: "inline-flex", alignItems: "center", gap: "8px" }}>
-                <EmojiSvg symbol="🚀" size={18} color="#ffffff" /> Mulai Simulasi Ujian JLPT N5
+                <EmojiSvg symbol="🚀" size={18} color="#ffffff" /> Mulai Simulasi JLPT (N5 – N1)
               </PrimaryCTAButton>
               <PrimaryCTAButton href="/development/jlpt-sertifikat" style={{ background: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)", display: "inline-flex", alignItems: "center", gap: "8px" }}>
-                <EmojiSvg symbol="📜" size={18} color="#ffffff" /> Lihat Pratinjau Sertifikat N5
+                <EmojiSvg symbol="📜" size={18} color="#ffffff" /> Pratinjau Sertifikat N5 – N1
               </PrimaryCTAButton>
             </div>
           </FlagshipInfo>
@@ -590,7 +590,7 @@ export default function DevelopmentPage() {
       {/* Flagship Feature 2: Hafalan Memorization System */}
       <FlagshipCard>
         <FlagshipBadge style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-          Beta Tersedia • Fitur Unggulan <EmojiSvg symbol="🚀" size={14} color="#ffffff" />
+          Dirilis Resmi • Menu Utama <EmojiSvg symbol="🚀" size={14} color="#ffffff" />
         </FlagshipBadge>
         <FlagshipContent>
           <FlagshipInfo>
@@ -618,8 +618,8 @@ export default function DevelopmentPage() {
               </FeaturePill>
             </FeaturePillGrid>
 
-            <PrimaryCTAButton href="/development/hafalan" style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
-              <EmojiSvg symbol="🚀" size={18} color="#ffffff" /> Coba Fitur Hafalan Sekarang
+            <PrimaryCTAButton href="/hafalan" style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+              <EmojiSvg symbol="🚀" size={18} color="#ffffff" /> Buka Sistem Hafalan Leitner
             </PrimaryCTAButton>
           </FlagshipInfo>
         </FlagshipContent>
@@ -628,7 +628,7 @@ export default function DevelopmentPage() {
       {/* Flagship Feature 3: Sakura Grammar Lab */}
       <FlagshipCard style={{ background: "linear-gradient(135deg, rgba(236, 72, 153, 0.12) 0%, rgba(139, 92, 246, 0.15) 100%)", borderColor: "rgba(236, 72, 153, 0.4)" }}>
         <FlagshipBadge style={{ background: "#ec4899", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-          Beta Tersedia • Sakura Grammar <EmojiSvg symbol="📖" size={14} color="#ffffff" />
+          Dirilis Resmi • Menu Utama <EmojiSvg symbol="📖" size={14} color="#ffffff" />
         </FlagshipBadge>
         <FlagshipContent>
           <FlagshipInfo>

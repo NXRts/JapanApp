@@ -17,7 +17,7 @@ import {
   StreakFireSvg,
 } from "@/components/icons/GamificationIcons";
 import Link from "next/link";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import styled, { keyframes } from "styled-components";
 
 /* ─── Shared Modal Overlay & Container ───────────────────────────────────── */
@@ -184,43 +184,47 @@ const ActionBtn = styled.button<{
 /* ─── 1. COURSE / FLAG SELECTOR MODAL ─────────────────────────────────────── */
 export function CourseModal({ onClose }: { onClose: () => void }) {
   useLockBodyScroll(onClose);
-  const levels = [
+  const { progress, setSelectedCourse } = useProgress();
+  const [chosenCourse, setChosenCourse] = useState<
+    "n5" | "n4" | "n3" | "n2" | "n1"
+  >(progress.selectedCourse || "n5");
+
+  const levels: {
+    id: "n5" | "n4" | "n3" | "n2" | "n1";
+    title: string;
+    desc: string;
+  }[] = [
     {
       id: "n5",
       title: "JLPT N5 - Pemula",
       desc: "Dasar Kanji, Kana, & Percakapan Harian",
-      badge: "Aktif",
-      active: true,
     },
     {
       id: "n4",
       title: "JLPT N4 - Menengah Bawah",
       desc: "Tata bahasa dasar lanjut & Kanji N4",
-      badge: "Segera",
-      active: false,
     },
     {
       id: "n3",
       title: "JLPT N3 - Menengah",
       desc: "Percakapan alami & Bacaan sedang",
-      badge: "Segera",
-      active: false,
     },
     {
       id: "n2",
       title: "JLPT N2 - Lanjutan",
       desc: "Pemahaman bisnis & Bahasa Jepang kompleks",
-      badge: "Segera",
-      active: false,
     },
     {
       id: "n1",
       title: "JLPT N1 - Mahir",
       desc: "Tingkat penutur asli & Artikel ilmiah",
-      badge: "Segera",
-      active: false,
     },
   ];
+
+  const handleConfirm = () => {
+    setSelectedCourse(chosenCourse);
+    onClose();
+  };
 
   return (
     <Overlay onClick={onClose}>
@@ -230,73 +234,96 @@ export function CourseModal({ onClose }: { onClose: () => void }) {
           <CountryFlagSvg country="JP" size={24} /> Bahasa Jepang (JLPT)
         </ModalTitle>
         <ModalSub>
-          Pilih tingkat pembelajaran aktif kamu untuk menyesuaikan materi kuis &
-          roadmap.
+          Pilih tingkat pembelajaran aktif kamu untuk menyesuaikan materi kuis,
+          simulasi ujian, &amp; roadmap.
         </ModalSub>
 
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "0.85rem",
-            marginBottom: "1.5rem",
+            gap: "0.75rem",
+            marginBottom: "1.25rem",
           }}
         >
-          {levels.map((lvl) => (
-            <div
-              key={lvl.id}
-              style={{
-                background:
-                  lvl.id === "n5"
-                    ? "rgba(var(--primary-rgb), 0.12)"
+          {levels.map((lvl) => {
+            const isSelected = chosenCourse === lvl.id;
+            return (
+              <div
+                key={lvl.id}
+                onClick={() => setChosenCourse(lvl.id)}
+                style={{
+                  background: isSelected
+                    ? "rgba(var(--primary-rgb), 0.14)"
                     : "rgba(255, 255, 255, 0.03)",
-                border:
-                  lvl.id === "n5"
+                  border: isSelected
                     ? "1.5px solid var(--primary)"
                     : "1px solid var(--border)",
-                borderRadius: "16px",
-                padding: "1rem",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                cursor: lvl.id === "n5" ? "pointer" : "not-allowed",
-                opacity: lvl.id === "n5" ? 1 : 0.6,
-              }}
-            >
-              <div>
-                <div style={{ fontWeight: 800, fontSize: "0.95rem" }}>
-                  {lvl.title}
-                </div>
-                <div
-                  style={{
-                    fontSize: "0.8rem",
-                    color: "var(--text-secondary)",
-                    marginTop: "0.2rem",
-                  }}
-                >
-                  {lvl.desc}
-                </div>
-              </div>
-              <span
-                style={{
-                  fontSize: "0.75rem",
-                  fontWeight: 800,
-                  padding: "0.2rem 0.5rem",
-                  borderRadius: "8px",
-                  background: "rgba(255,255,255,0.08)",
-                  display: "inline-flex",
+                  borderRadius: "16px",
+                  padding: "0.9rem 1rem",
+                  display: "flex",
                   alignItems: "center",
-                  gap: "4px",
+                  justifyContent: "space-between",
+                  cursor: "pointer",
+                  transition: "all 0.15s ease",
                 }}
               >
-                <EmojiSvg symbol={lvl.active ? "🟢" : "🔒"} size={13} />
-                {lvl.badge}
-              </span>
-            </div>
-          ))}
+                <div>
+                  <div style={{ fontWeight: 800, fontSize: "0.95rem" }}>
+                    {lvl.title}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: "0.8rem",
+                      color: "var(--text-secondary)",
+                      marginTop: "0.2rem",
+                    }}
+                  >
+                    {lvl.desc}
+                  </div>
+                </div>
+                <span
+                  style={{
+                    fontSize: "0.75rem",
+                    fontWeight: 800,
+                    padding: "0.25rem 0.6rem",
+                    borderRadius: "8px",
+                    background: isSelected
+                      ? "rgba(16, 185, 129, 0.18)"
+                      : "rgba(255,255,255,0.08)",
+                    color: isSelected ? "#10b981" : "var(--text-secondary)",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "4px",
+                  }}
+                >
+                  <EmojiSvg symbol={isSelected ? "🟢" : "✅"} size={13} />
+                  {isSelected ? "Aktif" : "Terbuka"}
+                </span>
+              </div>
+            );
+          })}
         </div>
 
-        <ActionBtn onClick={onClose}>Simpan & Lanjutkan</ActionBtn>
+        <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
+          <ActionBtn onClick={handleConfirm}>
+            Simpan &amp; Lanjutkan ({chosenCourse.toUpperCase()})
+          </ActionBtn>
+          <Link
+            href={`/development/jlpt-simulasi/${chosenCourse.toUpperCase()}`}
+            onClick={handleConfirm}
+            style={{
+              textAlign: "center",
+              fontSize: "0.82rem",
+              fontWeight: 800,
+              color: "var(--primary)",
+              textDecoration: "none",
+              padding: "0.4rem",
+            }}
+          >
+            Buka Simulasi Ujian JLPT {chosenCourse.toUpperCase()} →
+          </Link>
+        </div>
       </ModalBox>
     </Overlay>
   );

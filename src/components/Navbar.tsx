@@ -1625,17 +1625,20 @@ function MoreIcon() {
 const PopoverMenu = styled.div<{ $isOpen: boolean }>`
   position: absolute;
   left: 215px;
-  top: -180px;
-  width: 240px;
+  bottom: -96px;
+  width: 268px;
+  max-height: min(82vh, 560px);
+  overflow-y: auto;
+  scrollbar-width: thin;
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 20px;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
-  padding: 0.5rem;
+  padding: 0.45rem;
   z-index: 1000;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.15rem;
   opacity: ${({ $isOpen }) => ($isOpen ? 1 : 0)};
   transform: ${({ $isOpen }) =>
     $isOpen ? "scale(1) translateY(0)" : "scale(0.95) translateY(10px)"};
@@ -1646,16 +1649,17 @@ const PopoverMenu = styled.div<{ $isOpen: boolean }>`
 const PopoverItem = styled.div`
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 0.65rem 0.85rem;
+  gap: 10px;
+  padding: 0.52rem 0.8rem;
   border-radius: 12px;
   color: var(--text-secondary);
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.2s ease;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 
   &:hover {
     background: rgba(var(--primary-rgb), 0.08);
@@ -2227,6 +2231,47 @@ export function Navbar() {
 
               <PopoverMenu $isOpen={isLainnyaOpen}>
                 <Link
+                  href="/study/kanji-kaiwa"
+                  style={{ textDecoration: "none", color: "inherit" }}
+                  onClick={() => setIsLainnyaOpen(false)}
+                >
+                  <PopoverItem>
+                    <EmojiSvg symbol="💬" size={18} color="#6366f1" />
+                    Kanji Kaiwa Studio
+                  </PopoverItem>
+                </Link>
+                <Link
+                  href="/hafalan"
+                  style={{ textDecoration: "none", color: "inherit" }}
+                  onClick={() => setIsLainnyaOpen(false)}
+                >
+                  <PopoverItem>
+                    <EmojiSvg symbol="🃏" size={18} color="#10b981" />
+                    Hafalan 5-Box Leitner
+                  </PopoverItem>
+                </Link>
+                <Link
+                  href="/grammar/lessons"
+                  style={{ textDecoration: "none", color: "inherit" }}
+                  onClick={() => setIsLainnyaOpen(false)}
+                >
+                  <PopoverItem>
+                    <EmojiSvg symbol="🌸" size={18} color="#ec4899" />
+                    Sakura Grammar Lab
+                  </PopoverItem>
+                </Link>
+                <Link
+                  href="/development/jlpt-simulasi"
+                  style={{ textDecoration: "none", color: "inherit" }}
+                  onClick={() => setIsLainnyaOpen(false)}
+                >
+                  <PopoverItem>
+                    <EmojiSvg symbol="🏆" size={18} color="#f59e0b" />
+                    Simulasi JLPT N5–N1
+                  </PopoverItem>
+                </Link>
+                <PopoverDivider />
+                <Link
                   href="/practice-sheets"
                   style={{ textDecoration: "none", color: "inherit" }}
                   onClick={() => setIsLainnyaOpen(false)}
@@ -2704,6 +2749,30 @@ export function Navbar() {
                     </svg>
                   </StyledLink>
                   <DropdownMenu>
+                    <DropdownItem
+                      href="/study/kanji-kaiwa"
+                      $active={pathname.startsWith("/study/kanji-kaiwa")}
+                    >
+                      Kanji Kaiwa Studio
+                    </DropdownItem>
+                    <DropdownItem
+                      href="/hafalan"
+                      $active={pathname.startsWith("/hafalan")}
+                    >
+                      Hafalan 5-Box Leitner
+                    </DropdownItem>
+                    <DropdownItem
+                      href="/grammar/lessons"
+                      $active={pathname.startsWith("/grammar/lessons")}
+                    >
+                      Sakura Grammar Lab
+                    </DropdownItem>
+                    <DropdownItem
+                      href="/development/jlpt-simulasi"
+                      $active={pathname.startsWith("/development/jlpt-simulasi")}
+                    >
+                      Simulasi JLPT N5–N1
+                    </DropdownItem>
                     <DropdownItem
                       href="/materi"
                       $active={pathname.startsWith("/materi")}

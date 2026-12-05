@@ -6,6 +6,7 @@ import { EmojiSvg } from "@/components/icons/EmojiSvg";
 import { SakuraSvg } from "@/components/icons/GamificationIcons";
 
 export interface JlptCertificateProps {
+  level?: "N5" | "N4" | "N3" | "N2" | "N1";
   totalPassed: boolean;
   totalScore: number;
   sectionScores: {
@@ -102,6 +103,7 @@ const PrintImageContainer = styled.div`
 `;
 
 export function JlptCertificate({
+  level = "N5",
   totalPassed,
   totalScore,
   sectionScores,
@@ -285,7 +287,7 @@ export function JlptCertificate({
     try {
       const pngUrl = await generateCertificateCanvasImage();
       const downloadLink = document.createElement("a");
-      downloadLink.download = `sertifikat-jlpt-n5-${participantName
+      downloadLink.download = `sertifikat-jlpt-${level.toLowerCase()}-${participantName
         .toLowerCase()
         .replace(/[^a-z0-9]/g, "-")}.png`;
       downloadLink.href = pngUrl;
@@ -305,7 +307,7 @@ export function JlptCertificate({
       <PrintStyleFix />
       {printImgUrl && (
         <PrintImageContainer className="print-image-container">
-          <img src={printImgUrl} alt="Sertifikat Resmi JLPT N5" />
+          <img src={printImgUrl} alt={`Sertifikat Resmi JLPT ${level}`} />
         </PrintImageContainer>
       )}
       <CertificateContainer>
@@ -436,11 +438,11 @@ export function JlptCertificate({
                 </InfoRow>
                 <InfoRow>
                   <label>レベル / Level:</label>
-                  <span className="level">JLPT N5</span>
+                  <span className="level">JLPT {level}</span>
                 </InfoRow>
                 <InfoRow>
                   <label>合否 / Result:</label>
-                  <span className="result-pass">N5 合格 / PASSED</span>
+                  <span className="result-pass">{level} 合格 / PASSED</span>
                 </InfoRow>
               </InfoTable>
 
