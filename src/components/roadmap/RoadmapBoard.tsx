@@ -2,6 +2,7 @@
 
 import React from "react";
 import styled from "styled-components";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 import { Lesson } from "@/data/lessonsData";
 import {
   RoadmapInteractiveNode,
@@ -172,7 +173,9 @@ export function RoadmapBoard({
   if (!lessons || lessons.length === 0) {
     return (
       <EmptyState>
-        <div className="icon">🔍</div>
+        <div className="icon" style={{ display: "flex", justifyContent: "center" }}>
+          <EmojiSvg symbol="🔍" size={40} />
+        </div>
         <div className="title">Tidak Ada Pelajaran Ditemukan</div>
         <p>Coba pilih filter skill atau tingkatan lain di atas.</p>
       </EmptyState>

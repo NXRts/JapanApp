@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { MATERI_CATALOG, MateriItem } from "@/data/materiData";
 import { LightBulbIcon } from "@/components/icons/AppIcons";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 // ─── ANIMATIONS ─────────────────────────────────────────────────────────────
 const fadeIn = keyframes`
@@ -867,7 +868,7 @@ function RenderIcon({ type }: { type: MateriItem["iconType"] }) {
         </svg>
       );
     default:
-      return <span>⭐</span>;
+      return <EmojiSvg symbol="⭐" size={20} />;
   }
 }
 
@@ -931,7 +932,9 @@ export default function MateriHubPage() {
         {/* HERO HEADER */}
         <HeroHeader>
           <HeroBadge>
-            <span>📚 Pusat Materi Pembelajaran</span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <EmojiSvg symbol="📚" size={16} /> Pusat Materi Pembelajaran
+            </span>
           </HeroBadge>
           <Title>
             Learning Materials
@@ -946,7 +949,9 @@ export default function MateriHubPage() {
         {/* PROGRESS BANNER */}
         <ProgressBanner>
           <ProgressInfo>
-            <ProgressIconBadge>🎯</ProgressIconBadge>
+            <ProgressIconBadge>
+              <EmojiSvg symbol="🎯" size={24} />
+            </ProgressIconBadge>
             <ProgressTextGroup>
               <div className="head">Target Pembelajaran Terstruktur</div>
               <div className="desc">
@@ -954,8 +959,8 @@ export default function MateriHubPage() {
               </div>
             </ProgressTextGroup>
           </ProgressInfo>
-          <ResumeBtn onClick={() => router.push("/grammar")}>
-            🚀 Lanjutkan Belajar
+          <ResumeBtn onClick={() => router.push("/grammar")} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+            <EmojiSvg symbol="🚀" size={17} color="#ffffff" /> Lanjutkan Belajar
           </ResumeBtn>
         </ProgressBanner>
 
@@ -989,20 +994,20 @@ export default function MateriHubPage() {
           </SearchRow>
 
           <CategoryTabs>
-            <CategoryTabBtn $active={activeTab === "all"} onClick={() => setActiveTab("all")}>
-              📚 Semua Modul
+            <CategoryTabBtn $active={activeTab === "all"} onClick={() => setActiveTab("all")} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <EmojiSvg symbol="📚" size={16} color={activeTab === "all" ? "#ffffff" : undefined} /> Semua Modul
             </CategoryTabBtn>
-            <CategoryTabBtn $active={activeTab === "curriculum"} onClick={() => setActiveTab("curriculum")}>
-              🎓 Kurikulum Utama
+            <CategoryTabBtn $active={activeTab === "curriculum"} onClick={() => setActiveTab("curriculum")} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <EmojiSvg symbol="🎓" size={16} color={activeTab === "curriculum" ? "#ffffff" : undefined} /> Kurikulum Utama
             </CategoryTabBtn>
-            <CategoryTabBtn $active={activeTab === "guides"} onClick={() => setActiveTab("guides")}>
-              💡 Tips & Strategi
+            <CategoryTabBtn $active={activeTab === "guides"} onClick={() => setActiveTab("guides")} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <EmojiSvg symbol="💡" size={16} color={activeTab === "guides" ? "#ffffff" : undefined} /> Tips & Strategi
             </CategoryTabBtn>
-            <CategoryTabBtn $active={activeTab === "printables"} onClick={() => setActiveTab("printables")}>
-              📝 Printable Sheets
+            <CategoryTabBtn $active={activeTab === "printables"} onClick={() => setActiveTab("printables")} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <EmojiSvg symbol="📝" size={16} color={activeTab === "printables" ? "#ffffff" : undefined} /> Printable Sheets
             </CategoryTabBtn>
-            <CategoryTabBtn $active={activeTab === "cheatsheets"} onClick={() => setActiveTab("cheatsheets")}>
-              🔖 Cheat Sheets
+            <CategoryTabBtn $active={activeTab === "cheatsheets"} onClick={() => setActiveTab("cheatsheets")} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <EmojiSvg symbol="🔖" size={16} color={activeTab === "cheatsheets" ? "#ffffff" : undefined} /> Cheat Sheets
             </CategoryTabBtn>
           </CategoryTabs>
         </ControlsSection>
@@ -1010,7 +1015,9 @@ export default function MateriHubPage() {
         {/* MATERIALS GRID */}
         {filteredMaterials.length === 0 ? (
           <EmptyState>
-            <div className="icon">📭</div>
+            <div className="icon" style={{ display: "flex", justifyContent: "center" }}>
+              <EmojiSvg symbol="📭" size={40} />
+            </div>
             <div className="head">Materi Tidak Ditemukan</div>
             <p>Coba gunakan kata kunci lain atau ubah filter level JLPT Anda.</p>
           </EmptyState>
@@ -1032,8 +1039,9 @@ export default function MateriHubPage() {
                           $bookmarked={isBookmarked}
                           onClick={(e) => toggleBookmark(item.id, e)}
                           title={isBookmarked ? "Hapus dari Bookmark" : "Simpan ke Bookmark"}
+                          style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}
                         >
-                          {isBookmarked ? "★" : "☆"}
+                          <EmojiSvg symbol={isBookmarked ? "★" : "☆"} size={16} color={isBookmarked ? "#f59e0b" : "currentColor"} />
                         </BookmarkBtn>
                       </BadgeRow>
                     </CardHeaderRow>
@@ -1046,8 +1054,12 @@ export default function MateriHubPage() {
                     <CardDescription>{item.description}</CardDescription>
 
                     <CardMetaRow>
-                      <span>⏱️ {item.duration}</span>
-                      <span>📖 {item.modulesCount} Sub-topik</span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                        <EmojiSvg symbol="⏱️" size={14} /> {item.duration}
+                      </span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                        <EmojiSvg symbol="📖" size={14} /> {item.modulesCount} Sub-topik
+                      </span>
                     </CardMetaRow>
                   </div>
 
@@ -1067,8 +1079,8 @@ export default function MateriHubPage() {
                     </ActionLinkBtn>
 
                     {item.cheatSheetPreview && (
-                      <PreviewBtn onClick={() => setPreviewItem(item)}>
-                        👁️ Ringkasan
+                      <PreviewBtn onClick={() => setPreviewItem(item)} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                        <EmojiSvg symbol="👁️" size={15} /> Ringkasan
                       </PreviewBtn>
                     )}
                   </CardFooterRow>
@@ -1083,15 +1095,21 @@ export default function MateriHubPage() {
       {previewItem && previewItem.cheatSheetPreview && (
         <ModalOverlay onClick={() => setPreviewItem(null)}>
           <ModalCard onClick={(e) => e.stopPropagation()}>
-            <CloseModalBtn onClick={() => setPreviewItem(null)}>✕</CloseModalBtn>
-            <ModalTitle>
-              <span>🔖</span> {previewItem.cheatSheetPreview.summaryTitle}
+            <CloseModalBtn onClick={() => setPreviewItem(null)}>
+              <EmojiSvg symbol="✕" size={18} color="currentColor" />
+            </CloseModalBtn>
+            <ModalTitle style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+              <EmojiSvg symbol="🔖" size={20} /> {previewItem.cheatSheetPreview.summaryTitle}
             </ModalTitle>
             {previewItem.cheatSheetPreview.points.map((pt, idx) => (
               <PreviewPoint key={idx}>
                 <div className="point-title">{pt.title}</div>
                 <div className="point-desc">{pt.desc}</div>
-                {pt.example && <div className="point-example">💡 Contoh: {pt.example}</div>}
+                {pt.example && (
+                  <div className="point-example" style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                    <EmojiSvg symbol="💡" size={14} /> Contoh: {pt.example}
+                  </div>
+                )}
               </PreviewPoint>
             ))}
             <div style={{ marginTop: "1.5rem", textTransform: "none" }}>

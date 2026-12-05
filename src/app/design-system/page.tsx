@@ -7,6 +7,24 @@ import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { ToriiPhaseHeader } from "@/components/mobile/ToriiPhaseHeader";
 import { HankoSkillCard } from "@/components/mobile/HankoSkillCard";
 import { InkProgressBar } from "@/components/mobile/InkProgressBar";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import {
+  BoltSvg,
+  CountryFlagSvg,
+  CrownSvg,
+  FoxMascotSvg,
+  GemSvg,
+  GiftBoxSvg,
+  HeartSvg,
+  LeagueEmblemSvg,
+  MedalSvg,
+  SakuraSvg,
+  ShieldFreezeSvg,
+  StreakFireSvg,
+  ToriiSvg,
+  TrophyColoredSvg,
+} from "@/components/icons/GamificationIcons";
+import { SpeakerAvatarSvg } from "@/components/icons/SpeakerAvatarSvg";
 
 const fadeIn = keyframes`
   from { opacity: 0; transform: translateY(15px); }
@@ -1272,15 +1290,15 @@ export default function DesignSystemPage() {
             </div>
             <BadgeGrid>
               <HexBadgeContainer>
-                <span className="icon">🔥</span>
+                <span className="icon"><StreakFireSvg size={28} /></span>
                 <span className="title">Streak 7</span>
               </HexBadgeContainer>
               <HexBadgeContainer $gold>
-                <span className="icon">🏆</span>
+                <span className="icon"><TrophyColoredSvg size={28} /></span>
                 <span className="title">JLPT N5</span>
               </HexBadgeContainer>
               <HexBadgeContainer>
-                <span className="icon">✍️</span>
+                <span className="icon"><EmojiSvg symbol="✍️" size={26} color="#ffffff" /></span>
                 <span className="title">Kanji Master</span>
               </HexBadgeContainer>
             </BadgeGrid>
@@ -1639,6 +1657,64 @@ export default function DesignSystemPage() {
                 </div>
               </div>
             </ZenMobilePlayground>
+          </Section>
+
+          {/* 8. Katalog Ikon SVG Resmi JapanApp */}
+          <Section>
+            <SectionHeader>
+              <h2>8. Katalog Resmi Ikon SVG JapanApp</h2>
+            </SectionHeader>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem", lineHeight: 1.6, marginBottom: "1rem" }}>
+              Seluruh ikon gamifikasi, identitas Jepang, UI umum (`EmojiSvg` + `lucide-react`), dan avatar karakter dialog (`SpeakerAvatarSvg`) kini menggunakan vektor SVG seragam tanpa ketergantungan emoji OS.
+            </p>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))",
+                gap: "0.85rem",
+                marginTop: "1rem",
+              }}
+            >
+              {[
+                { label: "StreakFireSvg", el: <StreakFireSvg size={28} /> },
+                { label: "GemSvg", el: <GemSvg size={28} /> },
+                { label: "HeartSvg", el: <HeartSvg size={28} /> },
+                { label: "BoltSvg", el: <BoltSvg size={28} /> },
+                { label: "CrownSvg", el: <CrownSvg size={28} /> },
+                { label: "ShieldFreezeSvg", el: <ShieldFreezeSvg size={28} /> },
+                { label: "TrophyColoredSvg", el: <TrophyColoredSvg size={28} /> },
+                { label: "GiftBoxSvg", el: <GiftBoxSvg size={28} /> },
+                { label: "FoxMascotSvg", el: <FoxMascotSvg size={28} /> },
+                { label: "SakuraSvg", el: <SakuraSvg size={28} /> },
+                { label: "ToriiSvg", el: <ToriiSvg size={28} /> },
+                { label: "CountryFlagSvg", el: <CountryFlagSvg country="JP" size={28} /> },
+                { label: "MedalSvg", el: <MedalSvg tier="gold" size={28} /> },
+                { label: "LeagueEmblemSvg", el: <LeagueEmblemSvg leagueId="diamond" size={28} /> },
+                { label: "Speaker (Chef)", el: <SpeakerAvatarSvg avatar="👨🏻‍🍳" size={32} /> },
+                { label: "Speaker (Doctor)", el: <SpeakerAvatarSvg avatar="👨🏻‍⚕️" size={32} /> },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  style={{
+                    background: "var(--surface)",
+                    border: "1px solid var(--border)",
+                    borderRadius: "14px",
+                    padding: "0.85rem 0.5rem",
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: "0.5rem",
+                    textAlign: "center",
+                  }}
+                >
+                  {item.el}
+                  <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--text-secondary)" }}>
+                    {item.label}
+                  </span>
+                </div>
+              ))}
+            </div>
           </Section>
         </Container>
       </ContentWrapper>

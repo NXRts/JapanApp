@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import styled, { keyframes, createGlobalStyle } from "styled-components";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const ErrorGlobalStyle = createGlobalStyle`
   main {
@@ -134,7 +135,9 @@ export default function Error({
     <>
       <ErrorGlobalStyle />
       <ErrorContainer>
-        <ErrorIcon>🚨</ErrorIcon>
+        <ErrorIcon style={{ display: "flex", justifyContent: "center" }}>
+          <EmojiSvg symbol="🚨" size={64} />
+        </ErrorIcon>
         <ErrorTitle>Something went wrong!</ErrorTitle>
         <ErrorMessage>
           We encountered an unexpected error. This has been logged and our team

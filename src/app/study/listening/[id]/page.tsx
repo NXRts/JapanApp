@@ -10,6 +10,7 @@ import { useProgress } from "@/context/ProgressContext";
 import { ClickableJapaneseText } from "@/components/common/ClickableJapaneseText";
 import { playJapaneseAudio } from "@/lib/audio";
 import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { SpeakerAvatarSvg } from "@/components/icons/SpeakerAvatarSvg";
 
 const Container = styled.div`
   display: flex;
@@ -680,7 +681,9 @@ export default function ListeningDetailPage() {
               <DialogueList>
                 {exercise.dialogue.map((line, idx) => (
                   <DialogueBubble key={idx}>
-                    <Avatar>{line.avatar}</Avatar>
+                    <Avatar>
+                      <SpeakerAvatarSvg avatar={line.avatar} size={42} />
+                    </Avatar>
                     <DialogueContent>
                       <div className="speaker-name">{line.speaker}</div>
                       <ClickableJapaneseText

@@ -6,6 +6,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { grammarLessons } from "@/data/grammarLessons";
 import { useProgress } from "@/context/ProgressContext";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { SakuraSvg } from "@/components/icons/GamificationIcons";
 
 /* ─── Animations ───────────────────────────────────────────────────────── */
 const fadeUp = keyframes`
@@ -624,7 +626,9 @@ export default function GrammarExercisePage({
       <Screen>
         <Container>
           <CompleteWrapper>
-            <TrophyIcon>🌸</TrophyIcon>
+            <TrophyIcon style={{ display: "flex", justifyContent: "center" }}>
+              <SakuraSvg size={56} />
+            </TrophyIcon>
             <TitleComplete>Pelajaran Selesai!</TitleComplete>
             <SubComplete>
               Hebat! Anda telah berhasil menyelesaikan latihan untuk{" "}
@@ -665,7 +669,9 @@ export default function GrammarExercisePage({
       <Container>
         {/* Header with Close and Progress */}
         <Header>
-          <CloseBtn href={`/grammar/lessons/${lessonId}`}>✕</CloseBtn>
+          <CloseBtn href={`/grammar/lessons/${lessonId}`} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+            <EmojiSvg symbol="✕" size={18} color="currentColor" />
+          </CloseBtn>
           <ProgressTrack>
             <ProgressFill $pct={pct} />
           </ProgressTrack>
@@ -763,14 +769,14 @@ export default function GrammarExercisePage({
           {answered ? (
             <>
               <FeedbackText $isCorrect={isCorrect ?? false}>
-                <div className="status-title">
+                <div className="status-title" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                   {isCorrect ? (
                     <>
-                      <span>✓</span> Jawaban Benar!
+                      <EmojiSvg symbol="✓" size={16} color="#10b981" /> Jawaban Benar!
                     </>
                   ) : (
                     <>
-                      <span>✗</span> Kurang Tepat
+                      <EmojiSvg symbol="✗" size={16} color="#ef4444" /> Kurang Tepat
                     </>
                   )}
                 </div>
@@ -786,8 +792,8 @@ export default function GrammarExercisePage({
                   </div>
                 )}
                 {exercise.hint && (
-                  <div className="explanation" style={{ marginTop: "0.2rem" }}>
-                    💡 {exercise.hint}
+                  <div className="explanation" style={{ marginTop: "0.2rem", display: "flex", alignItems: "center", gap: "5px" }}>
+                    <EmojiSvg symbol="💡" size={15} /> {exercise.hint}
                   </div>
                 )}
               </FeedbackText>

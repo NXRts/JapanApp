@@ -4,6 +4,7 @@ import React, { createContext, useContext, useEffect, useState, useMemo } from "
 import { useProgress } from "@/context/ProgressContext";
 import { useRouter } from "next/navigation";
 import styled, { keyframes } from "styled-components";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 export interface AppNotification {
   id: string;
@@ -543,7 +544,9 @@ const subscribeWebPush = async (reg: ServiceWorkerRegistration) => {
       {showPermissionBanner && permission === "default" && (
         <PermissionBannerContainer>
           <div className="banner-text">
-            <span className="banner-title">🔔 Izinkan Notifikasi Sistem</span>
+            <span className="banner-title" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <EmojiSvg symbol="🔔" size={16} /> Izinkan Notifikasi Sistem
+            </span>
             <span className="banner-desc">Dapatkan pengingat Streak & jam belajar harian di HP Anda.</span>
           </div>
           <div className="banner-btns">

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import styled from "styled-components";
 import { KaiwaQuizQuestion } from "../types";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const QuizContainer = styled.div`
   background: var(--surface);
@@ -196,7 +197,9 @@ export function KaiwaQuizSection({ questions, onCompleteQuiz }: Props) {
   return (
     <QuizContainer>
       <QuizHeader>
-        <h3>🧩 Kuis Rumpang Dialog Percakapan</h3>
+        <h3 style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+          <EmojiSvg symbol="🧩" size={18} /> Kuis Rumpang Dialog Percakapan
+        </h3>
         <span className="badge">
           Soal {currentIdx + 1} dari {questions.length}
         </span>
@@ -229,7 +232,17 @@ export function KaiwaQuizSection({ questions, onCompleteQuiz }: Props) {
       {isAnswered && (
         <>
           <ExplanationBox $correct={isCorrect}>
-            <strong>{isCorrect ? "🎉 Jawaban Benar!" : "❌ Belum Tepat!"}</strong>
+            <strong style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              {isCorrect ? (
+                <>
+                  <EmojiSvg symbol="🎉" size={17} /> Jawaban Benar!
+                </>
+              ) : (
+                <>
+                  <EmojiSvg symbol="❌" size={17} /> Belum Tepat!
+                </>
+              )}
+            </strong>
             <p style={{ margin: "0.35rem 0 0 0" }}>{currentQ.explanation}</p>
           </ExplanationBox>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { SakuraSvg } from "@/components/icons/GamificationIcons";
 
 interface Props {
   children: React.ReactNode;
@@ -167,7 +168,9 @@ export class ErrorBoundary extends React.Component<Props, State> {
             fontFamily: "system-ui, -apple-system, sans-serif",
           }}
         >
-          <div style={{ fontSize: "4rem", marginBottom: "1rem" }}>🌸</div>
+          <div style={{ marginBottom: "1rem", display: "flex", justifyContent: "center" }}>
+            <SakuraSvg size={64} />
+          </div>
           <h1
             style={{
               fontSize: "1.75rem",

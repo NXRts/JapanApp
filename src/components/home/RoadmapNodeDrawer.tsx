@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import styled, { keyframes } from "styled-components";
 import Link from "next/link";
 import { LessonIcon } from "./LessonIcon";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 interface NodeData {
   title: string;
@@ -294,7 +295,9 @@ export function RoadmapNodeDrawer({
         <Title>{activeData.title}</Title>
         <Description>{activeData.description}</Description>
 
-        <RewardTag>⭐ +{activeData.expReward} EXP Reward</RewardTag>
+        <RewardTag style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+          <EmojiSvg symbol="⭐" size={15} /> +{activeData.expReward} EXP Reward
+        </RewardTag>
 
         <StartButton href={activeData.href} onClick={handleClose}>
           Start Lesson

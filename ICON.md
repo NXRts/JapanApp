@@ -10,11 +10,11 @@ Dokumentasi terstruktur seluruh aset ikon **SVG** yang sudah aktif serta pemisah
 | :--- | :---: | :---: | :--- |
 | File Statis `.svg` & Brand | **4** | Aktif | `src/app/icon.svg`, `public/jp.svg`, `common/` |
 | Komponen SVG UI Umum | **18** | Aktif | `src/components/icons/AppIcons.tsx` |
-| Komponen SVG Gamifikasi & Jepang | **14** | Aktif (Baru) | `src/components/icons/GamificationIcons.tsx` |
+| Komponen SVG Gamifikasi & Jepang | **14** | Aktif | `src/components/icons/GamificationIcons.tsx` |
+| Komponen SVG Avatar Karakter Dialog | **12+** | Aktif (Baru) | `src/components/icons/SpeakerAvatarSvg.tsx` |
 | Komponen SVG Kurikulum & Roadmap | **10** | Aktif | `src/components/home/LessonIcon.tsx` |
-| Pemeta Universal (`<EmojiSvg />`) | **215+** | Siap Pakai | `src/components/icons/EmojiSvg.tsx` (`lucide-react`) |
-| **Emoji Tuntas / Terpasang di Tahap 1–2B** | **115+** | **Selesai (Tahap 1–2B)** | Navigasi, Header, Modal, Quest, Liga, Games, Profil, Practice Hub, Studio Belajar, & JLPT |
-| **Emoji Antrean Tahap 2C–2E** | **~100** | **Belum Dipasang** | Kamus, Roadmap, Settings, Halaman Sistem, & Avatar Dialog (`Choukai`/`Kaiwa`) |
+| Pemeta Universal (`<EmojiSvg />`) | **218+** | Aktif Penuh | `src/components/icons/EmojiSvg.tsx` (`lucide-react`) |
+| **Migrasi Emoji UI (Tahap 1 – 2E)** | **100%** | **Selesai Penuh** | Seluruh halaman & komponen UI sudah memakai SVG |
 
 ---
 
@@ -63,22 +63,19 @@ Dokumentasi terstruktur seluruh aset ikon **SVG** yang sudah aktif serta pemisah
 | **`LessonIcon.tsx` (10 Ikon)** | `AlphabetIcon`, `VocabularyIcon`, `GrammarIcon`, `ConversationIcon`, `KanjiIcon`, `FinanceIcon`, `TravelIcon`, `TrophyIcon`, `LockIcon`, `CheckIcon` |
 | **Inline `<svg>` Fitur (30+)** | Navigasi (`Home`, `Lessons`, `Characters あ`, `JLPT`, `Quests`, `Practice`, `Quiz`, `Search`, `Settings`, `Bell`, `Help`, `Hamburger`, `More`), Games Hub (`Puzzle`, `Keyboard`, `Sentence`, `Conjugation`, `Cards`, `Daily`), Studio Kanvas (`Play`, `Grid 田`, `Undo`, `Trash`, `Speaker`, `Flip`) |
 
-### A5. Daftar Modul yang Sudah Diimplementasikan ke SVG (Tahap 1, 2A, & 2B)
+### A5. Daftar Modul yang Sudah Diimplementasikan ke SVG (Tahap 1 – 2E)
 
 | Tahap Migrasi | Status | Modul & Komponen yang Sudah Bersih ke SVG |
 | :--- | :---: | :--- |
 | **Tahap 1 — Pondasi, Navigasi, Gamifikasi & Games** | **Selesai** | `GamificationIcons.tsx` (14 SVG), `EmojiSvg.tsx` (218+ mapping), `Navbar`, `Footer`, `RightSidebar`, `GamificationAlert`, `DuolingoModals`, `DuolingoPostLessonModals`, `DailyQuestsSection`, `MonthlyBadgesSidebar`, `MonthlyQuestHero`, `/leaderboard`, `/game`, `memory-match`, `speed-typing`, `sentence-builder`, `conjugation` |
 | **Tahap 2A — Profil, Avatar, Notifikasi & Sertifikat** | **Selesai** | `/profile`, `/profile/edit`, `/notifications`, `JlptCertificate.tsx` (termasuk motif 4 sudut `<SakuraSvg />`), `/stats`, `/sertifikat` |
 | **Tahap 2B — Practice Hub, Study Studio, Kuis & JLPT** | **Selesai** | `/practice`, `DailyDashboard`, `DailyFlashcard`, `IntegrativeQuiz`, `InteractiveStrokeWriter`, `KanjiGridPractice`, `KanjiWorksheetCard`, `/hafalan`, `/review`, `/study/*` (`grammar-drills`, `kana-flashcards`, `listening`, `smart-flashcards`, `speaking`, `vocabulary`, `reading`), `/daily-quiz`, `/quiz/writing`, `/jlpt/*` (`flashcards`, `practice`, `quiz`, `kanji-writer`, `mini-test`), `/jlpt-exam`, `KanjiDetailModal`, `KanjiCard`, `KanaGrid` |
+| **Tahap 2C — Kamus, Roadmap, Materi, Grammar, Settings, & Sistem** | **Selesai** | `DictionarySearchOverlay`, `KamusLightView`, `DictionaryFlashcardModal`, `DictionaryModal`, `/roadmap`, `RoadmapNodeDrawer`, `GridNode`, `RoadmapBoard`, `HankoSkillCard`, `/materi`, `/lessons`, `/learning`, `/characters`, `/lesson`, `/grammar/*`, `/settings`, `/privacy-policy`, `/development/*`, `error.tsx`, `global-error.tsx`, `not-found.tsx`, `ErrorBoundary`, `SplashLoader`, `KanaKeyboard`, `NotificationContext` |
+| **Tahap 2D — Avatar Karakter Dialog (`Choukai` & `Kaiwa`)** | **Selesai** | `SpeakerAvatarSvg.tsx` dipasang di `KaiwaDialogueStream`, `/study/speaking/[id]`, & `/study/listening/[id]` |
+| **Tahap 2E — Audit Akhir & Katalog Design System** | **Selesai** | Audit `.tsx` selesai & katalog resmi SVG ditambahkan di `/design-system` |
 
 ---
 
-## BAGIAN B — BELUM DIIMPLEMENTASIKAN DI HALAMAN (ANTREAN TAHAP 2C–2E)
+## BAGIAN B — SISA ANTREAN MIGRASI
 
-> *Catatan: Seluruh ikon di bawah ini **sudah memiliki mapping SVG siap pakai** di `src/components/icons/EmojiSvg.tsx`, sehingga pada Tahap 2C–2E tinggal mengganti teks emoji di halaman terkait.*
-
-| No | Kategori Halaman Target (Tahap 2C–2E) | Daftar File / Modul Target |
-| :-: | :--- | :--- |
-| 1 | **Tahap 2C — Kamus, Roadmap, & Halaman Sistem** | `DictionarySearchOverlay`, `KamusLightView`, `DictionaryFlashcardModal`, `/roadmap`, `/materi`, `/characters`, `/lesson`, `/learning`, `/grammar/*`, `/settings`, `/development/*`, `error.tsx`, `global-error.tsx`, `not-found.tsx`, `SplashLoader`, `KanaKeyboard` |
-| 2 | **Tahap 2D — Avatar Karakter Dialog (`Choukai` & `Kaiwa`)** | Ilustrasi SVG kustom untuk ~39 avatar pembicara di `speaking.ts`, `listening.ts`, dan `features/kanji-kaiwa/*` |
-| 3 | **Tahap 2E — Pembersihan Akhir & Design System** | Audit akhir seluruh file `.tsx` agar 0 emoji mentah tersisa di UI & pembaruan katalog ikon di `/design-system` |
+> *Seluruh tahap migrasi emoji ke SVG (Tahap 1 hingga Tahap 2E) telah selesai 100%. Data internal di `src/data/*` (seperti token ikon pada `lessonsData` atau `speaking.ts`) dipertahankan sebagai kunci string kompatibilitas dan dirender di antarmuka menggunakan `<EmojiSvg />` atau `<SpeakerAvatarSvg />`.*

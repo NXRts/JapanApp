@@ -5,6 +5,8 @@ import styled, { keyframes } from "styled-components";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { CheckIcon } from "@/components/common/CheckIcon";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { BoltSvg, StreakFireSvg, TrophyColoredSvg } from "@/components/icons/GamificationIcons";
 import { useProgress } from "@/context/ProgressContext";
 import { lessonsData } from "@/data/lessonsData";
 
@@ -462,7 +464,7 @@ export default function RoadmapSkillTreePage() {
   const SKILL_BRANCHES = [
     {
       id: "kana",
-      title: "🔤 Penulisan Kana (Writing)",
+      title: "Penulisan Kana (Writing)",
       sub: "Hiragana, Katakana, Dakuten, Yoon",
       icon: "🔤",
       color: "#3b82f6",
@@ -476,7 +478,7 @@ export default function RoadmapSkillTreePage() {
     },
     {
       id: "grammar",
-      title: "📝 Tata Bahasa (Bunpou)",
+      title: "Tata Bahasa (Bunpou)",
       sub: "Partikel, Bentuk Verb, Kalimat Majemuk",
       icon: "📝",
       color: "#8b5cf6",
@@ -490,7 +492,7 @@ export default function RoadmapSkillTreePage() {
     },
     {
       id: "vocab",
-      title: "📚 Kosakata & Frasa (Kotoba)",
+      title: "Kosakata & Frasa (Kotoba)",
       sub: "Salam, Makanan, Waktu, Keluarga",
       icon: "📚",
       color: "#ec4899",
@@ -504,7 +506,7 @@ export default function RoadmapSkillTreePage() {
     },
     {
       id: "kanji",
-      title: "⛩️ Kanji Master",
+      title: "Kanji Master",
       sub: "Radikal, Onyomi, Kunyomi, Stroke Order",
       icon: "⛩️",
       color: "#10b981",
@@ -534,31 +536,41 @@ export default function RoadmapSkillTreePage() {
       <AnalyticsGrid>
         <AnalyticCard $borderColor="#3b82f6">
           <AnalyticValue $color="#3b82f6">{progress.exp || 0}</AnalyticValue>
-          <AnalyticLabel>Total EXP ⚡</AnalyticLabel>
+          <AnalyticLabel style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "5px" }}>
+            Total EXP <BoltSvg size={15} />
+          </AnalyticLabel>
         </AnalyticCard>
 
         <AnalyticCard $borderColor="#f59e0b">
           <AnalyticValue $color="#f59e0b">{progress.streak || 0}</AnalyticValue>
-          <AnalyticLabel>Streak Hari 🔥</AnalyticLabel>
+          <AnalyticLabel style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "5px" }}>
+            Streak Hari <StreakFireSvg size={15} />
+          </AnalyticLabel>
         </AnalyticCard>
 
         <AnalyticCard $borderColor="#10b981">
           <AnalyticValue $color="#10b981">
             {completedExercises.length} / {lessonsData.length}
           </AnalyticValue>
-          <AnalyticLabel>Pelajaran Selesai 🎯</AnalyticLabel>
+          <AnalyticLabel style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "5px" }}>
+            Pelajaran Selesai <EmojiSvg symbol="🎯" size={15} />
+          </AnalyticLabel>
         </AnalyticCard>
 
         <AnalyticCard $borderColor="#ec4899">
           <AnalyticValue $color="#ec4899">{totalMasteredChars}</AnalyticValue>
-          <AnalyticLabel>Karakter Dikuasai 🎴</AnalyticLabel>
+          <AnalyticLabel style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "5px" }}>
+            Karakter Dikuasai <EmojiSvg symbol="🎴" size={15} />
+          </AnalyticLabel>
         </AnalyticCard>
       </AnalyticsGrid>
 
       {/* JLPT Readiness Section */}
       <SectionHeading>
         <div className="title-group">
-          <h2>🏆 Matriks Kesiapan Ujian JLPT</h2>
+          <h2 style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+            <TrophyColoredSvg size={26} /> Matriks Kesiapan Ujian JLPT
+          </h2>
         </div>
         <p>Indikator estimasi kelulusan berdasarkan progres materi & SRS Anda</p>
       </SectionHeading>
@@ -572,12 +584,20 @@ export default function RoadmapSkillTreePage() {
             <div className="bar-outer">
               <div className="bar-inner" />
             </div>
-            <span className="status-text">
-              {item.pct >= 80
-                ? "Siap Ujian 🏆"
-                : item.pct >= 40
-                ? "Dalam Progres ⚡"
-                : "Perlu Latihan 🔒"}
+            <span className="status-text" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+              {item.pct >= 80 ? (
+                <>
+                  Siap Ujian <TrophyColoredSvg size={14} />
+                </>
+              ) : item.pct >= 40 ? (
+                <>
+                  Dalam Progres <BoltSvg size={14} />
+                </>
+              ) : (
+                <>
+                  Perlu Latihan <EmojiSvg symbol="🔒" size={14} />
+                </>
+              )}
             </span>
           </ReadinessCard>
         ))}
@@ -586,7 +606,9 @@ export default function RoadmapSkillTreePage() {
       {/* Skill Tree Branches */}
       <SectionHeading>
         <div className="title-group">
-          <h2>🌳 Pohon Cabang Kemampuan (Skill Tree)</h2>
+          <h2 style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+            <EmojiSvg symbol="🌳" size={26} /> Pohon Cabang Kemampuan (Skill Tree)
+          </h2>
         </div>
         <p>Eksplorasi cabang ilmu dan perkembangan mastery topik</p>
       </SectionHeading>
@@ -596,7 +618,9 @@ export default function RoadmapSkillTreePage() {
           <BranchCard key={branch.id} $accentColor={branch.color}>
             <div className="branch-header">
               <div className="branch-title-box">
-                <div className="branch-icon">{branch.icon}</div>
+                <div className="branch-icon">
+                  <EmojiSvg symbol={branch.icon} size={24} color={branch.color} />
+                </div>
                 <div>
                   <div className="branch-title">{branch.title}</div>
                   <div className="branch-sub">{branch.sub}</div>
@@ -609,14 +633,24 @@ export default function RoadmapSkillTreePage() {
               {branch.nodes.map((node, i) => (
                 <SkillNodeItem key={i} $isMastered={node.mastered}>
                   <div className="node-left">
-                    <span className="node-icon">{node.mastered ? "🟢" : "🟡"}</span>
+                    <span className="node-icon" style={{ display: "inline-flex", alignItems: "center" }}>
+                      <EmojiSvg symbol={node.mastered ? "🟢" : "🟡"} size={14} />
+                    </span>
                     <div>
                       <div className="node-name">{node.name}</div>
                       <div className="node-desc">{node.desc}</div>
                     </div>
                   </div>
-                  <span className="node-status-pill">
-                    {node.mastered ? <><CheckIcon size={12} style={{ marginRight: "4px" }} /> Dikuasai</> : "Perlu Drill ⚡"}
+                  <span className="node-status-pill" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                    {node.mastered ? (
+                      <>
+                        <CheckIcon size={12} style={{ marginRight: "2px" }} /> Dikuasai
+                      </>
+                    ) : (
+                      <>
+                        Perlu Drill <BoltSvg size={12} />
+                      </>
+                    )}
                   </span>
                 </SkillNodeItem>
               ))}
@@ -634,8 +668,8 @@ export default function RoadmapSkillTreePage() {
             Listening, dan Simulasi Kuis JLPT secara bebas sepuasnya!
           </p>
         </div>
-        <PracticeCTAButton href="/practice">
-          🚀 Buka Practice Hub
+        <PracticeCTAButton href="/practice" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+          <EmojiSvg symbol="🚀" size={18} color="#ffffff" /> Buka Practice Hub
         </PracticeCTAButton>
       </CTABanner>
     </Container>

@@ -4,6 +4,8 @@ import React from "react";
 import styled from "styled-components";
 import { KaiwaDialogueLine, KaiwaTargetKanji } from "../types";
 import { playJapaneseAudio } from "@/lib/audio";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { SpeakerAvatarSvg } from "@/components/icons/SpeakerAvatarSvg";
 
 const StreamContainer = styled.div`
   display: flex;
@@ -177,7 +179,9 @@ export function KaiwaDialogueStream({
     <StreamContainer>
       {lines.map((line) => (
         <BubbleRow key={line.id} $role={line.speakerRole}>
-          <AvatarCircle>{line.avatar}</AvatarCircle>
+          <AvatarCircle>
+            <SpeakerAvatarSvg avatar={line.avatar} size={42} />
+          </AvatarCircle>
 
           <BubbleContent $role={line.speakerRole}>
             <span className="speaker-name">{line.speaker}</span>
@@ -196,7 +200,7 @@ export function KaiwaDialogueStream({
                   handlePlayLineAudio(line.audioText || line.textJp.replace(/\*\*/g, ""))
                 }
               >
-                🔊 Putar Audio Dialog
+                <EmojiSvg symbol="🔊" size={14} color="currentColor" /> Putar Audio Dialog
               </AudioPlayBtn>
             </ChatCard>
           </BubbleContent>

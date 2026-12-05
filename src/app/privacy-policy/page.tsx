@@ -1,6 +1,7 @@
 "use client";
 
 import styled from "styled-components";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 /* ─── Layout ─────────────────────────────────────────────────── */
 const Container = styled.div`
@@ -196,7 +197,9 @@ export default function PrivacyPolicy() {
 
       {/* TL;DR callout */}
       <Highlight>
-        <HighlightIcon>🔒</HighlightIcon>
+        <HighlightIcon style={{ display: "flex", alignItems: "center" }}>
+          <EmojiSvg symbol="🔒" size={24} />
+        </HighlightIcon>
         <HighlightText>
           <strong>TL;DR — Your data stays on your device.</strong> Japan
           Learning App is built offline-first. Your progress, quiz results, and
@@ -462,13 +465,17 @@ export default function PrivacyPolicy() {
         </Paragraph>
         <ContactCard>
           <ContactItem>
-            <span>📧</span>
+            <span style={{ display: "inline-flex", alignItems: "center" }}>
+              <EmojiSvg symbol="📧" size={17} />
+            </span>
             <span>
               Email: <a href="mailto:japanapp@gmail.com">japanapp@gmail.com</a>
             </span>
           </ContactItem>
           <ContactItem>
-            <span>🌐</span>
+            <span style={{ display: "inline-flex", alignItems: "center" }}>
+              <EmojiSvg symbol="🌐" size={17} />
+            </span>
             <span>
               Website:{" "}
               <a
@@ -481,7 +488,9 @@ export default function PrivacyPolicy() {
             </span>
           </ContactItem>
           <ContactItem>
-            <span>📋</span>
+            <span style={{ display: "inline-flex", alignItems: "center" }}>
+              <EmojiSvg symbol="📋" size={17} />
+            </span>
             <span>
               Privacy Policy URL: https://japan-mee.vercel.app/privacy-policy
             </span>

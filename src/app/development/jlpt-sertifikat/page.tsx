@@ -3,6 +3,7 @@
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { JlptCertificate } from "@/components/jlpt/JlptCertificate";
 import styled from "styled-components";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 export default function JlptCertificatePreviewPage() {
   // Mock data for previewing passing certificate
@@ -36,7 +37,9 @@ export default function JlptCertificatePreviewPage() {
 
       <HeaderContainer className="no-print">
         <TitleCard>
-          <BadgeTag>📜 CERTIFICATE PREVIEW LABS</BadgeTag>
+          <BadgeTag style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+            <EmojiSvg symbol="📜" size={14} color="currentColor" /> CERTIFICATE PREVIEW LABS
+          </BadgeTag>
           <h1>Pratinjau Sertifikat Resmi JLPT Level N5</h1>
           <p>
             Halaman khusus untuk melihat tampilan Sertifikat Resmi JLPT N5 (A4

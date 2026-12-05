@@ -10,6 +10,7 @@ import { useProgress } from "@/context/ProgressContext";
 import { ClickableJapaneseText } from "@/components/common/ClickableJapaneseText";
 import { playJapaneseAudio } from "@/lib/audio";
 import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { SpeakerAvatarSvg } from "@/components/icons/SpeakerAvatarSvg";
 
 const Container = styled.div`
   display: flex;
@@ -465,7 +466,7 @@ export default function KaiwaRoleplayPage() {
                   }}
                 >
                   <MessageAvatar title={line.characterName}>
-                    {line.avatar}
+                    <SpeakerAvatarSvg avatar={line.avatar} size={42} />
                   </MessageAvatar>
                   <Bubble
                     $isUser={isUser}

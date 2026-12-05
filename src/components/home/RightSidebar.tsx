@@ -509,7 +509,7 @@ export function RightSidebar() {
             <ShieldIconBox style={{ background: leagueInfo.badgeBg, borderColor: leagueInfo.borderColor }}>
               <LeagueEmblemSvg leagueId={leagueInfo.id} size={24} />
               <WarningBadge style={{ background: rankInfo.color }}>
-                {rankInfo.zone === "demotion" ? "!" : rankInfo.zone === "promotion" ? "▲" : "✓"}
+                {rankInfo.zone === "demotion" ? "!" : rankInfo.zone === "promotion" ? "▲" : <EmojiSvg symbol="✓" size={10} color="#ffffff" />}
               </WarningBadge>
             </ShieldIconBox>
             <LeagueTextGroup>

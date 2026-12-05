@@ -7,6 +7,7 @@ import { grammarLessons } from "@/data/grammarLessons";
 import { use } from "react";
 import { useRouter } from "next/navigation";
 import { useProgress } from "@/context/ProgressContext";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 /* ─── Animations ───────────────────────────────────────────────────────── */
 const fadeUp = keyframes`
@@ -466,9 +467,15 @@ export default function LessonDetailPage({
             <LessonSubtitle>{lesson.subtitle}</LessonSubtitle>
             <LessonDesc>{lesson.description}</LessonDesc>
             <MetaRow>
-              <span>💬 {lesson.sections.length} sections</span>
-              <MetaDot>✏️ Quiz, Fill-in &amp; Sentence Building</MetaDot>
-              <MetaDot>⏱ ~{lesson.estimatedMinutes} min</MetaDot>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                <EmojiSvg symbol="💬" size={15} /> {lesson.sections.length} sections
+              </span>
+              <MetaDot style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                <EmojiSvg symbol="✏️" size={15} /> Quiz, Fill-in &amp; Sentence Building
+              </MetaDot>
+              <MetaDot style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                <EmojiSvg symbol="⏱" size={15} /> ~{lesson.estimatedMinutes} min
+              </MetaDot>
             </MetaRow>
           </LessonInfo>
         </LessonHeader>
@@ -529,12 +536,20 @@ export default function LessonDetailPage({
         {/* Exercise CTA */}
         <ExerciseBanner $locked={exerciseLocked}>
           <div>
-            <ExTitle>
-              {exerciseDone
-                ? "✓ Exercise Completed"
-                : exerciseLocked
-                  ? "🔒 Complete all sections to unlock"
-                  : "🎯 Ready for the exercise?"}
+            <ExTitle style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              {exerciseDone ? (
+                <>
+                  <EmojiSvg symbol="✓" size={16} /> Exercise Completed
+                </>
+              ) : exerciseLocked ? (
+                <>
+                  <EmojiSvg symbol="🔒" size={16} /> Complete all sections to unlock
+                </>
+              ) : (
+                <>
+                  <EmojiSvg symbol="🎯" size={16} /> Ready for the exercise?
+                </>
+              )}
             </ExTitle>
             <ExSub>
               {exerciseDone

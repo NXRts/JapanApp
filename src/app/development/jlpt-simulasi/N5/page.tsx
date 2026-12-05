@@ -13,6 +13,8 @@ import {
   verifyAnswer,
 } from "@/data/jlpt/Simulasi_Ujian/N5/n5_simulation_data";
 import { JlptCertificate } from "@/components/jlpt/JlptCertificate";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { TrophyColoredSvg } from "@/components/icons/GamificationIcons";
 
 const fadeIn = keyframes`
   from { opacity: 0; transform: translateY(10px); }
@@ -1347,35 +1349,75 @@ export default function JLPTN5SimulationPage() {
       {isSubmitted ? (
         <ResultWrapper>
           <ResultBanner $passed={results.totalPassed}>
-            <span className="status-tag">
-              {results.totalPassed ? "Hantei: LULUS 🏆" : "Hantei: BELUM LULUS ⚠️"}
+            <span className="status-tag" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              {results.totalPassed ? (
+                <>
+                  Hantei: LULUS <TrophyColoredSvg size={15} />
+                </>
+              ) : (
+                <>
+                  Hantei: BELUM LULUS <EmojiSvg symbol="⚠️" size={15} />
+                </>
+              )}
             </span>
-            <h2>{results.totalPassed ? "Selamat! Anda Lulus Ujian JLPT N5 🎉" : "Terus Berlatih!"}</h2>
+            <h2 style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+              {results.totalPassed ? (
+                <>
+                  Selamat! Anda Lulus Ujian JLPT N5 <EmojiSvg symbol="🎉" size={26} />
+                </>
+              ) : (
+                "Terus Berlatih!"
+              )}
+            </h2>
             <div className="score-big">{results.totalScore} / 180 Poin</div>
           </ResultBanner>
 
           <SectionScoresGrid>
             <ScoreCard $passed={results.mojiGoiPassed}>
-              <div className="sec-title">文字・語彙 (Moji & Goi)</div>
+              <div className="sec-title">文字・語彙 (Moji &amp; Goi)</div>
               <div className="sec-score">{results.mojiGoiScore} / 60 Poin</div>
-              <div className="sec-status">
-                {results.mojiGoiPassed ? "LULUS ✅ (Min 19)" : "BELUM LULUS ⚠️"}
+              <div className="sec-status" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                {results.mojiGoiPassed ? (
+                  <>
+                    LULUS <EmojiSvg symbol="✅" size={14} /> (Min 19)
+                  </>
+                ) : (
+                  <>
+                    BELUM LULUS <EmojiSvg symbol="⚠️" size={14} />
+                  </>
+                )}
               </div>
             </ScoreCard>
 
             <ScoreCard $passed={results.bunpouDokkaiPassed}>
-              <div className="sec-title">文法・読解 (Bunpou & Dokkai)</div>
+              <div className="sec-title">文法・読解 (Bunpou &amp; Dokkai)</div>
               <div className="sec-score">{results.bunpouDokkaiScore} / 60 Poin</div>
-              <div className="sec-status">
-                {results.bunpouDokkaiPassed ? "LULUS ✅ (Min 19)" : "BELUM LULUS ⚠️"}
+              <div className="sec-status" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                {results.bunpouDokkaiPassed ? (
+                  <>
+                    LULUS <EmojiSvg symbol="✅" size={14} /> (Min 19)
+                  </>
+                ) : (
+                  <>
+                    BELUM LULUS <EmojiSvg symbol="⚠️" size={14} />
+                  </>
+                )}
               </div>
             </ScoreCard>
 
             <ScoreCard $passed={results.choukaiPassed}>
               <div className="sec-title">聴解 (Choukai)</div>
               <div className="sec-score">{results.choukaiScore} / 60 Poin</div>
-              <div className="sec-status">
-                {results.choukaiPassed ? "LULUS ✅ (Min 19)" : "BELUM LULUS ⚠️"}
+              <div className="sec-status" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                {results.choukaiPassed ? (
+                  <>
+                    LULUS <EmojiSvg symbol="✅" size={14} /> (Min 19)
+                  </>
+                ) : (
+                  <>
+                    BELUM LULUS <EmojiSvg symbol="⚠️" size={14} />
+                  </>
+                )}
               </div>
             </ScoreCard>
           </SectionScoresGrid>
@@ -1398,45 +1440,68 @@ export default function JLPTN5SimulationPage() {
             />
           ) : (
             <FailedAnalysisCard>
-              <h3>💡 Analisis & Evaluasi Belajar Simulasi JLPT N5</h3>
+              <h3 style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="💡" size={20} /> Analisis &amp; Evaluasi Belajar Simulasi JLPT N5
+              </h3>
               <p>
-                Maaf, hasil simulasi Anda belum memenuhi kriteria kelulusan resmi JLPT N5. Sertifikat kelulusan hanya diberikan kepada peserta yang berhasil <strong>LULUS</strong> (Min. Total 80 Poin & Min. 19 Poin di setiap seksi).
+                Maaf, hasil simulasi Anda belum memenuhi kriteria kelulusan resmi JLPT N5. Sertifikat kelulusan hanya diberikan kepada peserta yang berhasil <strong>LULUS</strong> (Min. Total 80 Poin &amp; Min. 19 Poin di setiap seksi).
               </p>
 
               <AdviceGrid>
                 {results.mojiGoiPassed ? (
                   <AdviceItem $passed>
-                    <strong>✅ Seksi Moji & Goi (Kosakata):</strong> Sangat Bagus! Anda berhasil <b>LULUS</b> dengan nilai {results.mojiGoiScore}/60 Poin (di atas ambang minimal 19 Poin). Pertahankan pencapaian ini!
+                    <strong style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                      <EmojiSvg symbol="✅" size={15} /> Seksi Moji &amp; Goi (Kosakata):
+                    </strong>{" "}
+                    Sangat Bagus! Anda berhasil <b>LULUS</b> dengan nilai {results.mojiGoiScore}/60 Poin (di atas ambang minimal 19 Poin). Pertahankan pencapaian ini!
                   </AdviceItem>
                 ) : (
                   <AdviceItem $passed={false}>
-                    <strong>🎌 Seksi Moji & Goi (Kosakata):</strong> Nilai Anda ({results.mojiGoiScore}/60) belum mencapai ambang minimal 19 poin. Perbanyak latihan hafalan Hiragana, Katakana, dan Kanji di modul Hafalan Leitner.
+                    <strong style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                      <EmojiSvg symbol="🎌" size={15} /> Seksi Moji &amp; Goi (Kosakata):
+                    </strong>{" "}
+                    Nilai Anda ({results.mojiGoiScore}/60) belum mencapai ambang minimal 19 poin. Perbanyak latihan hafalan Hiragana, Katakana, dan Kanji di modul Hafalan Leitner.
                   </AdviceItem>
                 )}
 
                 {results.bunpouDokkaiPassed ? (
                   <AdviceItem $passed>
-                    <strong>✅ Seksi Bunpou & Dokkai (Tata Bahasa):</strong> Sangat Bagus! Anda berhasil <b>LULUS</b> dengan nilai {results.bunpouDokkaiScore}/60 Poin (di atas ambang minimal 19 Poin). Pertahankan pencapaian ini!
+                    <strong style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                      <EmojiSvg symbol="✅" size={15} /> Seksi Bunpou &amp; Dokkai (Tata Bahasa):
+                    </strong>{" "}
+                    Sangat Bagus! Anda berhasil <b>LULUS</b> dengan nilai {results.bunpouDokkaiScore}/60 Poin (di atas ambang minimal 19 Poin). Pertahankan pencapaian ini!
                   </AdviceItem>
                 ) : (
                   <AdviceItem $passed={false}>
-                    <strong>📖 Seksi Bunpou & Dokkai (Tata Bahasa):</strong> Nilai Anda ({results.bunpouDokkaiScore}/60) belum mencapai ambang minimal 19 poin. Pelajari kembali struktur pola kalimat N5 dan bacaan wacana pendek.
+                    <strong style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                      <EmojiSvg symbol="📖" size={15} /> Seksi Bunpou &amp; Dokkai (Tata Bahasa):
+                    </strong>{" "}
+                    Nilai Anda ({results.bunpouDokkaiScore}/60) belum mencapai ambang minimal 19 poin. Pelajari kembali struktur pola kalimat N5 dan bacaan wacana pendek.
                   </AdviceItem>
                 )}
 
                 {results.choukaiPassed ? (
                   <AdviceItem $passed>
-                    <strong>✅ Seksi Choukai (Mendengar):</strong> Sangat Bagus! Anda berhasil <b>LULUS</b> dengan nilai {results.choukaiScore}/60 Poin (di atas ambang minimal 19 Poin). Pertahankan pencapaian ini!
+                    <strong style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                      <EmojiSvg symbol="✅" size={15} /> Seksi Choukai (Mendengar):
+                    </strong>{" "}
+                    Sangat Bagus! Anda berhasil <b>LULUS</b> dengan nilai {results.choukaiScore}/60 Poin (di atas ambang minimal 19 Poin). Pertahankan pencapaian ini!
                   </AdviceItem>
                 ) : (
                   <AdviceItem $passed={false}>
-                    <strong>🎧 Seksi Choukai (Mendengar):</strong> Nilai Anda ({results.choukaiScore}/60) belum mencapai ambang minimal 19 poin. Latihlah pendengaran percakapan audio N5 secara rutin.
+                    <strong style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                      <EmojiSvg symbol="🎧" size={15} /> Seksi Choukai (Mendengar):
+                    </strong>{" "}
+                    Nilai Anda ({results.choukaiScore}/60) belum mencapai ambang minimal 19 poin. Latihlah pendengaran percakapan audio N5 secara rutin.
                   </AdviceItem>
                 )}
 
                 {results.mojiGoiPassed && results.bunpouDokkaiPassed && results.choukaiPassed && results.totalScore < 80 && (
                   <AdviceItem $passed={false}>
-                    <strong>🎯 Total Skor:</strong> Semua seksi sudah memenuhi batas minimal 19 poin, namun total skor ({results.totalScore}/180) masih di bawah 80 poin. Tingkatkan akurasi jawaban di seksi unggulan Anda!
+                    <strong style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                      <EmojiSvg symbol="🎯" size={15} /> Total Skor:
+                    </strong>{" "}
+                    Semua seksi sudah memenuhi batas minimal 19 poin, namun total skor ({results.totalScore}/180) masih di bawah 80 poin. Tingkatkan akurasi jawaban di seksi unggulan Anda!
                   </AdviceItem>
                 )}
               </AdviceGrid>
@@ -1446,6 +1511,7 @@ export default function JLPTN5SimulationPage() {
           <div style={{ display: "flex", gap: "1rem", justifyContent: "center" }}>
             <NavBtn
               $primary
+              style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
               onClick={() => {
                 setIsSubmitted(false);
                 setUserAnswers({});
@@ -1454,7 +1520,7 @@ export default function JLPTN5SimulationPage() {
                 handleSectionSwitch("moji_goi");
               }}
             >
-              🔄 Ulangi Simulasi Ujian
+              <EmojiSvg symbol="🔄" size={16} color="#ffffff" /> Ulangi Simulasi Ujian
             </NavBtn>
             <Link href="/development" style={{ textDecoration: "none" }}>
               <NavBtn>Kembali ke Development Labs</NavBtn>
@@ -1465,7 +1531,9 @@ export default function JLPTN5SimulationPage() {
         <>
           <TopHeader>
             <TitleBox>
-              <h1>Simulasi Ujian Resmi JLPT N5 🏆</h1>
+              <h1 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                Simulasi Ujian Resmi JLPT N5 <TrophyColoredSvg size={26} />
+              </h1>
               <p>Format Resmi: 70 Soal • 90 Menit Total • Ambang Kelulusan Min. 80/180 Poin</p>
             </TitleBox>
 
@@ -1474,19 +1542,21 @@ export default function JLPTN5SimulationPage() {
                 <LayoutToggleButton
                   $active={layoutMode === "paper"}
                   onClick={() => setLayoutMode("paper")}
+                  style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
                 >
-                  📄 Mode Ringkas
+                  <EmojiSvg symbol="📄" size={14} color="currentColor" /> Mode Ringkas
                 </LayoutToggleButton>
                 <LayoutToggleButton
                   $active={layoutMode === "single"}
                   onClick={() => setLayoutMode("single")}
+                  style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
                 >
-                  🗂️ Mode Per Soal
+                  <EmojiSvg symbol="🗂️" size={14} color="currentColor" /> Mode Per Soal
                 </LayoutToggleButton>
               </LayoutToggleBar>
 
-              <TimerBox $warning={timeLeft < 300}>
-                ⏱️ {formatTimer(timeLeft)}
+              <TimerBox $warning={timeLeft < 300} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                <EmojiSvg symbol="⏱️" size={16} color="currentColor" /> {formatTimer(timeLeft)}
               </TimerBox>
             </ModeControls>
           </TopHeader>
@@ -1536,8 +1606,9 @@ export default function JLPTN5SimulationPage() {
                               <BookmarkButton
                                 $flagged={isFlagged}
                                 onClick={() => toggleFlaggedForQuestion(q.id)}
+                                style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}
                               >
-                                🔖 {isFlagged ? "Ragu" : "Tandai"}
+                                <EmojiSvg symbol="🔖" size={13} color="currentColor" /> {isFlagged ? "Ragu" : "Tandai"}
                               </BookmarkButton>
                             </CompactMetaHeader>
 
@@ -1552,7 +1623,7 @@ export default function JLPTN5SimulationPage() {
                                     onClick={() => handlePlayAudioForQuestion(q.id, q.audioText)}
                                   >
                                     <div className="play-icon-circle">
-                                      {isThisPlaying ? "🔊" : "🎧"}
+                                      <EmojiSvg symbol={isThisPlaying ? "🔊" : "🎧"} size={16} color="currentColor" />
                                     </div>
                                     <span className="audio-label">
                                       {isThisPlaying ? "Memutar Audio" : "Putar Audio"}
@@ -1576,12 +1647,16 @@ export default function JLPTN5SimulationPage() {
 
                             {q.starSentence && (
                               <StarWidgetBox style={{ padding: "0.85rem 1rem", marginBottom: "1rem" }}>
-                                <div className="label">⭐ Susunan Kalimat (Pilih Posisi ★):</div>
+                                <div className="label" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                                  <EmojiSvg symbol="⭐" size={14} /> Susunan Kalimat (Pilih Posisi <EmojiSvg symbol="★" size={13} />):
+                                </div>
                                 <div className="sentence-preview" style={{ fontSize: "1rem" }}>
                                   <span>{q.starSentence.prefix}</span>
                                   <span className="slot">[ 1 ]</span>
                                   <span className="slot">[ 2 ]</span>
-                                  <span className="slot star-slot">[ ★ ]</span>
+                                  <span className="slot star-slot" style={{ display: "inline-flex", alignItems: "center", gap: "2px" }}>
+                                    [ <EmojiSvg symbol="★" size={12} color="currentColor" /> ]
+                                  </span>
                                   <span className="slot">[ 4 ]</span>
                                   <span>{q.starSentence.suffix}</span>
                                 </div>
@@ -1630,7 +1705,10 @@ export default function JLPTN5SimulationPage() {
                                   lineHeight: "1.5",
                                 }}
                               >
-                                <strong>💡 Pembahasan:</strong> {q.explanation}
+                                <strong style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                                  <EmojiSvg symbol="💡" size={15} /> Pembahasan:
+                                </strong>{" "}
+                                {q.explanation}
                               </div>
                             )}
                           </CompactQuestionBlock>
@@ -1642,9 +1720,9 @@ export default function JLPTN5SimulationPage() {
 
                 <SubmitExamBtn
                   onClick={() => setIsSubmitted(true)}
-                  style={{ marginTop: "2rem", padding: "1.25rem", fontSize: "1.05rem" }}
+                  style={{ marginTop: "2rem", padding: "1.25rem", fontSize: "1.05rem", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}
                 >
-                  🏁 Selesaikan & Kumpulkan Ujian JLPT
+                  <EmojiSvg symbol="🏁" size={18} color="#ffffff" /> Selesaikan &amp; Kumpulkan Ujian JLPT
                 </SubmitExamBtn>
               </CompactPaperWrapper>
             ) : (
@@ -1660,8 +1738,9 @@ export default function JLPTN5SimulationPage() {
                   <BookmarkButton
                     $flagged={Boolean(flaggedQuestions[currentQuestion.id])}
                     onClick={toggleFlagged}
+                    style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}
                   >
-                    🔖 {flaggedQuestions[currentQuestion.id] ? "Ragu" : "Tandai"}
+                    <EmojiSvg symbol="🔖" size={13} color="currentColor" /> {flaggedQuestions[currentQuestion.id] ? "Ragu" : "Tandai"}
                   </BookmarkButton>
                 </QuestionMetaHeader>
 
@@ -1678,7 +1757,7 @@ export default function JLPTN5SimulationPage() {
                         onClick={() => handlePlayAudioForQuestion(currentQuestion.id, currentQuestion.audioText)}
                       >
                         <div className="play-icon-circle">
-                          {playingAudioId === currentQuestion.id ? "🔊" : "🎧"}
+                          <EmojiSvg symbol={playingAudioId === currentQuestion.id ? "🔊" : "🎧"} size={16} color="currentColor" />
                         </div>
                         <span className="audio-label">
                           {playingAudioId === currentQuestion.id ? "Memutar Audio..." : "Putar Audio"}
@@ -1711,8 +1790,14 @@ export default function JLPTN5SimulationPage() {
 
                     {!isOfficialMode && (
                       <div>
-                        <AudioScriptToggle onClick={() => setShowScript(!showScript)}>
-                          {showScript ? "Sembunyikan Naskah Script" : "Tampilkan Naskah Script Audio 📝"}
+                        <AudioScriptToggle onClick={() => setShowScript(!showScript)} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                          {showScript ? (
+                            "Sembunyikan Naskah Script"
+                          ) : (
+                            <>
+                              Tampilkan Naskah Script Audio <EmojiSvg symbol="📝" size={14} />
+                            </>
+                          )}
                         </AudioScriptToggle>
                         {showScript && (
                           <p style={{ marginTop: "0.5rem", fontSize: "0.9rem", color: "var(--foreground)" }}>
@@ -1728,12 +1813,16 @@ export default function JLPTN5SimulationPage() {
 
                 {currentQuestion.starSentence && (
                   <StarWidgetBox>
-                    <div className="label">⭐ Susunan Kalimat (Pilih Posisi ★):</div>
+                    <div className="label" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                      <EmojiSvg symbol="⭐" size={14} /> Susunan Kalimat (Pilih Posisi <EmojiSvg symbol="★" size={13} />):
+                    </div>
                     <div className="sentence-preview">
                       <span>{currentQuestion.starSentence.prefix}</span>
                       <span className="slot">[ 1 ]</span>
                       <span className="slot">[ 2 ]</span>
-                      <span className="slot star-slot">[ ★ ]</span>
+                      <span className="slot star-slot" style={{ display: "inline-flex", alignItems: "center", gap: "2px" }}>
+                        [ <EmojiSvg symbol="★" size={12} color="currentColor" /> ]
+                      </span>
                       <span className="slot">[ 4 ]</span>
                       <span>{currentQuestion.starSentence.suffix}</span>
                     </div>
@@ -1783,7 +1872,10 @@ export default function JLPTN5SimulationPage() {
                       lineHeight: "1.6",
                     }}
                   >
-                    <strong>💡 Pembahasan:</strong> {currentQuestion.explanation}
+                    <strong style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                      <EmojiSvg symbol="💡" size={15} /> Pembahasan:
+                    </strong>{" "}
+                    {currentQuestion.explanation}
                   </div>
                 )}
 
@@ -1860,8 +1952,8 @@ export default function JLPTN5SimulationPage() {
                 })}
               </GridNumbers>
 
-              <SubmitExamBtn onClick={() => setIsSubmitted(true)}>
-                🏁 Selesaikan & Kumpulkan Ujian
+              <SubmitExamBtn onClick={() => setIsSubmitted(true)} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+                <EmojiSvg symbol="🏁" size={17} color="#ffffff" /> Selesaikan &amp; Kumpulkan Ujian
               </SubmitExamBtn>
             </AnswerSheetCard>
           </MainContentGrid>

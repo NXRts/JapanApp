@@ -13,6 +13,8 @@ import { useDeviceMode } from "@/context/DeviceModeContext";
 import { useLessonLanguage } from "@/context/LessonLanguageContext";
 import { useNotifications } from "@/context/NotificationContext";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { CountryFlagSvg, GemSvg, StreakFireSvg, TrophyColoredSvg } from "@/components/icons/GamificationIcons";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -475,10 +477,6 @@ const DangerTitle = styled.h4`
   align-items: center;
   gap: 0.5rem;
 
-  &::before {
-    content: "⚠️";
-  }
-
   @media (max-width: 768px) {
     font-size: 1rem;
   }
@@ -727,7 +725,7 @@ export default function SettingsPage() {
     const savedMode = localStorage.getItem("theme-mode");
 
     if (color === savedColor && mode === savedMode) {
-      triggerToast("Tidak ada perubahan yang dilakukan! ⚙️");
+      triggerToast("Tidak ada perubahan yang dilakukan!");
       return;
     }
 
@@ -735,7 +733,7 @@ export default function SettingsPage() {
     saveTheme(color, mode);
     initialColor.current = color;
     initialMode.current = mode;
-    triggerToast("Pengaturan berhasil disimpan! ⚙️");
+    triggerToast("Pengaturan berhasil disimpan!");
   };
 
   return (
@@ -976,28 +974,38 @@ export default function SettingsPage() {
                     <label>Perizinan Notifikasi System / PWA</label>
                     <SubDescription>
                       Status Izin Browser saat ini:{" "}
-                      <strong style={{ color: notifPermission === "granted" ? "#10b981" : "#f59e0b" }}>
-                        {notifPermission === "granted" ? "✅ Diizinkan (Granted)" : "⚠️ Belum Diizinkan"}
+                      <strong style={{ color: notifPermission === "granted" ? "#10b981" : "#f59e0b", display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                        {notifPermission === "granted" ? (
+                          <>
+                            <EmojiSvg symbol="✅" size={15} /> Diizinkan (Granted)
+                          </>
+                        ) : (
+                          <>
+                            <EmojiSvg symbol="⚠️" size={15} /> Belum Diizinkan
+                          </>
+                        )}
                       </strong>
                     </SubDescription>
 
                     {notifPermission !== "granted" && (
                       <SaveButton
                         type="button"
-                        style={{ marginTop: "0.5rem", background: "linear-gradient(135deg, #10b981 0%, #059669 100%)" }}
+                        style={{ marginTop: "0.5rem", background: "linear-gradient(135deg, #10b981 0%, #059669 100%)", display: "inline-flex", alignItems: "center", gap: "6px" }}
                         onClick={async () => {
                           const ok = await reqNotifPermission();
-                          if (ok) triggerToast("Izin notifikasi browser berhasil diberikan! 🔔");
+                          if (ok) triggerToast("Izin notifikasi browser berhasil diberikan!");
                           else triggerToast("Izin notifikasi ditolak oleh browser.");
                         }}
                       >
-                        🔔 Izinkan Notifikasi Browser
+                        <EmojiSvg symbol="🔔" size={16} color="#ffffff" /> Izinkan Notifikasi Browser
                       </SaveButton>
                     )}
                   </FormGroup>
 
                   <FormGroup>
-                    <label htmlFor="reminderTime">⏰ Jam Pengingat Harian (Daily Reminder Time)</label>
+                    <label htmlFor="reminderTime" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                      <EmojiSvg symbol="⏰" size={16} /> Jam Pengingat Harian (Daily Reminder Time)
+                    </label>
                     <SubDescription>Tentukan jam favorit Anda untuk diingatkan latihan Jepang setiap hari.</SubDescription>
                     <FormInput
                       id="reminderTime"
@@ -1005,18 +1013,20 @@ export default function SettingsPage() {
                       value={notifSettings.dailyReminderTime}
                       onChange={(e) => {
                         updateNotifSettings({ dailyReminderTime: e.target.value });
-                        triggerToast(`Jam pengingat diubah ke ${e.target.value} ⏰`);
+                        triggerToast(`Jam pengingat diubah ke ${e.target.value}`);
                       }}
                       style={{ maxWidth: "200px" }}
                     />
                   </FormGroup>
 
                   <div>
-                    <SectionTitle>Pilihan Pengingat & Alert</SectionTitle>
+                    <SectionTitle>Pilihan Pengingat &amp; Alert</SectionTitle>
                     <ToggleList>
                       <ToggleRow>
                         <ToggleInfo>
-                          <span className="title">☀️ Pengingat Pagi Hari (Jam 09:00)</span>
+                          <span className="title" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                            <EmojiSvg symbol="☀️" size={17} /> Pengingat Pagi Hari (Jam 09:00)
+                          </span>
                           <span className="desc">
                             Terima notifikasi di pagi hari (09:00) untuk menyemangati awal hari dengan latihan singkat 5 menit.
                           </span>
@@ -1029,7 +1039,9 @@ export default function SettingsPage() {
 
                       <ToggleRow>
                         <ToggleInfo>
-                          <span className="title">🔥 Peringatan Streak Dalam Bahaya</span>
+                          <span className="title" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                            <StreakFireSvg size={17} /> Peringatan Streak Dalam Bahaya
+                          </span>
                           <span className="desc">
                             Terima notifikasi peringatan menjelang malam jika Anda belum latihan hari ini.
                           </span>
@@ -1042,7 +1054,9 @@ export default function SettingsPage() {
 
                       <ToggleRow>
                         <ToggleInfo>
-                          <span className="title">🧠 Pengingat SRS & Belajar</span>
+                          <span className="title" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                            <EmojiSvg symbol="🧠" size={17} /> Pengingat SRS &amp; Belajar
+                          </span>
                           <span className="desc">Dapatkan notifikasi saat item memori jangka panjang siap diulas.</span>
                         </ToggleInfo>
                         <SwitchButton
@@ -1053,7 +1067,9 @@ export default function SettingsPage() {
 
                       <ToggleRow>
                         <ToggleInfo>
-                          <span className="title">💎 Pengingat Daily Quest & Bonus</span>
+                          <span className="title" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                            <GemSvg size={17} /> Pengingat Daily Quest &amp; Bonus
+                          </span>
                           <span className="desc">Ingatkan bila ada misi harian yang belum diklaim.</span>
                         </ToggleInfo>
                         <SwitchButton
@@ -1064,7 +1080,9 @@ export default function SettingsPage() {
 
                       <ToggleRow>
                         <ToggleInfo>
-                          <span className="title">🏆 Update Peringkat & Liga</span>
+                          <span className="title" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                            <TrophyColoredSvg size={17} /> Update Peringkat &amp; Liga
+                          </span>
                           <span className="desc">Notifikasi saat posisi peringkat Anda berubah atau terancam turun liga.</span>
                         </ToggleInfo>
                         <SwitchButton
@@ -1078,18 +1096,19 @@ export default function SettingsPage() {
                   <div style={{ marginTop: "1rem", display: "flex", gap: "12px", flexWrap: "wrap" }}>
                     <SaveButton
                       type="button"
+                      style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
                       onClick={() => {
                         sendTestNotification();
-                        triggerToast("Notifikasi tes terkirim! Cek ikon bel TopBar & Notifikasi OS ✨");
+                        triggerToast("Notifikasi tes terkirim! Cek ikon bel TopBar & Notifikasi OS");
                       }}
                     >
-                      🧪 Kirim Tes Notifikasi System
+                      <EmojiSvg symbol="🧪" size={16} color="#ffffff" /> Kirim Tes Notifikasi System
                     </SaveButton>
                   </div>
 
                   <div style={{ marginTop: "1.5rem", padding: "1.25rem", borderRadius: "16px", background: "rgba(var(--primary-rgb, 79, 70, 229), 0.08)", border: "1px solid rgba(var(--primary-rgb, 79, 70, 229), 0.25)" }}>
                     <h3 style={{ margin: "0 0 0.5rem 0", fontSize: "0.95rem", fontWeight: "850", color: "var(--foreground)", display: "flex", alignItems: "center", gap: "6px" }}>
-                      📱 Cara Mengaktifkan Banner Melayang di HP Android (Floating Banner)
+                      <EmojiSvg symbol="📱" size={18} /> Cara Mengaktifkan Banner Melayang di HP Android (Floating Banner)
                     </h3>
                     <p style={{ margin: "0 0 0.75rem 0", fontSize: "0.8rem", color: "var(--text-secondary)", lineHeight: "1.4" }}>
                       Agar notifikasi meluncur melayang di layar HP Anda saat membuka aplikasi lain:
@@ -1129,7 +1148,7 @@ export default function SettingsPage() {
                           $isSelected={color === key}
                           onClick={() => {
                             setColor(key as any);
-                            triggerToast(`Pratinjau aksen: ${key} 🎨`);
+                            triggerToast(`Pratinjau aksen: ${key}`);
                           }}
                           title={key}
                         />
@@ -1144,20 +1163,24 @@ export default function SettingsPage() {
                         $active={mode === "light"}
                         onClick={() => {
                           setMode("light");
-                          triggerToast("Pratinjau Mode Terang ☀️");
+                          triggerToast("Pratinjau Mode Terang");
                         }}
                       >
-                        <span className="icon">☀️</span>
+                        <span className="icon" style={{ display: "inline-flex", alignItems: "center" }}>
+                          <EmojiSvg symbol="☀️" size={24} />
+                        </span>
                         <span>Mode Terang</span>
                       </ModeBox>
                       <ModeBox
                         $active={mode === "dark"}
                         onClick={() => {
                           setMode("dark");
-                          triggerToast("Pratinjau Mode Gelap 🌙");
+                          triggerToast("Pratinjau Mode Gelap");
                         }}
                       >
-                        <span className="icon">🌙</span>
+                        <span className="icon" style={{ display: "inline-flex", alignItems: "center" }}>
+                          <EmojiSvg symbol="🌙" size={24} />
+                        </span>
                         <span>Mode Gelap</span>
                       </ModeBox>
                     </ModeRow>
@@ -1173,20 +1196,24 @@ export default function SettingsPage() {
                         $active={deviceMode === "mobile"}
                         onClick={() => {
                           setDeviceMode("mobile");
-                          triggerToast("Format Tata Letak: App Layout (Sidebar) 📱");
+                          triggerToast("Format Tata Letak: App Layout (Sidebar)");
                         }}
                       >
-                        <span className="icon">📱</span>
+                        <span className="icon" style={{ display: "inline-flex", alignItems: "center" }}>
+                          <EmojiSvg symbol="📱" size={24} />
+                        </span>
                         <span>Mode App (Sidebar Samping)</span>
                       </ModeBox>
                       <ModeBox
                         $active={deviceMode === "pc"}
                         onClick={() => {
                           setDeviceMode("pc");
-                          triggerToast("Format Tata Letak: PC Layout (Navbar Atas) 🖥️");
+                          triggerToast("Format Tata Letak: PC Layout (Navbar Atas)");
                         }}
                       >
-                        <span className="icon">🖥️</span>
+                        <span className="icon" style={{ display: "inline-flex", alignItems: "center" }}>
+                          <EmojiSvg symbol="🖥️" size={24} />
+                        </span>
                         <span>Mode PC (Navbar Atas)</span>
                       </ModeBox>
                     </ModeRow>
@@ -1202,20 +1229,24 @@ export default function SettingsPage() {
                         $active={lessonLanguage === "id"}
                         onClick={() => {
                           setLessonLanguage("id");
-                          triggerToast("Mode Bahasa: Bahasa Indonesia (Bawaan) 🇮🇩");
+                          triggerToast("Mode Bahasa: Bahasa Indonesia (Bawaan)");
                         }}
                       >
-                        <span className="icon">🇮🇩</span>
+                        <span className="icon" style={{ display: "inline-flex", alignItems: "center" }}>
+                          <CountryFlagSvg country="ID" size={26} />
+                        </span>
                         <span>Bahasa Indonesia (Santai / Bawaan)</span>
                       </ModeBox>
                       <ModeBox
                         $active={lessonLanguage === "en"}
                         onClick={() => {
                           setLessonLanguage("en");
-                          triggerToast("Mode Bahasa: English Pure 🇬🇧");
+                          triggerToast("Mode Bahasa: English Pure");
                         }}
                       >
-                        <span className="icon">🇬🇧</span>
+                        <span className="icon" style={{ display: "inline-flex", alignItems: "center" }}>
+                          <CountryFlagSvg country="GB" size={26} />
+                        </span>
                         <span>English (Bahasa Inggris Murni)</span>
                       </ModeBox>
                     </ModeRow>
@@ -1296,22 +1327,25 @@ export default function SettingsPage() {
                 </TabHeader>
                 <FormGrid>
                   <DangerCard>
-                    <DangerTitle>Zona Bahaya (Danger Zone)</DangerTitle>
+                    <DangerTitle>
+                      <EmojiSvg symbol="⚠️" size={20} /> Zona Bahaya (Danger Zone)
+                    </DangerTitle>
                     <DangerDesc>
                       Menyetel ulang data belajar akan menghapus semua level
                       EXP, streak harian, lencana heksagonal, dan histori
-                      penguasaan huruf Kanji & Kosakata Anda secara permanen.
+                      penguasaan huruf Kanji &amp; Kosakata Anda secara permanen.
                       Tindakan ini tidak dapat dibatalkan.
                     </DangerDesc>
 
                     <DangerButton
                       type="button"
                       $confirming={confirmReset}
+                      style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}
                       onClick={() => {
                         if (confirmReset) {
                           resetProgress();
                           triggerToast(
-                            "Seluruh progres belajar telah di-reset! 🗑️",
+                            "Seluruh progres belajar telah di-reset!",
                           );
                           setConfirmReset(false);
                         } else {
@@ -1320,9 +1354,15 @@ export default function SettingsPage() {
                         }
                       }}
                     >
-                      {confirmReset
-                        ? "⚠️ Klik Sekali Lagi untuk Reset!"
-                        : "🗑️ Reset Seluruh Progres"}
+                      {confirmReset ? (
+                        <>
+                          <EmojiSvg symbol="⚠️" size={16} color="currentColor" /> Klik Sekali Lagi untuk Reset!
+                        </>
+                      ) : (
+                        <>
+                          <EmojiSvg symbol="🗑️" size={16} color="currentColor" /> Reset Seluruh Progres
+                        </>
+                      )}
                     </DangerButton>
                   </DangerCard>
                 </FormGrid>
@@ -1338,11 +1378,11 @@ export default function SettingsPage() {
                     color === initialColor.current &&
                     mode === initialMode.current;
                   if (isUnchanged) {
-                    triggerToast("Tidak ada perubahan yang dibatalkan! ⚙️");
+                    triggerToast("Tidak ada perubahan yang dibatalkan!");
                   } else {
                     setColor(initialColor.current);
                     setMode(initialMode.current);
-                    triggerToast("Perubahan tampilan dibatalkan! ↩️");
+                    triggerToast("Perubahan tampilan dibatalkan!");
                   }
                 }}
               >
