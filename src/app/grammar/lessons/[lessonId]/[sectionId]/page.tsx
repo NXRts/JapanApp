@@ -7,6 +7,8 @@ import { grammarLessons } from "@/data/grammarLessons";
 import { use, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useProgress } from "@/context/ProgressContext";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { SakuraSvg } from "@/components/icons/GamificationIcons";
 
 function speak(text: string) {
   if (typeof window === "undefined" || !window.speechSynthesis) return;
@@ -500,8 +502,16 @@ export default function SectionPage({
               $active={progress.showFurigana}
               onClick={() => setShowFurigana(!progress.showFurigana)}
             >
-              <span>
-                {progress.showFurigana ? "🌸 Furigana: On" : "💤 Furigana: Off"}
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                {progress.showFurigana ? (
+                  <>
+                    <SakuraSvg size={15} /> Furigana: On
+                  </>
+                ) : (
+                  <>
+                    <EmojiSvg symbol="💤" size={15} /> Furigana: Off
+                  </>
+                )}
               </span>
             </FuriganaToggleBtn>
             <SectionCounter>
@@ -517,7 +527,9 @@ export default function SectionPage({
 
         {/* Section header */}
         <SectionHeader>
-          <SectionIconBadge>🎯</SectionIconBadge>
+          <SectionIconBadge>
+            <EmojiSvg symbol="🎯" size={22} />
+          </SectionIconBadge>
           <div>
             <SectionTitle>{section.title}</SectionTitle>
             <SectionSubtitle>{section.subtitle}</SectionSubtitle>
@@ -574,8 +586,9 @@ export default function SectionPage({
                       <SpeakerBtn
                         onClick={() => speak(ex.japanese)}
                         title="Listen to Japanese pronunciation"
+                        style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}
                       >
-                        🔊
+                        <EmojiSvg symbol="🔊" size={17} color="currentColor" />
                       </SpeakerBtn>
                     </div>
                   </ExampleCard>
@@ -583,7 +596,9 @@ export default function SectionPage({
 
                 {sub.tip && (
                   <TipBox>
-                    <span>💡</span>
+                    <span style={{ display: "inline-flex", alignItems: "center" }}>
+                      <EmojiSvg symbol="💡" size={18} />
+                    </span>
                     <span>{sub.tip}</span>
                   </TipBox>
                 )}
@@ -661,13 +676,19 @@ export default function SectionPage({
                 Next Section →
               </NavBtn>
             ) : (
-              <NavBtn $primary href={`/grammar/lessons/${lessonId}`}>
-                Back to Lesson ✓
+              <NavBtn $primary href={`/grammar/lessons/${lessonId}`} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
+                Back to Lesson <EmojiSvg symbol="✓" size={15} color="#ffffff" />
               </NavBtn>
             )
           ) : (
-            <MarkDoneBtn onClick={handleMarkDone}>
-              {nextSection ? "Mark as done & continue →" : "Complete section ✓"}
+            <MarkDoneBtn onClick={handleMarkDone} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
+              {nextSection ? (
+                "Mark as done & continue →"
+              ) : (
+                <>
+                  Complete section <EmojiSvg symbol="✓" size={15} color="#ffffff" />
+                </>
+              )}
             </MarkDoneBtn>
           )}
         </NavRow>

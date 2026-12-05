@@ -1,6 +1,7 @@
 "use client";
 
 import styled from "styled-components";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const ErrorContainer = styled.div`
   min-height: 100vh;
@@ -81,7 +82,9 @@ export default function GlobalError({
     <html>
       <body>
         <ErrorContainer>
-          <ErrorIcon>🚨</ErrorIcon>
+          <ErrorIcon style={{ display: "flex", justifyContent: "center" }}>
+            <EmojiSvg symbol="🚨" size={64} />
+          </ErrorIcon>
           <ErrorTitle>Application Error</ErrorTitle>
           <ErrorMessage>
             A critical error occurred. This has been logged and our team has

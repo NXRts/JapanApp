@@ -7,6 +7,8 @@ import { getQuestionText, getHintText } from "@/utils/lessonLocalization";
 import { generatorBank } from "@/data/generatorBank";
 import { Lesson, lessonsData, Question } from "@/data/lessonsData";
 import { playJapaneseAudio } from "@/lib/audio";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { CountryFlagSvg, HeartSvg, TrophyColoredSvg } from "@/components/icons/GamificationIcons";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { Suspense, useEffect, useRef, useState } from "react";
@@ -1515,7 +1517,7 @@ function LessonPlayerContent() {
             if (triggerAlert) {
               triggerAlert(
                 "achievement",
-                "LULUS UJIAN UNIT! 🏆",
+                "LULUS UJIAN UNIT!",
                 `Selamat! Kamu menguasai Ujian Unit dengan nilai ${scorePercentage}%! Unit berikutnya telah terbuka (+100 EXP & +30 Permata)`,
               );
             }
@@ -1632,7 +1634,9 @@ function LessonPlayerContent() {
     return (
       <FullscreenContainer style={{ justifyContent: "center" }}>
         <LockedOverlay>
-          <div className="lock-icon">🔒</div>
+          <div className="lock-icon" style={{ display: "flex", justifyContent: "center" }}>
+            <EmojiSvg symbol="🔒" size={48} />
+          </div>
           <VictoryTitle style={{ color: "#ef4444" }}>
             Lesson Locked!
           </VictoryTitle>
@@ -1673,8 +1677,8 @@ function LessonPlayerContent() {
             minHeight: "60vh",
           }}
         >
-          <TrophyGraphic style={{ animation: "float 2s ease-in-out infinite" }}>
-            🎌
+          <TrophyGraphic style={{ animation: "float 2s ease-in-out infinite", display: "flex", justifyContent: "center" }}>
+            <EmojiSvg symbol="🎌" size={56} />
           </TrophyGraphic>
           <VictoryTitle>Loading Lesson...</VictoryTitle>
           <VictorySubtitle>
@@ -1695,13 +1699,21 @@ function LessonPlayerContent() {
     return (
       <FullscreenContainer>
         <VictoryOverlay>
-          <TrophyGraphic>{isPassed ? "🏆" : "⚠️"}</TrophyGraphic>
-          <VictoryTitle>
-            {isUnitExam
-              ? isPassed
-                ? "LULUS UJIAN UNIT! 🎉"
-                : "BELUM LULUS UJIAN UNIT"
-              : "Pelajaran Selesai!"}
+          <TrophyGraphic style={{ display: "flex", justifyContent: "center" }}>
+            {isPassed ? <TrophyColoredSvg size={64} /> : <EmojiSvg symbol="⚠️" size={64} />}
+          </TrophyGraphic>
+          <VictoryTitle style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+            {isUnitExam ? (
+              isPassed ? (
+                <>
+                  LULUS UJIAN UNIT! <EmojiSvg symbol="🎉" size={28} />
+                </>
+              ) : (
+                "BELUM LULUS UJIAN UNIT"
+              )
+            ) : (
+              "Pelajaran Selesai!"
+            )}
           </VictoryTitle>
           <VictorySubtitle>
             {isUnitExam
@@ -1767,7 +1779,9 @@ function LessonPlayerContent() {
     return (
       <FullscreenContainer>
         <GameOverOverlay>
-          <div className="hearts-broken">💔</div>
+          <div className="hearts-broken" style={{ display: "flex", justifyContent: "center" }}>
+            <HeartSvg size={56} broken />
+          </div>
           <VictoryTitle style={{ color: "#ef4444" }}>
             Out of Hearts!
           </VictoryTitle>
@@ -1813,7 +1827,7 @@ function LessonPlayerContent() {
           aria-label="Exit Lesson"
           onClick={() => setShowExitModal(true)}
         >
-          ✕
+          <EmojiSvg symbol="✕" size={20} color="currentColor" />
         </CloseButton>
         <ProgressBar>
           <ProgressFill $percent={progressPercent} />
@@ -1822,24 +1836,24 @@ function LessonPlayerContent() {
         <div style={{ display: "flex", background: "var(--surface-hover)", borderRadius: "9999px", padding: "2px", gap: "2px", border: "1px solid var(--border)" }}>
           <button
             type="button"
-            style={{ border: "none", background: lessonLanguage === "id" ? "var(--primary)" : "transparent", color: lessonLanguage === "id" ? "#fff" : "var(--text-secondary)", fontSize: "0.75rem", fontWeight: 700, padding: "0.2rem 0.55rem", borderRadius: "9999px", cursor: "pointer" }}
+            style={{ border: "none", background: lessonLanguage === "id" ? "var(--primary)" : "transparent", color: lessonLanguage === "id" ? "#fff" : "var(--text-secondary)", fontSize: "0.75rem", fontWeight: 700, padding: "0.2rem 0.55rem", borderRadius: "9999px", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "4px" }}
             onClick={() => setLessonLanguage("id")}
             title="Bahasa Indonesia (Bawaan)"
           >
-            🇮🇩 ID
+            <CountryFlagSvg country="ID" size={14} /> ID
           </button>
           <button
             type="button"
-            style={{ border: "none", background: lessonLanguage === "en" ? "var(--primary)" : "transparent", color: lessonLanguage === "en" ? "#fff" : "var(--text-secondary)", fontSize: "0.75rem", fontWeight: 700, padding: "0.2rem 0.55rem", borderRadius: "9999px", cursor: "pointer" }}
+            style={{ border: "none", background: lessonLanguage === "en" ? "var(--primary)" : "transparent", color: lessonLanguage === "en" ? "#fff" : "var(--text-secondary)", fontSize: "0.75rem", fontWeight: 700, padding: "0.2rem 0.55rem", borderRadius: "9999px", cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "4px" }}
             onClick={() => setLessonLanguage("en")}
             title="English Pure"
           >
-            🇬🇧 EN
+            <CountryFlagSvg country="GB" size={14} /> EN
           </button>
         </div>
 
-        <LivesIndicator title="Hearts Remaining">
-          ❤️ {progress.isSuper ? "♾️" : (progress.hearts ?? 7)}
+        <LivesIndicator title="Hearts Remaining" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+          <HeartSvg size={18} /> {progress.isSuper ? <EmojiSvg symbol="♾️" size={18} /> : (progress.hearts ?? 7)}
         </LivesIndicator>
       </LessonHeader>
 
@@ -1989,7 +2003,7 @@ function LessonPlayerContent() {
           {isAnswered && (
             <FeedbackTextContainer>
               <FeedbackIcon $state={isCorrect ? "correct" : "incorrect"}>
-                {isCorrect ? "✓" : "✕"}
+                <EmojiSvg symbol={isCorrect ? "✓" : "✕"} size={20} color="#ffffff" />
               </FeedbackIcon>
               <div>
                 <FeedbackTitle $state={isCorrect ? "correct" : "incorrect"}>

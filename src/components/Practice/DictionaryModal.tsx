@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { useProgress } from "@/context/ProgressContext";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const Overlay = styled.div`
   position: fixed;
@@ -198,8 +199,14 @@ export const DictionaryModal: React.FC<DictionaryModalProps> = ({
 
               <ActionButtons>
                 <Button onClick={onClose}>Close</Button>
-                <Button $primary onClick={handleAddReview} disabled={added}>
-                  {added ? "Added! ✓" : "Add to SRS"}
+                <Button $primary onClick={handleAddReview} disabled={added} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
+                  {added ? (
+                    <>
+                      Added! <EmojiSvg symbol="✓" size={16} color="#ffffff" />
+                    </>
+                  ) : (
+                    "Add to SRS"
+                  )}
                 </Button>
               </ActionButtons>
             </>

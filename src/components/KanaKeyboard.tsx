@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const KeyboardContainer = styled.div<{ $script: string }>`
   background: var(--surface);
@@ -623,7 +624,7 @@ export default function KanaKeyboard({
             onBackspace();
           }}
         >
-          ⌫
+          <EmojiSvg symbol="⌫" size={18} color="currentColor" />
         </ActionBtn>
       </ActionRow>
     </KeyboardContainer>

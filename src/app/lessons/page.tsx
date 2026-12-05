@@ -18,6 +18,7 @@ import { RightSidebar } from "@/components/home/RightSidebar";
 import { HankoSkillCard } from "@/components/mobile/HankoSkillCard";
 import { InkProgressBar } from "@/components/mobile/InkProgressBar";
 import { ToriiPhaseHeader } from "@/components/mobile/ToriiPhaseHeader";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const HorizontalScrollList = styled.div`
   display: flex;
@@ -482,7 +483,7 @@ export default function LessonsPage() {
         if (!isPrevLevelCompleted) {
           triggerAlert(
             "level",
-            `Pelajaran Level ${lesson.level} Terkunci 🔒`,
+            `Pelajaran Level ${lesson.level} Terkunci`,
             `Selesaikan semua pelajaran di level ${prevLevelCode} terlebih dahulu untuk membuka pelajaran ini!`,
           );
           return;
@@ -491,7 +492,7 @@ export default function LessonsPage() {
 
       triggerAlert(
         "level",
-        "Pelajaran Terkunci 🔒",
+        "Pelajaran Terkunci",
         "Selesaikan pelajaran sebelumnya terlebih dahulu untuk membuka pelajaran ini!",
       );
       return;
@@ -553,11 +554,11 @@ export default function LessonsPage() {
         />
 
         <StatBanner>
-          <StatBannerItem title="Total Experience Points">
-            ⭐ <span style={{ color: "#eab308" }}>{progress.exp} EXP</span>
+          <StatBannerItem title="Total Experience Points" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+            <EmojiSvg symbol="⭐" size={16} /> <span style={{ color: "#eab308" }}>{progress.exp} EXP</span>
           </StatBannerItem>
-          <StatBannerItem title="Daily Challenge Status">
-            🎯{" "}
+          <StatBannerItem title="Daily Challenge Status" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+            <EmojiSvg symbol="🎯" size={16} />{" "}
             <span
               style={{
                 color: isDailyCompleted ? "#10b981" : "var(--text-secondary)",
@@ -590,7 +591,9 @@ export default function LessonsPage() {
         </LevelSelector>
 
         {levelLessons.length === 0 && (
-          <LockBanner>📭 No material available for this level yet.</LockBanner>
+          <LockBanner style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
+            <EmojiSvg symbol="📭" size={18} /> No material available for this level yet.
+          </LockBanner>
         )}
 
         {activeUnits.map((unit) => {

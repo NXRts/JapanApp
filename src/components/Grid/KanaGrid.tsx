@@ -264,7 +264,9 @@ export function KanaGrid() {
       />
 
       <HeaderSection>
-        <Title>Kana Learning 🔤</Title>
+        <Title style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+          Kana Learning <EmojiSvg symbol="🔤" size={32} />
+        </Title>
         <Subtitle>
           Pelajari dan latih 46 karakter dasar Hiragana (平仮名) & Katakana (片仮名) bahasa Jepang lengkap dengan audio pengucapan dan romaji interaktif.
         </Subtitle>

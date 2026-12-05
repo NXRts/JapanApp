@@ -3,6 +3,7 @@
 import React from "react";
 import styled from "styled-components";
 import { KaiwaScenario } from "../types";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const Container = styled.div`
   background: var(--surface);
@@ -157,7 +158,9 @@ export function KaiwaHeader({
     <Container>
       <TopRow>
         <TitleBox>
-          <div className="icon-badge">{activeScenario.icon}</div>
+          <div className="icon-badge">
+            <EmojiSvg symbol={activeScenario.icon} size={26} />
+          </div>
           <div>
             <h2>{activeScenario.japaneseTitle}</h2>
             <p>{activeScenario.description}</p>
@@ -169,10 +172,10 @@ export function KaiwaHeader({
             onClick={onToggleFurigana}
             className={showFurigana ? "active" : ""}
           >
-            👁️ Furigana {showFurigana ? "ON" : "OFF"}
+            <EmojiSvg symbol="👁️" size={15} color="currentColor" /> Furigana {showFurigana ? "ON" : "OFF"}
           </button>
           <button onClick={onToggleAudioSpeed}>
-            🐢 Speed {audioSpeed}x
+            <EmojiSvg symbol="🐢" size={15} color="currentColor" /> Speed {audioSpeed}x
           </button>
         </ControlsGroup>
       </TopRow>
@@ -184,7 +187,9 @@ export function KaiwaHeader({
             $active={s.id === activeScenario.id}
             onClick={() => onSelectScenario(s)}
           >
-            <span>{s.icon}</span>
+            <span style={{ display: "inline-flex", alignItems: "center" }}>
+              <EmojiSvg symbol={s.icon} size={15} />
+            </span>
             <span>{s.title}</span>
           </ScenarioPill>
         ))}

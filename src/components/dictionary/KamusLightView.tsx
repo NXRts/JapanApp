@@ -15,6 +15,7 @@ import {
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import styled, { createGlobalStyle, keyframes, css } from "styled-components";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 /* ─── Global Font Imports ────────────────────────────────────────────────── */
 const KamusGlobalStyle = createGlobalStyle`
@@ -1000,7 +1001,7 @@ export function KamusLightView({ showHeader = false }: KamusLightViewProps) {
         triggerToast("Dihapus dari favorit");
       } else {
         updated = [...prev, wordKey];
-        triggerToast("Disimpan ke favorit ★");
+        triggerToast("Disimpan ke favorit");
       }
       localStorage.setItem("japanapp_kamus_starred", JSON.stringify(updated));
       return updated;
@@ -1344,9 +1345,13 @@ export function KamusLightView({ showHeader = false }: KamusLightViewProps) {
                 padding: "3rem",
                 color: "var(--text-secondary)",
                 fontWeight: 600,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "8px",
               }}
             >
-              🔄 Memuat entri kamus...
+              <EmojiSvg symbol="🔄" size={18} /> Memuat entri kamus...
             </div>
           )}
 
@@ -1372,8 +1377,9 @@ export function KamusLightView({ showHeader = false }: KamusLightViewProps) {
                     <span
                       className="star-btn"
                       onClick={(e) => toggleStar(e, item)}
+                      style={{ display: "inline-flex", alignItems: "center" }}
                     >
-                      ★
+                      <EmojiSvg symbol={isStarred ? "★" : "☆"} size={16} color={isStarred ? "#f59e0b" : "currentColor"} />
                     </span>
                     <span className="furigana">
                       {item.reading && item.reading !== item.word
@@ -1404,8 +1410,8 @@ export function KamusLightView({ showHeader = false }: KamusLightViewProps) {
                 borderRadius: "16px",
               }}
             >
-              <div style={{ fontSize: "2.5rem", marginBottom: "0.5rem" }}>
-                🍃
+              <div style={{ marginBottom: "0.5rem", display: "flex", justifyContent: "center" }}>
+                <EmojiSvg symbol="🍃" size={40} />
               </div>
               <h3 style={{ margin: "0 0 0.4rem 0", fontWeight: 800 }}>
                 Entri kata tidak ditemukan
@@ -1543,7 +1549,9 @@ export function KamusLightView({ showHeader = false }: KamusLightViewProps) {
                 </span>
                 <div
                   style={{
-                    fontSize: "1.4rem",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
                     cursor: "pointer",
                     marginTop: "8px",
                     color: bookmarks.includes(
@@ -1557,7 +1565,20 @@ export function KamusLightView({ showHeader = false }: KamusLightViewProps) {
                   }}
                   onClick={(e) => toggleStar(e, detailItem)}
                 >
-                  ★
+                  <EmojiSvg
+                    symbol={
+                      bookmarks.includes(
+                        detailItem.word ||
+                          detailItem.kanji ||
+                          detailItem.reading ||
+                          detailItem.id,
+                      )
+                        ? "★"
+                        : "☆"
+                    }
+                    size={22}
+                    color="currentColor"
+                  />
                 </div>
               </div>
             </ModalHeader>
@@ -1642,17 +1663,25 @@ export function KamusLightView({ showHeader = false }: KamusLightViewProps) {
                   )
                 }
               >
-                {isPlayingAudio ? "🔊 Memutar... 🎶" : "🔊 Dengar Audio"}
+                {isPlayingAudio ? (
+                  <>
+                    <EmojiSvg symbol="🔊" size={16} color="#ffffff" /> Memutar... <EmojiSvg symbol="🎶" size={15} color="#ffffff" />
+                  </>
+                ) : (
+                  <>
+                    <EmojiSvg symbol="🔊" size={16} color="#ffffff" /> Dengar Audio
+                  </>
+                )}
               </ActionBtn>
 
               <ActionBtn
                 onClick={() => {
                   const text = `${detailItem.word || detailItem.kanji || detailItem.reading} (${detailItem.reading || ""}) - ${detailItem.meaning}`;
                   navigator.clipboard.writeText(text);
-                  triggerToast("Teks entri berhasil disalin! 📋");
+                  triggerToast("Teks entri berhasil disalin!");
                 }}
               >
-                📋 Salin Teks
+                <EmojiSvg symbol="📋" size={16} color="currentColor" /> Salin Teks
               </ActionBtn>
 
               {(detailItem.word || detailItem.kanji || "").length > 0 &&
@@ -1667,12 +1696,12 @@ export function KamusLightView({ showHeader = false }: KamusLightViewProps) {
                       handleOpenKanjiDetail(kanjiChar);
                     }}
                   >
-                    ⛩️ Detail Kanji
+                    <EmojiSvg symbol="⛩️" size={16} /> Detail Kanji
                   </ActionBtn>
                 )}
 
               <ActionBtn onClick={() => handleOpenConjugation(detailItem)}>
-                🔄 Konjugasi Kata
+                <EmojiSvg symbol="🔄" size={16} color="currentColor" /> Konjugasi Kata
               </ActionBtn>
             </ActionGrid>
           </ModalCard>
@@ -1691,8 +1720,8 @@ export function KamusLightView({ showHeader = false }: KamusLightViewProps) {
                 marginBottom: "1rem",
               }}
             >
-              <h2 style={{ fontSize: "1.2rem", margin: 0, fontWeight: 800 }}>
-                🔄 Konjugasi ({selectedConjugation.word})
+              <h2 style={{ fontSize: "1.2rem", margin: 0, fontWeight: 800, display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="🔄" size={18} /> Konjugasi ({selectedConjugation.word})
               </h2>
               <button
                 style={{
@@ -1782,8 +1811,8 @@ export function KamusLightView({ showHeader = false }: KamusLightViewProps) {
                 marginBottom: "1rem",
               }}
             >
-              <h2 style={{ fontSize: "1.2rem", margin: 0, fontWeight: 800 }}>
-                ⛩️ Detail Kanji ({selectedKanji.kanji})
+              <h2 style={{ fontSize: "1.2rem", margin: 0, fontWeight: 800, display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="⛩️" size={18} /> Detail Kanji ({selectedKanji.kanji})
               </h2>
               <button
                 style={{

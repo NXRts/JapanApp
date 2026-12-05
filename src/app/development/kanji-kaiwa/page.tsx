@@ -10,6 +10,7 @@ import { KaiwaDialogueStream } from "@/features/kanji-kaiwa/components/KaiwaDial
 import { KanjiQuickModal } from "@/features/kanji-kaiwa/components/KanjiQuickModal";
 import { KaiwaQuizSection } from "@/features/kanji-kaiwa/components/KaiwaQuizSection";
 import { KaiwaSummaryCard } from "@/features/kanji-kaiwa/components/KaiwaSummaryCard";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const Container = styled.div`
   display: flex;
@@ -102,14 +103,16 @@ export default function KanjiKaiwaLabPage() {
             <TabBtn
               $active={activeTab === "dialogue"}
               onClick={() => setActiveTab("dialogue")}
+              style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px" }}
             >
-              💬 Percakapan Kaiwa
+              <EmojiSvg symbol="💬" size={16} color={activeTab === "dialogue" ? "#ffffff" : undefined} /> Percakapan Kaiwa
             </TabBtn>
             <TabBtn
               $active={activeTab === "quiz"}
               onClick={() => setActiveTab("quiz")}
+              style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px" }}
             >
-              🧩 Kuis Rumpang Dialog ({activeScenario.quizQuestions.length})
+              <EmojiSvg symbol="🧩" size={16} color={activeTab === "quiz" ? "#ffffff" : undefined} /> Kuis Rumpang Dialog ({activeScenario.quizQuestions.length})
             </TabBtn>
           </ModeTabsRow>
 

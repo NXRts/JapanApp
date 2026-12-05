@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import styled, { keyframes, createGlobalStyle } from "styled-components";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { ToriiSvg, TrophyColoredSvg } from "@/components/icons/GamificationIcons";
 
 const NotFoundGlobalStyle = createGlobalStyle`
   main {
@@ -212,7 +214,9 @@ export default function NotFound() {
     <>
       <NotFoundGlobalStyle />
       <NotFoundContainer>
-        <NotFoundIcon>⛩️</NotFoundIcon>
+        <NotFoundIcon style={{ display: "flex", justifyContent: "center" }}>
+          <ToriiSvg size={72} />
+        </NotFoundIcon>
         <NotFoundTitle>404</NotFoundTitle>
         <NotFoundSubtitle>
           Lost in Translation / ページが見つかりません
@@ -236,36 +240,36 @@ export default function NotFound() {
               <SuggestionLink href="/characters">
                 あ Learn Characters (Kana & Kanji)
               </SuggestionLink>
-              <SuggestionLink href="/jlpt">
-                🏆 JLPT Level Practice
+              <SuggestionLink href="/jlpt" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <TrophyColoredSvg size={18} /> JLPT Level Practice
               </SuggestionLink>
-              <SuggestionLink href="/study">
-                📖 Study Hub & Lessons
+              <SuggestionLink href="/study" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <EmojiSvg symbol="📖" size={18} /> Study Hub &amp; Lessons
               </SuggestionLink>
-              <SuggestionLink href="/quiz">
-                🎯 Quiz Hub & Practice
+              <SuggestionLink href="/quiz" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <EmojiSvg symbol="🎯" size={18} /> Quiz Hub &amp; Practice
               </SuggestionLink>
-              <SuggestionLink href="/game">
-                🎮 Game Hub & Mini Games
+              <SuggestionLink href="/game" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <EmojiSvg symbol="🎮" size={18} /> Game Hub &amp; Mini Games
               </SuggestionLink>
             </div>
 
             {/* Right Column (5 items - Hidden on Mobile) */}
             <SecondarySuggestionColumn>
-              <SuggestionLink href="/jlpt/kanji-writer">
-                ✍️ Kanji Stroke Writer
+              <SuggestionLink href="/jlpt/kanji-writer" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <EmojiSvg symbol="✍️" size={18} /> Kanji Stroke Writer
               </SuggestionLink>
-              <SuggestionLink href="/study/smart-flashcards">
-                🎴 Smart Flashcards (SRS)
+              <SuggestionLink href="/study/smart-flashcards" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <EmojiSvg symbol="🎴" size={18} /> Smart Flashcards (SRS)
               </SuggestionLink>
-              <SuggestionLink href="/study/listening">
-                🎧 Listening Practice
+              <SuggestionLink href="/study/listening" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <EmojiSvg symbol="🎧" size={18} /> Listening Practice
               </SuggestionLink>
-              <SuggestionLink href="/study/speaking">
-                🗣️ Speaking & Pitch Accent
+              <SuggestionLink href="/study/speaking" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <EmojiSvg symbol="🗣️" size={18} /> Speaking &amp; Pitch Accent
               </SuggestionLink>
-              <SuggestionLink href="/study/vocabulary">
-                📚 Vocabulary Review
+              <SuggestionLink href="/study/vocabulary" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <EmojiSvg symbol="📚" size={18} /> Vocabulary Review
               </SuggestionLink>
             </SecondarySuggestionColumn>
           </SuggestionGrid>

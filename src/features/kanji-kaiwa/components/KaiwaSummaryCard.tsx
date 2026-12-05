@@ -3,6 +3,8 @@
 import React from "react";
 import styled from "styled-components";
 import { KaiwaScenario } from "../types";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { TrophyColoredSvg } from "@/components/icons/GamificationIcons";
 
 const SummaryContainer = styled.div`
   background: var(--surface);
@@ -133,13 +135,17 @@ export function KaiwaSummaryCard({
 
   return (
     <SummaryContainer>
-      <TrophyBadge>🏆</TrophyBadge>
+      <TrophyBadge>
+        <TrophyColoredSvg size={48} />
+      </TrophyBadge>
       <Title>Skenario Percakapan Selesai!</Title>
       <p style={{ color: "var(--text-secondary)", margin: 0 }}>
         Kamu telah menyelesaikan skenario <strong>{scenario.title}</strong> dan menjawab <strong>{score} dari {totalQuiz}</strong> kuis rumpang dengan benar.
       </p>
 
-      <ExpBadge>🌟 +{expEarned} EXP Berhasil Didapat!</ExpBadge>
+      <ExpBadge>
+        <EmojiSvg symbol="🌟" size={18} /> +{expEarned} EXP Berhasil Didapat!
+      </ExpBadge>
 
       <div style={{ width: "100%", textAlign: "center", marginTop: "0.5rem" }}>
         <span style={{ fontSize: "0.85rem", fontWeight: "800", color: "var(--text-secondary)" }}>
@@ -156,8 +162,8 @@ export function KaiwaSummaryCard({
       </div>
 
       <ActionButtons>
-        <button className="secondary" onClick={onRestart}>
-          🔄 Ulangi Skenario Ini
+        <button className="secondary" onClick={onRestart} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
+          <EmojiSvg symbol="🔄" size={16} color="currentColor" /> Ulangi Skenario Ini
         </button>
       </ActionButtons>
     </SummaryContainer>

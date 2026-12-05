@@ -3,6 +3,8 @@
 import styled from "styled-components";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { SakuraSvg } from "@/components/icons/GamificationIcons";
 import { useState } from "react";
 import {
   n5Grammar,
@@ -301,8 +303,12 @@ export default function GrammarPage() {
 
         <LessonsBanner>
           <BannerContent>
-            <BannerBadge>Baru 🌸</BannerBadge>
-            <BannerTitle>📚 Pelajaran Tata Bahasa Terstruktur</BannerTitle>
+            <BannerBadge style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+              Baru <SakuraSvg size={14} />
+            </BannerBadge>
+            <BannerTitle style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+              <EmojiSvg symbol="📚" size={24} /> Pelajaran Tata Bahasa Terstruktur
+            </BannerTitle>
             <BannerDesc>
               Belajar tata bahasa Jepang secara urut mulai dari dasar (N5)
               dengan penjelasan interaktif, contoh kalimat bersuara (furigana),

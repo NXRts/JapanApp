@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import styled, { keyframes } from "styled-components";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { BoltSvg, HeartSvg, SakuraSvg, TrophyColoredSvg } from "@/components/icons/GamificationIcons";
 
 const fadeIn = keyframes`
   from { opacity: 0; transform: translateY(12px); }
@@ -404,7 +406,7 @@ const EXPERIMENTAL_FEATURES = [
     title: "AI Sensei Voice Assistant",
     description: "Tutor kecerdasan buatan interaktif untuk percakapan bebas (Kaiwa) dengan koreksi tata bahasa dan saran pengucapan langsung.",
     progress: 75,
-    status: "Dalam Pengembangan ⚙️",
+    status: "Dalam Pengembangan",
     statusClass: "status-dev",
     target: "Versi 1.2",
   },
@@ -414,7 +416,7 @@ const EXPERIMENTAL_FEATURES = [
     title: "Kanji Stroke Tracing Lab",
     description: "Laboratorium latihan menulis karakter Kanji dengan kanvas digital interaktif dan pendeteksi urutan coretan (Stroke Order).",
     progress: 80,
-    status: "Eksperimental 🧪",
+    status: "Eksperimental",
     statusClass: "status-exp",
     target: "Versi 1.1",
   },
@@ -424,7 +426,7 @@ const EXPERIMENTAL_FEATURES = [
     title: "Pitch Accent & Intonation Lab",
     description: "Visualisasi pola intonasi nada bicara (Pitch Accent) standar Tokyo dan laboratorium analisis suara rekaman pengguna.",
     progress: 60,
-    status: "Dalam Pengembangan ⚙️",
+    status: "Dalam Pengembangan",
     statusClass: "status-dev",
     target: "Versi 1.3",
   },
@@ -434,7 +436,7 @@ const EXPERIMENTAL_FEATURES = [
     title: "Anki Deck Exporter & Sync",
     description: "Fitur mengekspor daftar kosakata dan kanji favorit Anda dari JapanApp ke file dek Anki (.apkg) untuk latihan offline.",
     progress: 45,
-    status: "Dalam Perancangan 📐",
+    status: "Dalam Perancangan",
     statusClass: "status-dev",
     target: "Versi 1.3",
   },
@@ -464,7 +466,9 @@ export default function DevelopmentPage() {
       <Breadcrumbs items={[{ label: "Home", href: "/" }]} current="Development" />
 
       <HeaderSection>
-        <Title>Development & Experimental Labs 🧪</Title>
+        <Title style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "0.6rem" }}>
+          Development &amp; Experimental Labs <EmojiSvg symbol="🧪" size={34} />
+        </Title>
         <Subtitle>
           Daftar modul dan fitur yang sedang aktif dikembangkan oleh tim JapanApp. Coba
           fitur beta secara langsung, kelola efek tema sakura, dan berikan saran pengembangan Anda!
@@ -474,7 +478,9 @@ export default function DevelopmentPage() {
       {/* Stats Summary */}
       <StatsRow>
         <StatCard $borderColor="#10b981">
-          <div className="icon-box">🚀</div>
+          <div className="icon-box">
+            <EmojiSvg symbol="🚀" size={26} />
+          </div>
           <div>
             <div className="value">3 Fitur Beta</div>
             <div className="label">Siap Dicoba</div>
@@ -482,7 +488,9 @@ export default function DevelopmentPage() {
         </StatCard>
 
         <StatCard $borderColor="#8b5cf6">
-          <div className="icon-box">🧪</div>
+          <div className="icon-box">
+            <EmojiSvg symbol="🧪" size={26} />
+          </div>
           <div>
             <div className="value">4 Laboratorium</div>
             <div className="label">Dalam Pengembangan</div>
@@ -490,7 +498,9 @@ export default function DevelopmentPage() {
         </StatCard>
 
         <StatCard $borderColor="#3b82f6">
-          <div className="icon-box">⚡</div>
+          <div className="icon-box">
+            <BoltSvg size={26} />
+          </div>
           <div>
             <div className="value">Aktif</div>
             <div className="label">Status Server Labs</div>
@@ -502,23 +512,35 @@ export default function DevelopmentPage() {
 
       {/* Flagship Feature: Kanji Kaiwa Studio */}
       <FlagshipCard style={{ background: "linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.18) 100%)", borderColor: "rgba(99, 102, 241, 0.4)" }}>
-        <FlagshipBadge style={{ background: "#6366f1" }}>Fitur Baru • Experimental Kaiwa Labs 💬</FlagshipBadge>
+        <FlagshipBadge style={{ background: "#6366f1", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+          Fitur Baru • Experimental Kaiwa Labs <EmojiSvg symbol="💬" size={14} color="#ffffff" />
+        </FlagshipBadge>
         <FlagshipContent>
           <FlagshipInfo>
-            <h2>💬 Kanji Kaiwa Studio (会話で漢字)</h2>
+            <h2 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+              <EmojiSvg symbol="💬" size={24} /> Kanji Kaiwa Studio (会話で漢字)
+            </h2>
             <p>
               Metode inovatif menghafal Kanji lewat konteks percakapan sehari-hari! Lengkap dengan audio percakapan native, Furigana toggle switch, Kanji quick breakdown modal, dan kuis rumpang dialog.
             </p>
 
             <FeaturePillGrid>
-              <FeaturePill>💬 Dialog Percakapan Contextual</FeaturePill>
-              <FeaturePill>👁️ Furigana Toggle Switch</FeaturePill>
-              <FeaturePill>🔍 Kanji Quick Modal Breakdown</FeaturePill>
-              <FeaturePill>🧩 Kuis Rumpang Percakapan</FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="💬" size={15} /> Dialog Percakapan Contextual
+              </FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="👁️" size={15} /> Furigana Toggle Switch
+              </FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="🔍" size={15} /> Kanji Quick Modal Breakdown
+              </FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="🧩" size={15} /> Kuis Rumpang Percakapan
+              </FeaturePill>
             </FeaturePillGrid>
 
-            <PrimaryCTAButton href="/development/kanji-kaiwa" style={{ background: "linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)" }}>
-              💬 Coba Kanji Kaiwa Studio
+            <PrimaryCTAButton href="/development/kanji-kaiwa" style={{ background: "linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+              <EmojiSvg symbol="💬" size={18} color="#ffffff" /> Coba Kanji Kaiwa Studio
             </PrimaryCTAButton>
           </FlagshipInfo>
         </FlagshipContent>
@@ -526,27 +548,39 @@ export default function DevelopmentPage() {
 
       {/* Flagship Feature 1: Simulasi Ujian JLPT N5 */}
       <FlagshipCard style={{ background: "linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(59, 130, 246, 0.15) 100%)", borderColor: "rgba(16, 185, 129, 0.4)" }}>
-        <FlagshipBadge style={{ background: "#10b981" }}>Beta Siap Dicoba • Module Baru 🏆</FlagshipBadge>
+        <FlagshipBadge style={{ background: "#10b981", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+          Beta Siap Dicoba • Module Baru <TrophyColoredSvg size={14} />
+        </FlagshipBadge>
         <FlagshipContent>
           <FlagshipInfo>
-            <h2>🏆 Simulasi Ujian Resmi JLPT N5 (Single-Page Quiz)</h2>
+            <h2 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+              <TrophyColoredSvg size={24} /> Simulasi Ujian Resmi JLPT N5 (Single-Page Quiz)
+            </h2>
             <p>
-              Simulasi ujian resmi JLPT N5 lengkap (70 Soal: Moji/Goi, Bunpou/Dokkai, Choukai) dengan countdown timer per seksi, lembar jawab digital, audio percakapan, & sertifikat kelulusan.
+              Simulasi ujian resmi JLPT N5 lengkap (70 Soal: Moji/Goi, Bunpou/Dokkai, Choukai) dengan countdown timer per seksi, lembar jawab digital, audio percakapan, &amp; sertifikat kelulusan.
             </p>
 
             <FeaturePillGrid>
-              <FeaturePill>⏱️ Timer Ujian 90 Menit</FeaturePill>
-              <FeaturePill>📝 70 Soal Standar JEES</FeaturePill>
-              <FeaturePill>🎧 Pemutar Audio Choukai</FeaturePill>
-              <FeaturePill>📜 Sertifikat & Rapor Poin</FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="⏱️" size={15} /> Timer Ujian 90 Menit
+              </FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="📝" size={15} /> 70 Soal Standar JEES
+              </FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="🎧" size={15} /> Pemutar Audio Choukai
+              </FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="📜" size={15} /> Sertifikat &amp; Rapor Poin
+              </FeaturePill>
             </FeaturePillGrid>
 
             <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-              <PrimaryCTAButton href="/development/jlpt-simulasi" style={{ background: "linear-gradient(135deg, #10b981 0%, #059669 100%)" }}>
-                🚀 Mulai Simulasi Ujian JLPT N5
+              <PrimaryCTAButton href="/development/jlpt-simulasi" style={{ background: "linear-gradient(135deg, #10b981 0%, #059669 100%)", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <EmojiSvg symbol="🚀" size={18} color="#ffffff" /> Mulai Simulasi Ujian JLPT N5
               </PrimaryCTAButton>
-              <PrimaryCTAButton href="/development/jlpt-sertifikat" style={{ background: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)" }}>
-                📜 Lihat Pratinjau Sertifikat N5
+              <PrimaryCTAButton href="/development/jlpt-sertifikat" style={{ background: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <EmojiSvg symbol="📜" size={18} color="#ffffff" /> Lihat Pratinjau Sertifikat N5
               </PrimaryCTAButton>
             </div>
           </FlagshipInfo>
@@ -555,10 +589,14 @@ export default function DevelopmentPage() {
 
       {/* Flagship Feature 2: Hafalan Memorization System */}
       <FlagshipCard>
-        <FlagshipBadge>Beta Tersedia • Fitur Unggulan 🚀</FlagshipBadge>
+        <FlagshipBadge style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+          Beta Tersedia • Fitur Unggulan <EmojiSvg symbol="🚀" size={14} color="#ffffff" />
+        </FlagshipBadge>
         <FlagshipContent>
           <FlagshipInfo>
-            <h2>🃏 Sistem Hafalan Leitner (Spaced Repetition System)</h2>
+            <h2 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+              <EmojiSvg symbol="🃏" size={24} /> Sistem Hafalan Leitner (Spaced Repetition System)
+            </h2>
             <p>
               Metode hafalan berkala ilmiah 5-Box Leitner untuk memindahkan ingatan
               Hiragana, Katakana, dan Kanji dari memori jangka pendek ke memori jangka
@@ -566,14 +604,22 @@ export default function DevelopmentPage() {
             </p>
 
             <FeaturePillGrid>
-              <FeaturePill>📦 5 Kotak Memori Berjenjang</FeaturePill>
-              <FeaturePill>🔊 Audio Pengucapan Alami</FeaturePill>
-              <FeaturePill>📊 Pelacakan Kartu Jatuh Tempo</FeaturePill>
-              <FeaturePill>🔤 Hiragana, Katakana & Kanji</FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="📦" size={15} /> 5 Kotak Memori Berjenjang
+              </FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="🔊" size={15} /> Audio Pengucapan Alami
+              </FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="📊" size={15} /> Pelacakan Kartu Jatuh Tempo
+              </FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="🔤" size={15} /> Hiragana, Katakana &amp; Kanji
+              </FeaturePill>
             </FeaturePillGrid>
 
-            <PrimaryCTAButton href="/development/hafalan">
-              🚀 Coba Fitur Hafalan Sekarang
+            <PrimaryCTAButton href="/development/hafalan" style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+              <EmojiSvg symbol="🚀" size={18} color="#ffffff" /> Coba Fitur Hafalan Sekarang
             </PrimaryCTAButton>
           </FlagshipInfo>
         </FlagshipContent>
@@ -581,23 +627,35 @@ export default function DevelopmentPage() {
 
       {/* Flagship Feature 3: Sakura Grammar Lab */}
       <FlagshipCard style={{ background: "linear-gradient(135deg, rgba(236, 72, 153, 0.12) 0%, rgba(139, 92, 246, 0.15) 100%)", borderColor: "rgba(236, 72, 153, 0.4)" }}>
-        <FlagshipBadge style={{ background: "#ec4899" }}>Beta Tersedia • Sakura Grammar 📖</FlagshipBadge>
+        <FlagshipBadge style={{ background: "#ec4899", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+          Beta Tersedia • Sakura Grammar <EmojiSvg symbol="📖" size={14} color="#ffffff" />
+        </FlagshipBadge>
         <FlagshipContent>
           <FlagshipInfo>
-            <h2>📖 Struktur Belajar & Kuis Tata Bahasa (Sakura Grammar)</h2>
+            <h2 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+              <EmojiSvg symbol="📖" size={24} /> Struktur Belajar &amp; Kuis Tata Bahasa (Sakura Grammar)
+            </h2>
             <p>
-              Belajar tata bahasa Jepang N5 secara terstruktur dan berurutan! Modul ini menyediakan materi dengan furigana, ulasan ringkasan, dan kuis interaktif (pilihan ganda, mengisi partikel, & penyusun kalimat).
+              Belajar tata bahasa Jepang N5 secara terstruktur dan berurutan! Modul ini menyediakan materi dengan furigana, ulasan ringkasan, dan kuis interaktif (pilihan ganda, mengisi partikel, &amp; penyusun kalimat).
             </p>
 
             <FeaturePillGrid>
-              <FeaturePill>📚 Materi Terstruktur N5</FeaturePill>
-              <FeaturePill>🔤 Kana & Furigana Dinamis</FeaturePill>
-              <FeaturePill>✍️ Kuis 3 Jenis Soal</FeaturePill>
-              <FeaturePill>🎯 Evaluasi Skor Instant</FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="📚" size={15} /> Materi Terstruktur N5
+              </FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="🔤" size={15} /> Kana &amp; Furigana Dinamis
+              </FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="✍️" size={15} /> Kuis 3 Jenis Soal
+              </FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="🎯" size={15} /> Evaluasi Skor Instant
+              </FeaturePill>
             </FeaturePillGrid>
 
-            <PrimaryCTAButton href="/grammar/lessons" style={{ background: "linear-gradient(135deg, #ec4899 0%, #be185d 100%)" }}>
-              📖 Mulai Belajar Sakura Grammar
+            <PrimaryCTAButton href="/grammar/lessons" style={{ background: "linear-gradient(135deg, #ec4899 0%, #be185d 100%)", display: "inline-flex", alignItems: "center", gap: "8px" }}>
+              <EmojiSvg symbol="📖" size={18} color="#ffffff" /> Mulai Belajar Sakura Grammar
             </PrimaryCTAButton>
           </FlagshipInfo>
         </FlagshipContent>
@@ -605,18 +663,28 @@ export default function DevelopmentPage() {
 
       {/* Flagship Feature 4: Sakura Visual Petals Theme Customization */}
       <FlagshipCard style={{ background: "linear-gradient(135deg, rgba(255, 183, 197, 0.2) 0%, rgba(244, 114, 182, 0.15) 100%)", borderColor: "rgba(244, 114, 182, 0.4)" }}>
-        <FlagshipBadge style={{ background: "#f472b6", color: "#831843" }}>Visual & Estetika Theme 🌸</FlagshipBadge>
+        <FlagshipBadge style={{ background: "#f472b6", color: "#831843", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+          Visual &amp; Estetika Theme <SakuraSvg size={14} />
+        </FlagshipBadge>
         <FlagshipContent>
           <FlagshipInfo>
-            <h2>🌸 Tema Kelopak Sakura Berguguran (Sakura Flow)</h2>
+            <h2 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+              <SakuraSvg size={24} /> Tema Kelopak Sakura Berguguran (Sakura Flow)
+            </h2>
             <p>
               Peningkatan estetika visual kelopak bunga sakura yang jatuh meliuk secara halus di latar belakang layar untuk menghadirkan atmosfer belajar khas Zen Jepang di JapanApp.
             </p>
 
             <FeaturePillGrid>
-              <FeaturePill>🌸 Efek Bunga Berguguran</FeaturePill>
-              <FeaturePill>🎨 Nuansa Zen khas JapanApp</FeaturePill>
-              <FeaturePill>⚡ Ringan & Responsif</FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <SakuraSvg size={15} /> Efek Bunga Berguguran
+              </FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <EmojiSvg symbol="🎨" size={15} /> Nuansa Zen khas JapanApp
+              </FeaturePill>
+              <FeaturePill style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <BoltSvg size={15} /> Ringan &amp; Responsif
+              </FeaturePill>
             </FeaturePillGrid>
 
             <button
@@ -639,7 +707,8 @@ export default function DevelopmentPage() {
                 transition: "all 0.2s ease",
               }}
             >
-              {sakuraEnabled ? "🌸 Nonaktifkan Efek Sakura" : "🌸 Aktifkan Efek Sakura"}
+              <SakuraSvg size={18} />
+              {sakuraEnabled ? "Nonaktifkan Efek Sakura" : "Aktifkan Efek Sakura"}
             </button>
           </FlagshipInfo>
         </FlagshipContent>
@@ -647,13 +716,17 @@ export default function DevelopmentPage() {
 
 
       {/* Experimental Features Grid */}
-      <SectionTitle>🧪 Modul Dalam Tahap Pengembangan</SectionTitle>
+      <SectionTitle style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+        <EmojiSvg symbol="🧪" size={22} /> Modul Dalam Tahap Pengembangan
+      </SectionTitle>
       <DevGrid>
         {EXPERIMENTAL_FEATURES.map((item) => (
           <DevCard key={item.id}>
             <div>
               <div className="card-top">
-                <div className="card-icon">{item.icon}</div>
+                <div className="card-icon">
+                  <EmojiSvg symbol={item.icon} size={26} />
+                </div>
                 <span className={`badge-status ${item.statusClass}`}>
                   {item.status}
                 </span>
@@ -680,13 +753,21 @@ export default function DevelopmentPage() {
 
       {/* Feedback & Suggestion Section */}
       <FeedbackBanner>
-        <h3>💡 Punya Ide Fitur Baru?</h3>
+        <h3 style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+          <EmojiSvg symbol="💡" size={22} /> Punya Ide Fitur Baru?
+        </h3>
         <p>
           Kami ingin mendengar masukan dari Anda! Berikan saran modul atau fitur yang
           Anda harapkan di JapanApp.
         </p>
-        <FeedbackButton onClick={() => setShowFeedbackAlert(true)}>
-          {showFeedbackAlert ? "Terima Kasih atas Masukan Anda! ❤️" : "Kirim Masukan & Ide Fitur"}
+        <FeedbackButton onClick={() => setShowFeedbackAlert(true)} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+          {showFeedbackAlert ? (
+            <>
+              Terima Kasih atas Masukan Anda! <HeartSvg size={16} />
+            </>
+          ) : (
+            "Kirim Masukan & Ide Fitur"
+          )}
         </FeedbackButton>
       </FeedbackBanner>
     </Container>

@@ -4,6 +4,7 @@ import React from "react";
 import styled from "styled-components";
 import { KaiwaTargetKanji } from "../types";
 import { playJapaneseAudio } from "@/lib/audio";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const ModalOverlay = styled.div`
   position: fixed;
@@ -163,7 +164,9 @@ export function KanjiQuickModal({ kanji, onClose }: Props) {
   return (
     <ModalOverlay onClick={onClose}>
       <ModalCard onClick={(e) => e.stopPropagation()}>
-        <CloseBtn onClick={onClose}>✕</CloseBtn>
+        <CloseBtn onClick={onClose} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+          <EmojiSvg symbol="✕" size={18} color="currentColor" />
+        </CloseBtn>
 
         <KanjiDisplayBox>{kanji.char}</KanjiDisplayBox>
 
@@ -183,8 +186,8 @@ export function KanjiQuickModal({ kanji, onClose }: Props) {
           </div>
         </ReadingsGrid>
 
-        <AudioBtn onClick={handlePlayAudio}>
-          🔊 Dengarkan Suara Kanji ({kanji.char})
+        <AudioBtn onClick={handlePlayAudio} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
+          <EmojiSvg symbol="🔊" size={16} color="currentColor" /> Dengarkan Suara Kanji ({kanji.char})
         </AudioBtn>
       </ModalCard>
     </ModalOverlay>

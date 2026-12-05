@@ -13,6 +13,8 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { KANJI_DATA, KanjiItem } from "@/data/kanji";
 import { KanjiDetailModal } from "@/components/modals/KanjiDetailModal";
 import { KamusLightView } from "@/components/dictionary/KamusLightView";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { CrownSvg, HeartSvg } from "@/components/icons/GamificationIcons";
 
 // ========================================================
 // DATA DEFINITIONS (HIRAGANA & KATAKANA)
@@ -1106,7 +1108,11 @@ function CharacterCard({ item, onSelectKana, masteryFilter = "all" }: CharacterC
       onClick={handleClick}
       title={`Lihat detail hafalan ${char} (${romaji})`}
     >
-      {masteryPercent >= 100 && <CrownBadge>👑</CrownBadge>}
+      {masteryPercent >= 100 && (
+        <CrownBadge>
+          <CrownSvg size={14} />
+        </CrownBadge>
+      )}
       <CardChar>{char}</CardChar>
       <CardRomaji>{romaji}</CardRomaji>
       <MasteryBar>
@@ -1137,7 +1143,7 @@ function KanaDetailModal({
   let statusLabel = "Belum Hafal";
   let statusColor = "#94a3b8";
   if (masteryPct >= 100) {
-    statusLabel = "Hafal 100% 👑";
+    statusLabel = "Hafal 100%";
     statusColor = "#f59e0b";
   } else if (masteryPct >= 71) {
     statusLabel = "Hampir Hafal (71-99%)";
@@ -1153,7 +1159,9 @@ function KanaDetailModal({
   return (
     <KanaModalOverlay onClick={onClose}>
       <KanaModalCard onClick={(e) => e.stopPropagation()}>
-        <CloseModalBtn onClick={onClose}>✕</CloseModalBtn>
+        <CloseModalBtn onClick={onClose}>
+          <EmojiSvg symbol="✕" size={18} color="currentColor" />
+        </CloseModalBtn>
 
         <KanaBigDisplay>{kana.char}</KanaBigDisplay>
 
@@ -1165,8 +1173,9 @@ function KanaDetailModal({
         <KanaMasteryGauge>
           <div className="head-row">
             <span>Tingkat Kehafalan</span>
-            <span className="pct-val" style={{ color: statusColor }}>
+            <span className="pct-val" style={{ color: statusColor, display: "inline-flex", alignItems: "center", gap: "4px" }}>
               {masteryPct}% ({statusLabel})
+              {masteryPct >= 100 && <CrownSvg size={14} />}
             </span>
           </div>
           <div className="bar-track">
@@ -1176,19 +1185,27 @@ function KanaDetailModal({
 
         <KanaStatGrid>
           <KanaStatBox>
-            <span className="label">🎯 Quiz Benar</span>
+            <span className="label" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+              <EmojiSvg symbol="🎯" size={14} /> Quiz Benar
+            </span>
             <span className="val">{record?.correct || 0}</span>
           </KanaStatBox>
           <KanaStatBox>
-            <span className="label">✍️ Stroke Writer</span>
+            <span className="label" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+              <EmojiSvg symbol="✍️" size={14} /> Stroke Writer
+            </span>
             <span className="val">{record?.writerCount || 0}</span>
           </KanaStatBox>
           <KanaStatBox>
-            <span className="label">🃏 Flashcards</span>
+            <span className="label" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+              <EmojiSvg symbol="🃏" size={14} /> Flashcards
+            </span>
             <span className="val">{record?.flashcardCount || 0}</span>
           </KanaStatBox>
           <KanaStatBox>
-            <span className="label">🎮 Minigames</span>
+            <span className="label" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+              <EmojiSvg symbol="🎮" size={14} /> Minigames
+            </span>
             <span className="val">{record?.gameCount || 0}</span>
           </KanaStatBox>
         </KanaStatGrid>
@@ -1212,9 +1229,13 @@ function KanaDetailModal({
               boxShadow: "none",
               padding: "0.75rem",
               fontSize: "0.85rem",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "6px",
             }}
           >
-            🔊 Putar Audio
+            <EmojiSvg symbol="🔊" size={16} color="currentColor" /> Putar Audio
           </PrimaryCTAButton>
           <PrimaryCTAButton
             onClick={() => {
@@ -1226,9 +1247,13 @@ function KanaDetailModal({
               marginTop: 0,
               padding: "0.75rem",
               fontSize: "0.85rem",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "6px",
             }}
           >
-            🚀 Latihan Quiz
+            <EmojiSvg symbol="🚀" size={16} color="#ffffff" /> Latihan Quiz
           </PrimaryCTAButton>
         </div>
       </KanaModalCard>
@@ -2212,12 +2237,13 @@ function CharactersPageContent() {
                 : "Mesin pencari kata pintar dua arah hemat memori dengan fitur Smart Auto-Detect, Furigana, Audio TTS, Kanjidex, serta Tabel Konjugasi otomatis."}
             </Subtitle>
             {activeTab !== "kamus" && (
-              <PrimaryCTAButton onClick={handleStartPractice}>
+              <PrimaryCTAButton onClick={handleStartPractice} style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <EmojiSvg symbol="🚀" size={18} color="#ffffff" />
                 {activeTab === "hiragana"
-                  ? "🚀 LATIHAN HURUF HIRAGANA"
+                  ? "LATIHAN HURUF HIRAGANA"
                   : activeTab === "katakana"
-                  ? "🚀 LATIHAN HURUF KATAKANA"
-                  : "🚀 LATIHAN KANJI INTERAKTIF"}
+                  ? "LATIHAN HURUF KATAKANA"
+                  : "LATIHAN KANJI INTERAKTIF"}
               </PrimaryCTAButton>
             )}
           </HeaderSection>
@@ -2238,14 +2264,16 @@ function CharactersPageContent() {
             <TabButton
               $active={activeTab === "kanji"}
               onClick={() => setActiveTab("kanji")}
+              style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
             >
-              Kanji 🈸
+              Kanji <EmojiSvg symbol="🈸" size={16} color={activeTab === "kanji" ? "#ffffff" : undefined} />
             </TabButton>
             <TabButton
               $active={activeTab === "kamus"}
               onClick={() => setActiveTab("kamus")}
+              style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
             >
-              Kamus 📖
+              Kamus <EmojiSvg symbol="📖" size={16} color={activeTab === "kamus" ? "#ffffff" : undefined} />
             </TabButton>
           </TabContainer>
 
@@ -2256,26 +2284,26 @@ function CharactersPageContent() {
           ) : activeTab === "kanji" ? (
             <div style={{ width: "100%", marginTop: "1rem" }}>
               <KanjiFilterBar>
-                <KanjiFilterTab $active={kanjiFilter === "N5"} onClick={() => setKanjiFilter("N5")}>
-                  🎓 JLPT N5 (Dasar)
+                <KanjiFilterTab $active={kanjiFilter === "N5"} onClick={() => setKanjiFilter("N5")} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                  <EmojiSvg symbol="🎓" size={15} color={kanjiFilter === "N5" ? "#ffffff" : undefined} /> JLPT N5 (Dasar)
                 </KanjiFilterTab>
-                <KanjiFilterTab $active={kanjiFilter === "N4"} onClick={() => setKanjiFilter("N4")}>
-                  🎓 JLPT N4
+                <KanjiFilterTab $active={kanjiFilter === "N4"} onClick={() => setKanjiFilter("N4")} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                  <EmojiSvg symbol="🎓" size={15} color={kanjiFilter === "N4" ? "#ffffff" : undefined} /> JLPT N4
                 </KanjiFilterTab>
-                <KanjiFilterTab $active={kanjiFilter === "N3"} onClick={() => setKanjiFilter("N3")}>
-                  🎓 JLPT N3
+                <KanjiFilterTab $active={kanjiFilter === "N3"} onClick={() => setKanjiFilter("N3")} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                  <EmojiSvg symbol="🎓" size={15} color={kanjiFilter === "N3" ? "#ffffff" : undefined} /> JLPT N3
                 </KanjiFilterTab>
-                <KanjiFilterTab $active={kanjiFilter === "numbers"} onClick={() => setKanjiFilter("numbers")}>
-                  🔢 Angka & Hitungan
+                <KanjiFilterTab $active={kanjiFilter === "numbers"} onClick={() => setKanjiFilter("numbers")} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                  <EmojiSvg symbol="🔢" size={15} color={kanjiFilter === "numbers" ? "#ffffff" : undefined} /> Angka & Hitungan
                 </KanjiFilterTab>
-                <KanjiFilterTab $active={kanjiFilter === "nature"} onClick={() => setKanjiFilter("nature")}>
-                  🌞 Alam & Waktu
+                <KanjiFilterTab $active={kanjiFilter === "nature"} onClick={() => setKanjiFilter("nature")} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                  <EmojiSvg symbol="🌞" size={15} color={kanjiFilter === "nature" ? "#ffffff" : undefined} /> Alam & Waktu
                 </KanjiFilterTab>
-                <KanjiFilterTab $active={kanjiFilter === "people"} onClick={() => setKanjiFilter("people")}>
-                  👤 Manusia & Tubuh
+                <KanjiFilterTab $active={kanjiFilter === "people"} onClick={() => setKanjiFilter("people")} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                  <EmojiSvg symbol="👤" size={15} color={kanjiFilter === "people" ? "#ffffff" : undefined} /> Manusia & Tubuh
                 </KanjiFilterTab>
-                <KanjiFilterTab $active={kanjiFilter === "directions"} onClick={() => setKanjiFilter("directions")}>
-                  🗺️ Arah & Ukuran
+                <KanjiFilterTab $active={kanjiFilter === "directions"} onClick={() => setKanjiFilter("directions")} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                  <EmojiSvg symbol="🗺️" size={15} color={kanjiFilter === "directions" ? "#ffffff" : undefined} /> Arah & Ukuran
                 </KanjiFilterTab>
               </KanjiFilterBar>
 
@@ -2442,7 +2470,7 @@ function CharactersPageContent() {
                 }
               }}
             >
-              ✕
+              <EmojiSvg symbol="✕" size={18} color="currentColor" />
             </CloseButton>
             <ProgressBar>
               <ProgressFill
@@ -2460,7 +2488,9 @@ function CharactersPageContent() {
                 }
               />
             </ProgressBar>
-            <LivesIndicator>❤️ {progress.isSuper ? "♾️" : (progress.hearts ?? 5)}</LivesIndicator>
+            <LivesIndicator style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+              <HeartSvg size={18} /> {progress.isSuper ? <EmojiSvg symbol="♾️" size={18} /> : (progress.hearts ?? 5)}
+            </LivesIndicator>
           </LessonHeader>
 
           <ContentWrapper>
@@ -2469,12 +2499,20 @@ function CharactersPageContent() {
                 {currentQuestion && (
                   <PracticeCard>
                     <QuestionBox>
-                      <QuestionCategory>
-                        {activeTab === "kanji"
-                          ? "LATIHAN HURUF KANJI 🈸"
-                          : activeTab === "katakana"
-                          ? "LATIHAN HURUF KATAKANA 🈁"
-                          : "LATIHAN HURUF HIRAGANA 🎌"}
+                      <QuestionCategory style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
+                        {activeTab === "kanji" ? (
+                          <>
+                            LATIHAN HURUF KANJI <EmojiSvg symbol="🈸" size={15} />
+                          </>
+                        ) : activeTab === "katakana" ? (
+                          <>
+                            LATIHAN HURUF KATAKANA <EmojiSvg symbol="🈁" size={15} />
+                          </>
+                        ) : (
+                          <>
+                            LATIHAN HURUF HIRAGANA <EmojiSvg symbol="🎌" size={15} />
+                          </>
+                        )}
                       </QuestionCategory>
 
                       <QuestionPrompt>
@@ -2603,15 +2641,22 @@ function CharactersPageContent() {
                           <FeedbackIconCircle
                             $state={isAnswerCorrect ? "correct" : "incorrect"}
                           >
-                            {isAnswerCorrect ? "✓" : "✕"}
+                            <EmojiSvg symbol={isAnswerCorrect ? "✓" : "✕"} size={18} color="#ffffff" />
                           </FeedbackIconCircle>
                           <div>
                             <FeedbackTitleText
                               $state={isAnswerCorrect ? "correct" : "incorrect"}
+                              style={{ display: "flex", alignItems: "center", gap: "6px" }}
                             >
-                              {isAnswerCorrect
-                                ? "Luar Biasa! ✨ Benar Sekali"
-                                : "Kurang Tepat 😢"}
+                              {isAnswerCorrect ? (
+                                <>
+                                  Luar Biasa! <EmojiSvg symbol="✨" size={16} /> Benar Sekali
+                                </>
+                              ) : (
+                                <>
+                                  Kurang Tepat <EmojiSvg symbol="😢" size={16} />
+                                </>
+                              )}
                             </FeedbackTitleText>
                             <FeedbackSubText>
                               {isAnswerCorrect
@@ -2644,9 +2689,21 @@ function CharactersPageContent() {
                             : isAnswerCorrect
                             ? "#047857"
                             : "#b91c1c",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: "8px",
                         }}
                       >
-                        {!isAnswerChecked ? "PERIKSA JAWABAN 🚀" : "LANJUTKAN ➡️"}
+                        {!isAnswerChecked ? (
+                          <>
+                            PERIKSA JAWABAN <EmojiSvg symbol="🚀" size={17} color="#ffffff" />
+                          </>
+                        ) : (
+                          <>
+                            LANJUTKAN <EmojiSvg symbol="➡️" size={17} color="#ffffff" />
+                          </>
+                        )}
                       </BottomActionBtn>
                     </CardFooterDivider>
                   </PracticeCard>
@@ -2655,11 +2712,14 @@ function CharactersPageContent() {
             ) : (
               /* Complete session display panel */
               <CompletePanel>
-                <CompleteEmoji>🎉</CompleteEmoji>
-                <QuestionPrompt>
+                <CompleteEmoji>
+                  <EmojiSvg symbol="🎉" size={54} />
+                </CompleteEmoji>
+                <QuestionPrompt style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
                   {isMistakesReview
-                    ? "Evaluasi Kesalahan Selesai! 🎉"
-                    : "Sesi Latihan Selesai! 🎉"}
+                    ? "Evaluasi Kesalahan Selesai!"
+                    : "Sesi Latihan Selesai!"}{" "}
+                  <EmojiSvg symbol="🎉" size={24} />
                 </QuestionPrompt>
                 <Subtitle>
                   {isMistakesReview
@@ -2700,9 +2760,13 @@ function CharactersPageContent() {
                     borderBottomColor: "#047857",
                     maxWidth: "320px",
                     marginTop: "1.5rem",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "8px",
                   }}
                 >
-                  SELESAI & KEMBALI 🏠
+                  SELESAI &amp; KEMBALI <EmojiSvg symbol="🏠" size={17} color="#ffffff" />
                 </BottomActionBtn>
               </CompletePanel>
             )}

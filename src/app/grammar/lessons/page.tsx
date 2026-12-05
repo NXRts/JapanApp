@@ -6,6 +6,8 @@ import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { grammarLessons, totalSections } from "@/data/grammarLessons";
 import { useProgress } from "@/context/ProgressContext";
 import { CheckIcon as SVGCheckIcon } from "@/components/common/CheckIcon";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { SakuraSvg } from "@/components/icons/GamificationIcons";
 
 /* ─── Animations ───────────────────────────────────────────────────────── */
 const fadeUp = keyframes`
@@ -409,10 +411,16 @@ export default function GrammarLessonsPage() {
               $active={progress.showFurigana}
               onClick={() => setShowFurigana(!progress.showFurigana)}
             >
-              <span>
-                {progress.showFurigana
-                  ? "🌸 Furigana: Show"
-                  : "💤 Furigana: Hide"}
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                {progress.showFurigana ? (
+                  <>
+                    <SakuraSvg size={15} /> Furigana: Show
+                  </>
+                ) : (
+                  <>
+                    <EmojiSvg symbol="💤" size={15} /> Furigana: Hide
+                  </>
+                )}
               </span>
             </FuriganaToggleBtn>
           </HeaderTop>

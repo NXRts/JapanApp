@@ -4,6 +4,7 @@ import { RoadmapNodeDrawer } from "@/components/home/RoadmapNodeDrawer";
 import { HankoSkillCard } from "@/components/mobile/HankoSkillCard";
 import { InkProgressBar } from "@/components/mobile/InkProgressBar";
 import { ToriiPhaseHeader } from "@/components/mobile/ToriiPhaseHeader";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 import { useProgress } from "@/context/ProgressContext";
 import { Lesson, lessonsData } from "@/data/lessonsData";
 import React, {
@@ -425,7 +426,7 @@ export default function LearningPage() {
         if (!isPrevLevelCompleted) {
           triggerAlert(
             "level",
-            `Pelajaran Level ${lesson.level} Terkunci 🔒`,
+            `Pelajaran Level ${lesson.level} Terkunci`,
             `Selesaikan semua pelajaran di level ${prevLevelCode} terlebih dahulu untuk membuka pelajaran ini!`,
           );
           return;
@@ -434,7 +435,7 @@ export default function LearningPage() {
 
       triggerAlert(
         "level",
-        "Pelajaran Terkunci 🔒",
+        "Pelajaran Terkunci",
         "Selesaikan pelajaran sebelumnya terlebih dahulu untuk membuka pelajaran ini!",
       );
       return;
@@ -485,11 +486,11 @@ export default function LearningPage() {
 
           {/* Stats Banner */}
           <StatBanner>
-            <StatBannerItem title="Total Experience Points">
-              ⭐ <span style={{ color: "#eab308" }}>{progress.exp} EXP</span>
+            <StatBannerItem title="Total Experience Points" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+              <EmojiSvg symbol="⭐" size={16} /> <span style={{ color: "#eab308" }}>{progress.exp} EXP</span>
             </StatBannerItem>
-            <StatBannerItem title="Daily Challenge Status">
-              🎯{" "}
+            <StatBannerItem title="Daily Challenge Status" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+              <EmojiSvg symbol="🎯" size={16} />{" "}
               <span
                 style={{
                   color: isDailyCompleted ? "#10b981" : "var(--text-secondary)",
@@ -523,8 +524,8 @@ export default function LearningPage() {
 
           {/* No content warning */}
           {levelLessons.length === 0 && (
-            <LockBanner>
-              📭 No material available for this level yet.
+            <LockBanner style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
+              <EmojiSvg symbol="📭" size={18} /> No material available for this level yet.
             </LockBanner>
           )}
 

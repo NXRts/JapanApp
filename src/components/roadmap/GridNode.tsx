@@ -4,6 +4,7 @@ import React from "react";
 import styled, { css } from "styled-components";
 import Link from "next/link";
 import { CheckIcon as SVGCheckIcon } from "@/components/common/CheckIcon";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const NodeContainer = styled.div`
   display: flex;
@@ -115,13 +116,13 @@ export function GridNode({ title, link, status, rowColor }: GridNodeProps) {
       <NodeButton href={link} $status={status} $rowColor={rowColor}>
         {status === "completed" && (
           <>
-            <span style={{ fontSize: "2rem" }}>⭐</span>
+            <EmojiSvg symbol="⭐" size={32} />
             <CheckBadge>
               <SVGCheckIcon size={14} color="#ffffff" strokeWidth={3.5} />
             </CheckBadge>
           </>
         )}
-        {status === "available" && <span style={{ fontSize: "2rem" }}>📖</span>}
+        {status === "available" && <EmojiSvg symbol="📖" size={30} />}
         {status === "locked" && (
           <LockIcon>
             <svg

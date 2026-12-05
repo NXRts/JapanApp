@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { DictionaryResult } from "@/lib/dictionary";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 interface FlashcardModalProps {
   data: DictionaryResult[];
@@ -265,7 +266,7 @@ export default function DictionaryFlashcardModal({
           <Header>
             <div className="counter">0 / 0</div>
             <button className="close-btn" onClick={onClose}>
-              ✕
+              <EmojiSvg symbol="✕" size={18} color="currentColor" />
             </button>
           </Header>
           <EmptyStateContainer style={{ position: "relative" }}>

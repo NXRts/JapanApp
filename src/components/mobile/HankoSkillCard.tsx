@@ -3,6 +3,7 @@
 import React from "react";
 import styled, { keyframes, css } from "styled-components";
 import { CheckIcon } from "@/components/common/CheckIcon";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const stampAppear = keyframes`
   0% { transform: scale(2.5); opacity: 0; filter: blur(3px); }
@@ -283,12 +284,16 @@ export function HankoSkillCard({
       </CardHeader>
 
       <div style={{ width: "100%", flex: 1 }}>
-        <div style={{ fontSize: "1.2rem", marginBottom: "2px" }}>{icon}</div>
+        <div style={{ marginBottom: "2px", display: "flex", alignItems: "center" }}>
+          <EmojiSvg symbol={icon} size={20} />
+        </div>
         <CardTitle>{title}</CardTitle>
       </div>
 
       <CardFooter>
-        <span>⭐ {state === "mastered" ? 5 : expReward} EXP</span>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+          <EmojiSvg symbol="⭐" size={14} /> {state === "mastered" ? 5 : expReward} EXP
+        </span>
         {state === "active" && (
           <span style={{ color: "var(--torii-red)", fontWeight: 800 }}>
             Mulai

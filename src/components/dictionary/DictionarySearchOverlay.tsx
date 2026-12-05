@@ -5,6 +5,7 @@ import styled, { keyframes } from "styled-components";
 import { toKana, isRomaji } from "wanakana";
 import { searchDictionary, DictionaryResult } from "@/lib/dictionary";
 import Link from "next/link";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const fadeIn = keyframes`
   from { opacity: 0; transform: translateY(-10px); }
@@ -211,9 +212,11 @@ export default function DictionarySearchOverlay({ onClose }: Props) {
                   color: "var(--text-secondary)",
                   cursor: "pointer",
                   padding: "0.5rem",
+                  display: "inline-flex",
+                  alignItems: "center",
                 }}
               >
-                ✕
+                <EmojiSvg symbol="✕" size={18} color="currentColor" />
               </button>
             )
           )}
