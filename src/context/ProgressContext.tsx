@@ -115,6 +115,7 @@ interface ProgressData {
   claimedQuests: string[];
   claimedAchievements: string[];
   league?: UserLeagueData;
+  selectedCourse?: "n5" | "n4" | "n3" | "n2" | "n1";
 }
 
 interface ProgressContextType {
@@ -137,6 +138,7 @@ interface ProgressContextType {
   updateProfile: (profileData: Partial<UserProfile>) => void;
   markGrammarSectionCompleted: (key: string) => void;
   setShowFurigana: (show: boolean) => void;
+  setSelectedCourse: (course: "n5" | "n4" | "n3" | "n2" | "n1") => void;
   /** First-launch onboarding: sets the display name and marks hasSetName true */
   initializeName: (name: string) => void;
   addGems: (amount: number) => void;
@@ -209,6 +211,7 @@ const INITIAL_DATA: ProgressData = {
   claimedQuests: [],
   claimedAchievements: [],
   league: DEFAULT_LEAGUE,
+  selectedCourse: "n5",
 };
 
 export function ProgressProvider({ children }: { children: React.ReactNode }) {
@@ -773,6 +776,16 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
+  const setSelectedCourse = useCallback(
+    (course: "n5" | "n4" | "n3" | "n2" | "n1") => {
+      setProgress((prev) => ({
+        ...prev,
+        selectedCourse: course,
+      }));
+    },
+    [],
+  );
+
   /** First-launch onboarding handler — stores display name and unlocks learning routes */
   const initializeName = useCallback((name: string) => {
     const trimmed = name.trim();
@@ -1070,6 +1083,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       setStatusEmoji,
       markGrammarSectionCompleted,
       setShowFurigana,
+      setSelectedCourse,
       initializeName,
       addGems,
       spendGems,
@@ -1101,6 +1115,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       setStatusEmoji,
       markGrammarSectionCompleted,
       setShowFurigana,
+      setSelectedCourse,
       initializeName,
       addGems,
       spendGems,

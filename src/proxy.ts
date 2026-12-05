@@ -229,7 +229,7 @@ export async function proxy(request: NextRequest) {
     // Permissions policy
     response.headers.set(
       "Permissions-Policy",
-      "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+      "camera=(self), microphone=(self), geolocation=(), interest-cohort=()",
     );
 
     return response;

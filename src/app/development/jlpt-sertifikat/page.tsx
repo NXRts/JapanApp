@@ -1,12 +1,21 @@
 "use client";
 
+import { useState } from "react";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { JlptCertificate } from "@/components/jlpt/JlptCertificate";
 import styled from "styled-components";
 import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 export default function JlptCertificatePreviewPage() {
+  const [level, setLevel] = useState<"N5" | "N4" | "N3" | "N2" | "N1">("N5");
   // Mock data for previewing passing certificate
+  const passMap: Record<"N5" | "N4" | "N3" | "N2" | "N1", number> = {
+    N5: 80,
+    N4: 90,
+    N3: 95,
+    N2: 90,
+    N1: 100,
+  };
   const previewData = {
     totalPassed: true,
     totalScore: 145,
@@ -16,7 +25,7 @@ export default function JlptCertificatePreviewPage() {
       choukai: 45,
     },
     passThresholds: {
-      total: 80,
+      total: passMap[level],
       moji_goi: 19,
       bunpou_dokkai: 19,
       choukai: 19,
@@ -31,7 +40,7 @@ export default function JlptCertificatePreviewPage() {
             { label: "Home", href: "/" },
             { label: "Development", href: "/development" },
           ]}
-          current="Sertifikat JLPT N5"
+          current={`Sertifikat JLPT ${level}`}
         />
       </div>
 
@@ -40,16 +49,37 @@ export default function JlptCertificatePreviewPage() {
           <BadgeTag style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
             <EmojiSvg symbol="📜" size={14} color="currentColor" /> CERTIFICATE PREVIEW LABS
           </BadgeTag>
-          <h1>Pratinjau Sertifikat Resmi JLPT Level N5</h1>
+          <h1>Pratinjau Sertifikat Resmi JLPT Level {level}</h1>
           <p>
-            Halaman khusus untuk melihat tampilan Sertifikat Resmi JLPT N5 (A4
+            Halaman khusus untuk melihat tampilan Sertifikat Resmi JLPT {level} (A4
             Portrait), mengubah nama peserta, mengunggah pas foto 3x4 cm, serta
             mengunduh gambar (PNG) atau mencetak (PDF).
           </p>
+          <div style={{ display: "flex", gap: "0.5rem", justifyContent: "center", flexWrap: "wrap", marginTop: "1rem" }}>
+            {(["N5", "N4", "N3", "N2", "N1"] as const).map((lvl) => (
+              <button
+                key={lvl}
+                type="button"
+                onClick={() => setLevel(lvl)}
+                style={{
+                  padding: "0.45rem 1rem",
+                  borderRadius: "10px",
+                  fontWeight: 800,
+                  cursor: "pointer",
+                  border: level === lvl ? "1.5px solid var(--primary)" : "1px solid var(--border)",
+                  background: level === lvl ? "var(--primary)" : "var(--surface)",
+                  color: level === lvl ? "#ffffff" : "var(--text-secondary)",
+                }}
+              >
+                JLPT {lvl}
+              </button>
+            ))}
+          </div>
         </TitleCard>
       </HeaderContainer>
 
       <JlptCertificate
+        level={level}
         totalPassed={previewData.totalPassed}
         totalScore={previewData.totalScore}
         sectionScores={previewData.sectionScores}
