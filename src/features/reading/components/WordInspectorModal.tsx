@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import styled from "styled-components";
 import { InspectedWordData } from "../hooks/useReading";
 import { useProgress } from "@/context/ProgressContext";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const ModalOverlay = styled.div`
   position: fixed;
@@ -145,7 +146,9 @@ export const WordInspectorModal: React.FC<WordInspectorModalProps> = ({
   return (
     <ModalOverlay onClick={onClose}>
       <ModalBox onClick={(e) => e.stopPropagation()}>
-        <CloseBtn onClick={onClose}>✕</CloseBtn>
+        <CloseBtn onClick={onClose}>
+          <EmojiSvg symbol="✕" size={18} color="currentColor" />
+        </CloseBtn>
 
         <ReadingHeader>{word.reading}</ReadingHeader>
         <KanjiText>{word.kanji || word.reading}</KanjiText>
@@ -154,11 +157,12 @@ export const WordInspectorModal: React.FC<WordInspectorModalProps> = ({
 
         <ButtonRow>
           <ActionBtn onClick={() => onPlayTTS(word.kanji || word.reading)}>
-            🔊 Putar Audio
+            <EmojiSvg symbol="🔊" size={16} color="currentColor" /> Putar Audio
           </ActionBtn>
 
           <ActionBtn $primary $saved={isSaved} onClick={handleSaveToVocab}>
-            {isSaved ? "Tersimpan 📌" : "Simpan Kata 📌"}
+            {isSaved ? "Tersimpan" : "Simpan Kata"}{" "}
+            <EmojiSvg symbol="📌" size={15} color={isSaved ? "currentColor" : "#ffffff"} />
           </ActionBtn>
         </ButtonRow>
       </ModalBox>

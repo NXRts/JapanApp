@@ -5,6 +5,7 @@ import styled from "styled-components";
 import { DetailedItemData } from "../types";
 import { InteractiveStrokeWriter } from "./InteractiveStrokeWriter";
 import { playJapaneseAudio } from "@/lib/audio";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const Container = styled.div`
   display: flex;
@@ -326,13 +327,13 @@ export function DailyFlashcard({
           $active={activeMode === "card"}
           onClick={() => setActiveMode("card")}
         >
-          🎴 Flashcard
+          <EmojiSvg symbol="🎴" size={17} color={activeMode === "card" ? "#ffffff" : undefined} /> Flashcard
         </ModeTab>
         <ModeTab
           $active={activeMode === "stroke"}
           onClick={() => setActiveMode("stroke")}
         >
-          ✍️ Interactive Writer
+          <EmojiSvg symbol="✍️" size={17} color={activeMode === "stroke" ? "#ffffff" : undefined} /> Interactive Writer
         </ModeTab>
       </ModeTabs>
 
@@ -355,11 +356,13 @@ export function DailyFlashcard({
                   Suara (1x)
                 </AudioBtn>
                 <AudioBtn onClick={(e) => handleAudio(e, 0.7)} $slow={true}>
-                  🐢 Lambat (0.7x)
+                  <EmojiSvg symbol="🐢" size={16} color="currentColor" /> Lambat (0.7x)
                 </AudioBtn>
               </AudioControlsRow>
 
-              <FlipHint>👆 Klik kartu untuk melihat detail & Jukugo</FlipHint>
+              <FlipHint style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                <EmojiSvg symbol="👆" size={14} /> Klik kartu untuk melihat detail & Jukugo
+              </FlipHint>
             </CardFront>
 
             {/* BACK FACE */}
@@ -372,7 +375,7 @@ export function DailyFlashcard({
                   </div>
                 </div>
                 <AudioBtn onClick={(e) => handleAudio(e, 1.0)}>
-                  🔊 Play
+                  <EmojiSvg symbol="🔊" size={16} color="currentColor" /> Play
                 </AudioBtn>
               </DetailHeader>
 
@@ -398,7 +401,9 @@ export function DailyFlashcard({
               {/* Jukugo / Pasangan Kosakata Populer */}
               {item.jukugo && item.jukugo.length > 0 && (
                 <ReadingSection>
-                  <SectionTitle>📚 Pasangan Kosakata Populer (Jukugo)</SectionTitle>
+                  <SectionTitle>
+                    <EmojiSvg symbol="📚" size={15} /> Pasangan Kosakata Populer (Jukugo)
+                  </SectionTitle>
                   <JukugoList>
                     {item.jukugo.map((j, i) => (
                       <JukugoCard key={i}>
@@ -416,7 +421,9 @@ export function DailyFlashcard({
               {/* Kanji Mirip / Visually Confusable Kanji */}
               {item.similarKanji && item.similarKanji.length > 0 && (
                 <ReadingSection>
-                  <SectionTitle>⚠️ Awas Tertukar (Kanji Mirip)</SectionTitle>
+                  <SectionTitle>
+                    <EmojiSvg symbol="⚠️" size={15} /> Awas Tertukar (Kanji Mirip)
+                  </SectionTitle>
                   <SimilarList>
                     {item.similarKanji.map((s, i) => (
                       <SimilarCard key={i}>

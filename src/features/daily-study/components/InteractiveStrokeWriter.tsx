@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import styled, { keyframes, css } from "styled-components";
 import { getStrokePaths } from "../utils/strokePaths";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const dash = keyframes`
   to {
@@ -434,7 +435,7 @@ export function InteractiveStrokeWriter({ char, onStrokeCompleted }: Interactive
       </CanvasWrapper>
 
       <HintBox>
-        <span>✏️</span> Tulis karakter <strong>{char}</strong> sesuai nomor urutan goresan ({paths.length} Goresan)
+        <EmojiSvg symbol="✏️" size={14} /> Tulis karakter <strong>{char}</strong> sesuai nomor urutan goresan ({paths.length} Goresan)
       </HintBox>
 
       {/* Control Actions */}

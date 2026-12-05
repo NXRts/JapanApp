@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { useProgress } from "@/context/ProgressContext";
 import { useDeviceMode } from "@/context/DeviceModeContext";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const PageWrapper = styled.div`
   min-height: 90vh;
@@ -705,9 +706,12 @@ export default function VocabularyFlashcards() {
                 fontSize: isMobileView ? "2.2rem" : "2.5rem",
                 marginBottom: "1rem",
                 color: "#10b981",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.5rem",
               }}
             >
-              Session Complete! 🎉
+              Session Complete! <EmojiSvg symbol="🎉" size={34} />
             </h2>
             <p
               style={{
@@ -784,7 +788,7 @@ export default function VocabularyFlashcards() {
           {isMobileView ? (
             <LessonHeader>
               <CloseLessonBtn href="/" title="Tutup Sesi">
-                ✕
+                <EmojiSvg symbol="✕" size={20} color="currentColor" />
               </CloseLessonBtn>
               <LessonProgressBarContainer>
                 <LessonProgressBarFill

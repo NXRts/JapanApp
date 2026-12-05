@@ -6,6 +6,8 @@ import Link from "next/link";
 import { useProgress } from "@/context/ProgressContext";
 import { lessonsData } from "@/data/lessonsData";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { BoltSvg, HeartSvg, StreakFireSvg } from "@/components/icons/GamificationIcons";
 import { isItemDue } from "@/lib/srs";
 
 // ==========================================
@@ -166,6 +168,9 @@ const FilterTab = styled.button<{ $active?: boolean }>`
   white-space: nowrap;
   transition: all 0.2s ease;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 
   &:hover {
     border-color: #3b82f6;
@@ -303,6 +308,9 @@ const BadgeTag = styled.span<{ $color: string }>`
   border-radius: 999px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
 
   @media (max-width: 640px) {
     font-size: 0.68rem;
@@ -348,7 +356,10 @@ const ActionBtn3D = styled(Link)<{ $color: string; $disabled?: boolean }>`
   cursor: ${({ $disabled }) => ($disabled ? "default" : "pointer")};
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   transition: all 0.15s ease;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
 
   &:hover {
     ${({ $disabled }) => (!$disabled ? "filter: brightness(1.1); transform: translateY(-1px);" : "")}
@@ -487,10 +498,12 @@ export default function PracticeHubPage() {
         title: "Target Hafalan Harian & SRS",
         description: "Target hafalan fleksibel (3-10/hari), Jalur Kana & JLPT Kanji, Interactive Stroke Writer, dan Kuis Evaluasi Integratif.",
         tag: "Daily SRS",
+        tagIcon: "",
         tagColor: "#f43f5e",
         accentColor: "#f43f5e",
         href: "/study/daily",
-        btnText: "Mulai Hafalan Harian 🚀",
+        btnText: "Mulai Hafalan Harian",
+        btnIcon: "🚀",
       },
       {
         id: "daily-srs-review",
@@ -498,11 +511,13 @@ export default function PracticeHubPage() {
         icon: "⚡",
         title: "Daily SRS Review",
         description: "Review vocabulary, kanji, and grammar using Spaced Repetition for long-term retention.",
-        tag: dueItemsCount > 0 ? `${dueItemsCount} Items Due` : "Up to Date ✨",
+        tag: dueItemsCount > 0 ? `${dueItemsCount} Items Due` : "Up to Date",
+        tagIcon: dueItemsCount > 0 ? "" : "✨",
         tagColor: dueItemsCount > 0 ? "#ef4444" : "#10b981",
         accentColor: "#4f46e5",
         href: "/review",
         btnText: "Start Review",
+        btnIcon: "",
       },
       {
         id: "reading-comprehension",
@@ -633,11 +648,13 @@ export default function PracticeHubPage() {
           mistakesCount > 0
             ? `Terdapat ${mistakesCount} item soal yang pernah salah dikerjakan. Ulangi untuk menguasainya 100%.`
             : "Tidak ada kesalahan tersimpan saat ini! Seluruh latihan kamu tercatat sempurna.",
-        tag: mistakesCount > 0 ? `${mistakesCount} Kesalahan` : "Skor Perfek ✨",
+        tag: mistakesCount > 0 ? `${mistakesCount} Kesalahan` : "Skor Perfek",
+        tagIcon: mistakesCount > 0 ? "" : "✨",
         tagColor: mistakesCount > 0 ? "#ef4444" : "#10b981",
         accentColor: "#ef4444",
         href: "/characters?practice=true",
-        btnText: mistakesCount > 0 ? `Perbaiki ${mistakesCount} Soal` : "Semua Benar ✨",
+        btnText: mistakesCount > 0 ? `Perbaiki ${mistakesCount} Soal` : "Semua Benar",
+        btnIcon: mistakesCount > 0 ? "" : "✨",
         disabled: mistakesCount === 0,
       },
     ],
@@ -655,56 +672,75 @@ export default function PracticeHubPage() {
 
       {/* Hero Banner Header */}
       <HeroBanner>
-        <HeroBadge>🎯 Pusat Asah & Modul Belajar</HeroBadge>
+        <HeroBadge>
+          <EmojiSvg symbol="🎯" size={15} color="#ffffff" /> Pusat Asah & Modul Belajar
+        </HeroBadge>
         <HeroTitle>Practice Hub</HeroTitle>
         <HeroSubtitle>
           Tempat terpadu untuk latihan JLPT, review SRS, pendengaran audio, bacaan Dokkai, percakapan Kaiwa, dan penulisan Kanji.
         </HeroSubtitle>
         <HeroStatsRow>
-          <HeroStatPill>⚡ {todayExp} XP Hari Ini</HeroStatPill>
-          <HeroStatPill>⚡ {dueItemsCount} SRS Due</HeroStatPill>
-          <HeroStatPill>🔄 {mistakesCount} Perlu Diperbaiki</HeroStatPill>
-          <HeroStatPill>🔥 {streak} Hari Runtunan</HeroStatPill>
+          <HeroStatPill>
+            <BoltSvg size={16} /> {todayExp} XP Hari Ini
+          </HeroStatPill>
+          <HeroStatPill>
+            <BoltSvg size={16} /> {dueItemsCount} SRS Due
+          </HeroStatPill>
+          <HeroStatPill>
+            <EmojiSvg symbol="🔄" size={16} color="#a5b4fc" /> {mistakesCount} Perlu Diperbaiki
+          </HeroStatPill>
+          <HeroStatPill>
+            <StreakFireSvg size={16} /> {streak} Hari Runtunan
+          </HeroStatPill>
         </HeroStatsRow>
       </HeroBanner>
 
       {/* Filter Tabs Bar */}
       <FilterRow>
         <FilterTab $active={activeFilter === "all"} onClick={() => setActiveFilter("all")}>
-          ✨ Semua
+          <EmojiSvg symbol="✨" size={16} color={activeFilter === "all" ? "#ffffff" : undefined} /> Semua
         </FilterTab>
         <FilterTab $active={activeFilter === "jlpt"} onClick={() => setActiveFilter("jlpt")}>
-          🎯 JLPT & Drill
+          <EmojiSvg symbol="🎯" size={16} color={activeFilter === "jlpt" ? "#ffffff" : undefined} /> JLPT & Drill
         </FilterTab>
         <FilterTab $active={activeFilter === "skill"} onClick={() => setActiveFilter("skill")}>
-          🎧 Skill
+          <EmojiSvg symbol="🎧" size={16} color={activeFilter === "skill" ? "#ffffff" : undefined} /> Skill
         </FilterTab>
         <FilterTab $active={activeFilter === "flashcards"} onClick={() => setActiveFilter("flashcards")}>
-          🎴 Flashcard
+          <EmojiSvg symbol="🎴" size={16} color={activeFilter === "flashcards" ? "#ffffff" : undefined} /> Flashcard
         </FilterTab>
         <FilterTab $active={activeFilter === "grammar"} onClick={() => setActiveFilter("grammar")}>
-          📝 Tata Bahasa
+          <EmojiSvg symbol="📝" size={16} color={activeFilter === "grammar" ? "#ffffff" : undefined} /> Tata Bahasa
         </FilterTab>
         <FilterTab $active={activeFilter === "games"} onClick={() => setActiveFilter("games")}>
-          🎮 Mini Game
+          <EmojiSvg symbol="🎮" size={16} color={activeFilter === "games" ? "#ffffff" : undefined} /> Mini Game
         </FilterTab>
         <FilterTab $active={activeFilter === "review"} onClick={() => setActiveFilter("review")}>
-          🔄 Review
+          <EmojiSvg symbol="🔄" size={16} color={activeFilter === "review" ? "#ffffff" : undefined} /> Review
         </FilterTab>
       </FilterRow>
 
       {/* Main Grid Layout */}
       <ContentGrid>
         <MainColumn>
-          <SectionHeaderTitle>⚡ Mode Latihan Pilihan</SectionHeaderTitle>
+          <SectionHeaderTitle>
+            <BoltSvg size={22} /> Mode Latihan Pilihan
+          </SectionHeaderTitle>
 
           <CardsGrid>
             {filteredModes.map((mode) => (
               <ModeCard key={mode.id} $accentColor={mode.accentColor}>
                 <div>
                   <CardTop>
-                    <CardIconBox $color={mode.accentColor}>{mode.icon}</CardIconBox>
-                    <BadgeTag $color={mode.tagColor}>{mode.tag}</BadgeTag>
+                    <CardIconBox $color={mode.accentColor}>
+                      <EmojiSvg symbol={mode.icon} size={26} color={mode.accentColor} />
+                    </CardIconBox>
+                    <BadgeTag $color={mode.tagColor}>
+                      {mode.tag}
+                      {"tagIcon" in mode && mode.tagIcon ? (
+                        <EmojiSvg symbol={mode.tagIcon} size={13} color={mode.tagColor} />
+                      ) : null}
+                    </BadgeTag>
                   </CardTop>
                   <ModeTitle>{mode.title}</ModeTitle>
                   <ModeDescription>{mode.description}</ModeDescription>
@@ -716,6 +752,13 @@ export default function PracticeHubPage() {
                   onClick={(e) => mode.disabled && e.preventDefault()}
                 >
                   {mode.btnText}
+                  {"btnIcon" in mode && mode.btnIcon ? (
+                    <EmojiSvg
+                      symbol={mode.btnIcon}
+                      size={16}
+                      color={mode.disabled ? "currentColor" : "#ffffff"}
+                    />
+                  ) : null}
                 </ActionBtn3D>
               </ModeCard>
             ))}
@@ -725,7 +768,9 @@ export default function PracticeHubPage() {
         {/* Side Column Widgets */}
         <SideColumn>
           <SideWidget>
-            <WidgetHeaderRow>💡 Tips Latihan Efektif</WidgetHeaderRow>
+            <WidgetHeaderRow>
+              <EmojiSvg symbol="💡" size={20} /> Tips Latihan Efektif
+            </WidgetHeaderRow>
             <TipsText>
               Latihan konsisten 10–15 menit setiap hari jauh lebih cepat membakar ingatan jangka panjang dibandingkan
               belajar maraton dalam satu hari! Gunakan mode Audio untuk melatih pendengaran percakapan asli.
@@ -733,7 +778,9 @@ export default function PracticeHubPage() {
           </SideWidget>
 
           <SideWidget>
-            <WidgetHeaderRow>📊 Statistik Latihan Hari Ini</WidgetHeaderRow>
+            <WidgetHeaderRow>
+              <EmojiSvg symbol="📊" size={20} /> Statistik Latihan Hari Ini
+            </WidgetHeaderRow>
             <ActivityRow>
               <ActivityLabel>XP Terkumpul Hari Ini</ActivityLabel>
               <ActivityValue>+ {todayExp} XP</ActivityValue>
@@ -744,17 +791,29 @@ export default function PracticeHubPage() {
             </ActivityRow>
             <ActivityRow>
               <ActivityLabel>Nyawa Belajar</ActivityLabel>
-              <ActivityValue>{progress.isSuper ? "♾️ Super" : `${progress.hearts ?? 7} / 7 ❤️`}</ActivityValue>
+              <ActivityValue style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                {progress.isSuper ? (
+                  <>
+                    <EmojiSvg symbol="♾️" size={16} /> Super
+                  </>
+                ) : (
+                  <>
+                    {progress.hearts ?? 7} / 7 <HeartSvg size={16} />
+                  </>
+                )}
+              </ActivityValue>
             </ActivityRow>
           </SideWidget>
 
           <SideWidget style={{ background: "linear-gradient(135deg, rgba(234, 179, 8, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%)", borderColor: "rgba(234, 179, 8, 0.3)" }}>
-            <WidgetHeaderRow>⚡ Kuis Harian Kilat</WidgetHeaderRow>
+            <WidgetHeaderRow>
+              <BoltSvg size={20} /> Kuis Harian Kilat
+            </WidgetHeaderRow>
             <TipsText style={{ color: "var(--foreground)" }}>
               Selesaikan 10 soal kuis cepat untuk mengumpulkan XP tambahan dan mempercepat perolehan Lencana Misi Harian!
             </TipsText>
             <ActionBtn3D href="/daily-quiz" $color="#f59e0b">
-              Buka Kuis Harian 🚀
+              Buka Kuis Harian <EmojiSvg symbol="🚀" size={16} color="#ffffff" />
             </ActionBtn3D>
           </SideWidget>
         </SideColumn>

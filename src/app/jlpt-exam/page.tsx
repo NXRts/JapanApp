@@ -10,6 +10,7 @@ import {
   GrammarItem,
 } from "@/data/generatorBank";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const Container = styled.div`
   max-width: 800px;
@@ -446,8 +447,16 @@ export default function JLPTExam() {
         <ResultHeader>
           <Title>Hasil Ujian Mock {level}</Title>
           <ScoreBadge>{percentage}%</ScoreBadge>
-          <PassStatus $passed={passed}>
-            {passed ? "LULUS (合格) 🎉" : "GAGAL (不合格) ❌"}
+          <PassStatus $passed={passed} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
+            {passed ? (
+              <>
+                LULUS (合格) <EmojiSvg symbol="🎉" size={20} />
+              </>
+            ) : (
+              <>
+                GAGAL (不合格) <EmojiSvg symbol="❌" size={20} />
+              </>
+            )}
           </PassStatus>
           <p style={{ color: "var(--text-secondary)" }}>
             Anda berhasil menjawab benar {correctCount} dari {questions.length}{" "}
@@ -474,8 +483,9 @@ export default function JLPTExam() {
             return (
               <CorrectionItem key={idx} $correct={isCorrect}>
                 <CorrectionHeader>
-                  <span style={{ color: isCorrect ? "#10b981" : "#ef4444" }}>
-                    {isCorrect ? "✓ BENAR" : "✗ SALAH"}
+                  <span style={{ color: isCorrect ? "#10b981" : "#ef4444", display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                    <EmojiSvg symbol={isCorrect ? "✓" : "✗"} size={14} color={isCorrect ? "#10b981" : "#ef4444"} />
+                    {isCorrect ? "BENAR" : "SALAH"}
                   </span>
                   <span
                     style={{
@@ -560,8 +570,8 @@ export default function JLPTExam() {
           <ProgressInfo>
             Pertanyaan {currentIdx + 1} dari {questions.length}
           </ProgressInfo>
-          <TimerText $danger={timeLeft < 30}>
-            ⏱️ {formatTime(timeLeft)}
+          <TimerText $danger={timeLeft < 30} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+            <EmojiSvg symbol="⏱️" size={16} color="currentColor" /> {formatTime(timeLeft)}
           </TimerText>
         </ExamHeader>
 

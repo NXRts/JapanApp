@@ -1,6 +1,8 @@
 "use client";
 
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { StreakFireSvg } from "@/components/icons/GamificationIcons";
 import { useProgress } from "@/context/ProgressContext";
 import { useMemo, useState } from "react";
 import styled from "styled-components";
@@ -672,9 +674,11 @@ export function DailyDashboard() {
             <HeroBanner>
               <BannerContent>
                 <StreakBadge>
-                  🔥 Streak: {progress.streak || 1} Hari Berturut-turut!
+                  <StreakFireSvg size={16} /> Streak: {progress.streak || 1} Hari Berturut-turut!
                 </StreakBadge>
-                <h1>Target Hafalan Harian 🎯</h1>
+                <h1 style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+                  Target Hafalan Harian <EmojiSvg symbol="🎯" size={30} color="#ffffff" />
+                </h1>
                 <p>
                   Pelajari {config.targetPerDay}{" "}
                   {config.activeTrack === "kana"
@@ -743,8 +747,9 @@ export function DailyDashboard() {
                     onClick={() =>
                       setConfig({ ...config, activeTrack: "kanji" })
                     }
+                    style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px" }}
                   >
-                    🉐 Kanji
+                    <EmojiSvg symbol="🉐" size={17} color={config.activeTrack === "kanji" ? "#ffffff" : undefined} /> Kanji
                   </TrackTabBtn>
                 </TrackTabGroup>
 
@@ -831,7 +836,7 @@ export function DailyDashboard() {
                       gap: "6px",
                     }}
                   >
-                    🔄 Review Kanji Hari Ini & Kemarin
+                    <EmojiSvg symbol="🔄" size={20} /> Review Kanji Hari Ini & Kemarin
                   </h3>
                   <p
                     style={{
@@ -840,15 +845,20 @@ export function DailyDashboard() {
                       marginTop: "2px",
                     }}
                   >
-                    {reviewItems.combinedList.length > 0
-                      ? `Review ulang ${reviewItems.combinedList.length} Kanji yang telah kamu pelajari hari ini (${reviewItems.todayList.length}) dan kemarin (${reviewItems.yesterdayList.length}) untuk memperkuat daya ingat.`
-                      : "Belum ada Kanji yang dipelajari hari ini & kemarin. Mulai sesi hafalan harian terlebih dahulu! ✨"}
+                    {reviewItems.combinedList.length > 0 ? (
+                      `Review ulang ${reviewItems.combinedList.length} Kanji yang telah kamu pelajari hari ini (${reviewItems.todayList.length}) dan kemarin (${reviewItems.yesterdayList.length}) untuk memperkuat daya ingat.`
+                    ) : (
+                      <>
+                        Belum ada Kanji yang dipelajari hari ini & kemarin. Mulai sesi hafalan harian terlebih dahulu!{" "}
+                        <EmojiSvg symbol="✨" size={14} />
+                      </>
+                    )}
                   </p>
                 </div>
 
                 {reviewItems.combinedList.length > 0 ? (
                   <StartReviewButton onClick={handleStartReviewSession}>
-                    🔄 Mulai Review ({reviewItems.combinedList.length} Karakter) →
+                    <EmojiSvg symbol="🔄" size={16} color="#ffffff" /> Mulai Review ({reviewItems.combinedList.length} Karakter) →
                   </StartReviewButton>
                 ) : (
                   <div
@@ -860,9 +870,12 @@ export function DailyDashboard() {
                       border: "1px solid var(--border)",
                       padding: "0.5rem 1rem",
                       borderRadius: "12px",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "6px",
                     }}
                   >
-                    🎉 Belum Ada Data Ulasan
+                    <EmojiSvg symbol="🎉" size={16} /> Belum Ada Data Ulasan
                   </div>
                 )}
               </div>
@@ -913,9 +926,7 @@ export function DailyDashboard() {
                       gap: "6px",
                     }}
                   >
-                    {weakItems.length > 0
-                      ? "⚠️ Bank Kanji Lemah"
-                      : "✨ Bank Kanji Lemah"}
+                    <EmojiSvg symbol={weakItems.length > 0 ? "⚠️" : "✨"} size={20} /> Bank Kanji Lemah
                   </h3>
                   <p
                     style={{
@@ -924,15 +935,19 @@ export function DailyDashboard() {
                       marginTop: "2px",
                     }}
                   >
-                    {weakItems.length > 0
-                      ? `Terdapat ${weakItems.length} karakter yang membutuhkan latihan ulang untuk memperbaiki skor ingatan.`
-                      : "Belum ada Kanji lemah tersimpan. Semua ingatan kamu sempurna! ✨"}
+                    {weakItems.length > 0 ? (
+                      `Terdapat ${weakItems.length} karakter yang membutuhkan latihan ulang untuk memperbaiki skor ingatan.`
+                    ) : (
+                      <>
+                        Belum ada Kanji lemah tersimpan. Semua ingatan kamu sempurna! <EmojiSvg symbol="✨" size={14} />
+                      </>
+                    )}
                   </p>
                 </div>
 
                 {weakItems.length > 0 ? (
                   <RepairWeakButton onClick={handleStartWeakRepairSession}>
-                    🛠️ Perbaiki Kanji Lemah ({weakItems.length} Karakter) →
+                    <EmojiSvg symbol="🛠️" size={16} color="#ffffff" /> Perbaiki Kanji Lemah ({weakItems.length} Karakter) →
                   </RepairWeakButton>
                 ) : (
                   <div
@@ -944,9 +959,12 @@ export function DailyDashboard() {
                       border: "1px solid rgba(16, 185, 129, 0.25)",
                       padding: "0.5rem 1rem",
                       borderRadius: "12px",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "6px",
                     }}
                   >
-                    🎉 Ingatan Tajam & Sempurna
+                    <EmojiSvg symbol="🎉" size={16} color="#10b981" /> Ingatan Tajam & Sempurna
                   </div>
                 )}
               </div>
@@ -962,7 +980,7 @@ export function DailyDashboard() {
 
             {/* START SESSION ACTION */}
             <StartSessionBtn onClick={handleStartSession}>
-              Mulai Sesi Hafalan Harian ({config.targetPerDay} Karakter) 🚀
+              Mulai Sesi Hafalan Harian ({config.targetPerDay} Karakter) <EmojiSvg symbol="🚀" size={18} color="#ffffff" />
             </StartSessionBtn>
           </>
         )}
@@ -1001,8 +1019,8 @@ export function DailyDashboard() {
             }}
           >
             <div style={{ textAlign: "center" }}>
-              <h1 style={{ fontSize: "2.5rem", fontWeight: 900 }}>
-                Evaluasi Harian Selesai! 🎉
+              <h1 style={{ fontSize: "2.5rem", fontWeight: 900, display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+                Evaluasi Harian Selesai! <EmojiSvg symbol="🎉" size={34} />
               </h1>
               <p style={{ color: "var(--text-secondary)", fontSize: "1rem" }}>
                 Selamat! Kamu telah menyelesaikan sesi hafalan harian hari ini.
@@ -1031,7 +1049,7 @@ export function DailyDashboard() {
               onClick={() => setSessionState("dashboard")}
               style={{ maxWidth: "400px" }}
             >
-              Kembali ke Dashboard Harian 🏠
+              Kembali ke Dashboard Harian <EmojiSvg symbol="🏠" size={18} color="#ffffff" />
             </StartSessionBtn>
           </div>
         )}

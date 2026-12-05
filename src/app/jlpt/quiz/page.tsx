@@ -1,6 +1,8 @@
 "use client";
 
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { BoltSvg, StreakFireSvg } from "@/components/icons/GamificationIcons";
 import {
   allGrammar,
   allKanji,
@@ -1337,36 +1339,41 @@ function QuizContent() {
     if (ratio === 1)
       return {
         grade: "S",
-        title: "Perfect Score! 💮",
+        title: "Perfect Score!",
+        icon: "💮",
         desc: "Amazing! Your knowledge is flawless!",
       };
     if (ratio >= 0.9)
       return {
         grade: "A",
-        title: "Outstanding! 🌟",
+        title: "Outstanding!",
+        icon: "🌟",
         desc: "Incredible accuracy. Keep up the high score!",
       };
     if (ratio >= 0.8)
       return {
         grade: "B",
-        title: "Great Job! 👍",
+        title: "Great Job!",
+        icon: "👍",
         desc: "Very strong understanding. Study details to reach S!",
       };
     if (ratio >= 0.6)
       return {
         grade: "C",
-        title: "Good Effort! 💪",
+        title: "Good Effort!",
+        icon: "💪",
         desc: "Solid attempt. Review wrong answers below.",
       };
     return {
       grade: "D",
-      title: "Keep Practicing! 📚",
+      title: "Keep Practicing!",
+      icon: "📚",
       desc: "Review the vocabulary library and try again.",
     };
   };
 
   const resultsGrade = useMemo(() => {
-    if (questions.length === 0) return { grade: "D", title: "", desc: "" };
+    if (questions.length === 0) return { grade: "D", title: "", icon: "", desc: "" };
     return getPerformanceGrade(score / questions.length);
   }, [score, questions]);
 
@@ -1417,19 +1424,23 @@ function QuizContent() {
                     $active={!timeAttack}
                     onClick={() => setTimeAttack(false)}
                   >
-                    <span className="desktop-text">
-                      ⚡ Express Quiz (Relaxed)
+                    <span className="desktop-text" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                      <BoltSvg size={16} /> Express Quiz (Relaxed)
                     </span>
-                    <span className="mobile-text">⚡ Relaxed</span>
+                    <span className="mobile-text" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                      <BoltSvg size={14} /> Relaxed
+                    </span>
                   </OptionButton>
                   <OptionButton
                     $active={timeAttack}
                     onClick={() => setTimeAttack(true)}
                   >
-                    <span className="desktop-text">
-                      🔥 Time Attack (10 Detik/Soal)
+                    <span className="desktop-text" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                      <StreakFireSvg size={16} /> Time Attack (10 Detik/Soal)
                     </span>
-                    <span className="mobile-text">🔥 Time Attack</span>
+                    <span className="mobile-text" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                      <StreakFireSvg size={14} /> Time Attack
+                    </span>
                   </OptionButton>
                 </OptionGrid>
               </div>
@@ -1523,9 +1534,9 @@ function QuizContent() {
           >
             <div
               className="spinner"
-              style={{ fontSize: "2rem", marginBottom: "1rem" }}
+              style={{ marginBottom: "1rem", display: "flex", justifyContent: "center" }}
             >
-              ⌛
+              <EmojiSvg symbol="⌛" size={32} />
             </div>
             <h3 style={{ margin: 0 }}>Generating Quiz...</h3>
             <p
@@ -1555,7 +1566,9 @@ function QuizContent() {
         {quizState === "playing" && questions.length > 0 && (
           <QuizCard>
             <TopActionBar>
-              <StreakBadge $streak={streak}>🔥 {streak} Streak</StreakBadge>
+              <StreakBadge $streak={streak} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                <StreakFireSvg size={16} /> {streak} Streak
+              </StreakBadge>
               <QuestionCount>
                 {currentIndex + 1} / {questions.length}
               </QuestionCount>
@@ -1654,7 +1667,10 @@ function QuizContent() {
             </GradeBadge>
 
             <ResultHeader>
-              <h2>{resultsGrade.title}</h2>
+              <h2 style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
+                {resultsGrade.title}
+                {resultsGrade.icon && <EmojiSvg symbol={resultsGrade.icon} size={28} />}
+              </h2>
               <p>{resultsGrade.desc}</p>
             </ResultHeader>
 
@@ -1676,7 +1692,9 @@ function QuizContent() {
                 <span className="label">XP Gained</span>
               </ResultStatBox>
               <ResultStatBox>
-                <span className="value">🔥 {maxStreak}</span>
+                <span className="value" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "5px" }}>
+                  <StreakFireSvg size={20} /> {maxStreak}
+                </span>
                 <span className="label">Max Streak</span>
               </ResultStatBox>
             </ResultGrid>

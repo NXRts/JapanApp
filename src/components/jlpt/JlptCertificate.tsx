@@ -2,6 +2,8 @@
 
 import React, { useRef, useState } from "react";
 import styled, { createGlobalStyle } from "styled-components";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { SakuraSvg } from "@/components/icons/GamificationIcons";
 
 export interface JlptCertificateProps {
   totalPassed: boolean;
@@ -311,7 +313,10 @@ export function JlptCertificate({
       <ControlBar className="no-print">
         <InputFormGrid>
           <NameInputGroup>
-            <label htmlFor="participant-name-input">👤 Nama Peserta:</label>
+            <label htmlFor="participant-name-input">
+              <EmojiSvg symbol="👤" size={14} style={{ marginRight: 4 }} /> Nama
+              Peserta:
+            </label>
             <input
               id="participant-name-input"
               type="text"
@@ -323,7 +328,10 @@ export function JlptCertificate({
           </NameInputGroup>
 
           <NameInputGroup>
-            <label htmlFor="registration-no-input">🏷️ No. Ujian:</label>
+            <label htmlFor="registration-no-input">
+              <EmojiSvg symbol="🏷️" size={14} style={{ marginRight: 4 }} /> No.
+              Ujian:
+            </label>
             <input
               id="registration-no-input"
               type="text"
@@ -344,14 +352,23 @@ export function JlptCertificate({
             style={{ display: "none" }}
           />
           <ActionButton onClick={() => fileInputRef.current?.click()}>
-            📷 {photoUrl ? "Ganti Pas Foto" : "Upload Pas Foto 3x4"}
+            <EmojiSvg symbol="📷" size={16} />{" "}
+            {photoUrl ? "Ganti Pas Foto" : "Upload Pas Foto 3x4"}
           </ActionButton>
 
           <ActionButton onClick={handleDownloadPNG} disabled={isDownloading}>
-            {isDownloading ? "⏳ Memproses..." : "📥 Unduh PNG"}
+            {isDownloading ? (
+              <>
+                <EmojiSvg symbol="⏳" size={16} /> Memproses...
+              </>
+            ) : (
+              <>
+                <EmojiSvg symbol="📥" size={16} /> Unduh PNG
+              </>
+            )}
           </ActionButton>
           <ActionButton $variant="primary" onClick={handlePrint}>
-            🖨️ Cetak / Simpan PDF
+            <EmojiSvg symbol="🖨️" size={16} /> Cetak / Simpan PDF
           </ActionButton>
         </ButtonGroup>
       </ControlBar>
@@ -361,10 +378,18 @@ export function JlptCertificate({
         <CertOuterBorder>
           <CertInnerBorder>
             {/* Corner Decorative Motifs */}
-            <CornerMotif className="top-left">🌸</CornerMotif>
-            <CornerMotif className="top-right">🌸</CornerMotif>
-            <CornerMotif className="bottom-left">🌸</CornerMotif>
-            <CornerMotif className="bottom-right">🌸</CornerMotif>
+            <CornerMotif className="top-left">
+              <SakuraSvg size={22} />
+            </CornerMotif>
+            <CornerMotif className="top-right">
+              <SakuraSvg size={22} />
+            </CornerMotif>
+            <CornerMotif className="bottom-left">
+              <SakuraSvg size={22} />
+            </CornerMotif>
+            <CornerMotif className="bottom-right">
+              <SakuraSvg size={22} />
+            </CornerMotif>
 
             {/* Official Issuers Banner */}
             <OfficialIssuerBanner>
@@ -425,7 +450,9 @@ export function JlptCertificate({
                   <img src={photoUrl} alt="Examinee 3x4 Photo" />
                 ) : (
                   <PhotoPlaceholder>
-                    <div className="photo-icon">👤</div>
+                    <div className="photo-icon">
+                      <EmojiSvg symbol="👤" size={28} />
+                    </div>
                     <div className="photo-label">PAS FOTO</div>
                     <div className="photo-size">3 cm x 4 cm</div>
                   </PhotoPlaceholder>

@@ -5,6 +5,7 @@ import styled from "styled-components";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import SwipeableCard, { FlashcardData } from "@/components/Card/SwipeableCard";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const PageWrapper = styled.div`
   min-height: 90vh;
@@ -582,7 +583,9 @@ export default function SmartFlashcardsPage() {
             </>
           ) : (
             <SummaryScreen>
-              <Title>Session Complete! 🎉</Title>
+              <Title style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+                Session Complete! <EmojiSvg symbol="🎉" size={32} />
+              </Title>
               <p
                 style={{
                   fontSize: "1.2rem",

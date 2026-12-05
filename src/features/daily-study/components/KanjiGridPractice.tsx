@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import styled from "styled-components";
 import { getStrokePaths } from "../utils/strokePaths";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const GridContainer = styled.div`
   background: var(--surface);
@@ -309,7 +310,7 @@ export function KanjiGridPractice({ char }: Props) {
     <GridContainer>
       <SectionHeader>
         <h3>
-          <span>🖌️</span> Lembar Latihan Menulis {isKana ? "Kana" : "Kanji"} (
+          <EmojiSvg symbol="🖌️" size={18} /> Lembar Latihan Menulis {isKana ? "Kana" : "Kanji"} (
           {char})
         </h3>
         <span className="subtitle">Latih Urutan Goresan & Menulis</span>
@@ -535,9 +536,11 @@ export function KanjiGridPractice({ char }: Props) {
             onClick={() => setShowGhost(!showGhost)}
             className={showGhost ? "primary" : ""}
           >
-            👁️ {showGhost ? "Sembunyikan" : "Bayangan"}
+            <EmojiSvg symbol="👁️" size={15} color="currentColor" /> {showGhost ? "Sembunyikan" : "Bayangan"}
           </button>
-          <button onClick={clearAllCanvases}>🧹 Hapus Grid</button>
+          <button onClick={clearAllCanvases}>
+            <EmojiSvg symbol="🧹" size={15} color="currentColor" /> Hapus Grid
+          </button>
         </div>
       </ControlBar>
     </GridContainer>

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { useProgress } from "@/context/ProgressContext";
 import { useDeviceMode } from "@/context/DeviceModeContext";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const PageWrapper = styled.div`
   min-height: 90vh;
@@ -672,9 +673,12 @@ export default function KanaFlashcards() {
                     fontSize: "2.5rem",
                     marginBottom: "1rem",
                     color: "#10b981",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.5rem",
                   }}
                 >
-                  Lesson Complete! 🎉
+                  Lesson Complete! <EmojiSvg symbol="🎉" size={34} />
                 </h2>
                 <p
                   style={{
@@ -701,7 +705,7 @@ export default function KanaFlashcards() {
                     boxShadow: "0 4px 12px rgba(16, 185, 129, 0.1)",
                   }}
                 >
-                  ⭐ +20 EXP Gained
+                  <EmojiSvg symbol="⭐" size={20} /> +20 EXP Gained
                 </div>
                 <br />
                 <Link
@@ -725,7 +729,7 @@ export default function KanaFlashcards() {
               <>
                 <LessonHeader>
                   <CloseLessonBtn href="/" title="Tutup Sesi">
-                    ✕
+                    <EmojiSvg symbol="✕" size={20} color="currentColor" />
                   </CloseLessonBtn>
                   <LessonProgressBarContainer>
                     <LessonProgressBarFill

@@ -9,6 +9,8 @@ import { useReading } from "./hooks/useReading";
 import { InteractivePassageViewer } from "./components/InteractivePassageViewer";
 import { WordInspectorModal } from "./components/WordInspectorModal";
 import { ReadingQuizSection } from "./components/ReadingQuizSection";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import { CountryFlagSvg } from "@/components/icons/GamificationIcons";
 
 const Container = styled.div`
   max-width: 900px;
@@ -299,7 +301,9 @@ export default function ReadingDetailFeature({ id }: ReadingDetailFeatureProps) 
     return (
       <Container>
         <NotFoundBox>
-          <h2>📖 Cerita tidak ditemukan.</h2>
+          <h2 style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+            <EmojiSvg symbol="📖" size={26} /> Cerita tidak ditemukan.
+          </h2>
           <NavBtn href="/study/reading">← Kembali ke Daftar Cerita</NavBtn>
         </NotFoundBox>
       </Container>
@@ -327,7 +331,9 @@ export default function ReadingDetailFeature({ id }: ReadingDetailFeatureProps) 
       <StoryHeaderCard>
         <MetaRow>
           <LevelTag $level={passage.level}>{passage.level}</LevelTag>
-          <TimeTag>⏱️ {passage.estimatedTime}</TimeTag>
+          <TimeTag style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+            <EmojiSvg symbol="⏱️" size={14} /> {passage.estimatedTime}
+          </TimeTag>
           {passage.tags.map((t) => (
             <TimeTag key={t}>#{t}</TimeTag>
           ))}
@@ -361,18 +367,21 @@ export default function ReadingDetailFeature({ id }: ReadingDetailFeatureProps) 
           </ToggleLabel>
 
           {showTranslation && (
-            <LangSelect
-              value={translationLang}
-              onChange={(e) => setTranslationLang(e.target.value as "ID" | "EN")}
-            >
-              <option value="ID">ID 🇮🇩</option>
-              <option value="EN">EN 🇬🇧</option>
-            </LangSelect>
+            <div style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}>
+              <CountryFlagSvg country={translationLang === "ID" ? "ID" : "GB"} size={18} />
+              <LangSelect
+                value={translationLang}
+                onChange={(e) => setTranslationLang(e.target.value as "ID" | "EN")}
+              >
+                <option value="ID">ID (Indonesia)</option>
+                <option value="EN">EN (English)</option>
+              </LangSelect>
+            </div>
           )}
         </ToggleGroup>
 
         <AudioAllBtn onClick={() => speakText(fullJapaneseText)}>
-          🔊 Putar Semua Audio
+          <EmojiSvg symbol="🔊" size={16} color="currentColor" /> Putar Semua Audio
         </AudioAllBtn>
       </ControlBar>
 

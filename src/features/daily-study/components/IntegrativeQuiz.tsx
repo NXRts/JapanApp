@@ -5,6 +5,7 @@ import styled from "styled-components";
 import { DetailedItemData, QuizResultSummary } from "../types";
 import { toKana, toRomaji } from "wanakana";
 import { playJapaneseAudio } from "@/lib/audio";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const Container = styled.div`
   display: flex;
@@ -393,19 +394,35 @@ export function IntegrativeQuiz({ items, onComplete, isReview = false }: Integra
                   color: answersState[currentItem.char] ? "#059669" : "#dc2626",
                   fontWeight: 800,
                   fontSize: "0.95rem",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "6px",
                 }}
               >
-                {answersState[currentItem.char]
-                  ? "🎉 Benar Presisi!"
-                  : `❌ Kurang tepat. Jawaban benar: ${currentItem.romaji}`}
+                {answersState[currentItem.char] ? (
+                  <>
+                    <EmojiSvg symbol="🎉" size={18} /> Benar Presisi!
+                  </>
+                ) : (
+                  <>
+                    <EmojiSvg symbol="❌" size={18} /> Kurang tepat. Jawaban benar: {currentItem.romaji}
+                  </>
+                )}
               </div>
             )}
           </form>
         )}
 
         {isAnswered && (
-          <SubmitBtn onClick={handleNext} style={{ marginTop: "1rem" }}>
-            {currentIndex === items.length - 1 ? "Selesaikan Evaluasi 🎉" : "Soal Berikutnya →"}
+          <SubmitBtn onClick={handleNext} style={{ marginTop: "1rem", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
+            {currentIndex === items.length - 1 ? (
+              <>
+                Selesaikan Evaluasi <EmojiSvg symbol="🎉" size={18} color="#ffffff" />
+              </>
+            ) : (
+              "Soal Berikutnya →"
+            )}
           </SubmitBtn>
         )}
       </QuestionCard>

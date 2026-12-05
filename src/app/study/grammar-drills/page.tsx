@@ -1,6 +1,7 @@
 "use client";
 
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 import { ParticleDrill, particleDrills } from "@/data/particles_drills";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -326,11 +327,6 @@ const InfoTitle = styled.h3`
   display: flex;
   align-items: center;
   gap: 0.75rem;
-
-  &::before {
-    content: "💡";
-    font-size: 1.5rem;
-  }
 `;
 
 const InfoGrid = styled.div`
@@ -525,7 +521,9 @@ export default function GrammarDrillsPage() {
         </QuizCard>
 
         <InfoSection>
-          <InfoTitle>Cara Kerja Particle Drills</InfoTitle>
+          <InfoTitle>
+            <EmojiSvg symbol="💡" size={24} /> Cara Kerja Particle Drills
+          </InfoTitle>
           <InfoGrid>
             <InfoItem>
               <h4>Pengacakan Soal</h4>

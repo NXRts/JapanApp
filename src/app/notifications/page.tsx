@@ -8,6 +8,7 @@ import { useNotifications } from "@/context/NotificationContext";
 import { useProgress } from "@/context/ProgressContext";
 import { useTheme } from "@/context/ThemeContext";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const PageContainer = styled.div`
   display: flex;
@@ -570,7 +571,7 @@ export default function NotificationsPage() {
           <div className="header-top">
             <div className="header-title-group">
               <h1>
-                <span>🔔</span> Pusat Notifikasi & Aktivitas
+                <EmojiSvg symbol="🔔" size={24} /> Pusat Notifikasi &amp; Aktivitas
               </h1>
               <p>Pantau pengingat streak, daily quest, dan pemberitahuan sistem kamu.</p>
             </div>
@@ -578,12 +579,12 @@ export default function NotificationsPage() {
             <div className="header-actions">
               {unreadCount > 0 && (
                 <ActionButton $variant="ghost" onClick={markAllAsRead}>
-                  ✓ Tandai Dibaca
+                  <EmojiSvg symbol="✓" size={15} /> Tandai Dibaca
                 </ActionButton>
               )}
               {notifications.length > 0 && (
                 <ActionButton $variant="danger" onClick={clearAll}>
-                  🗑️ Hapus Semua
+                  <EmojiSvg symbol="🗑️" size={15} /> Hapus Semua
                 </ActionButton>
               )}
             </div>
@@ -608,7 +609,9 @@ export default function NotificationsPage() {
         {/* Quick Web Push Control Banner */}
         <PushSettingsQuickCard>
           <div className="info-group">
-            <div className="icon-box">📱</div>
+            <div className="icon-box">
+              <EmojiSvg symbol="📱" size={24} />
+            </div>
             <div className="text-box">
               <h4>Notifikasi Latar Belakang HP (Web Push)</h4>
               <p>
@@ -625,11 +628,13 @@ export default function NotificationsPage() {
               </ActionButton>
             ) : (
               <ActionButton $variant="ghost" onClick={sendTestNotification}>
-                🧪 Tes Push
+                <EmojiSvg symbol="🧪" size={15} /> Tes Push
               </ActionButton>
             )}
             <Link href="/settings" style={{ textDecoration: "none" }}>
-              <ActionButton $variant="ghost">Pengaturan ⚙️</ActionButton>
+              <ActionButton $variant="ghost">
+                Pengaturan <EmojiSvg symbol="⚙️" size={15} />
+              </ActionButton>
             </Link>
           </div>
         </PushSettingsQuickCard>
@@ -637,7 +642,9 @@ export default function NotificationsPage() {
         {/* Notifications List or Empty State */}
         {filteredNotifications.length === 0 ? (
           <EmptyStateCard>
-            <div className="empty-icon">🎉</div>
+            <div className="empty-icon">
+              <EmojiSvg symbol="🎉" size={44} />
+            </div>
             <h3>Tidak Ada Notifikasi saat ini!</h3>
             <p>
               {activeTab === "unread"
@@ -645,7 +652,7 @@ export default function NotificationsPage() {
                 : "Kamu sudah up-to-date! Lanjutkan streak dan kuis harianmu."}
             </p>
             <Link href="/lessons" className="cta-btn">
-              Mulai Belajar Pelajaran ➔
+              Mulai Belajar Pelajaran <EmojiSvg symbol="➔" size={16} />
             </Link>
           </EmptyStateCard>
         ) : (
@@ -661,7 +668,9 @@ export default function NotificationsPage() {
                   }
                 }}
               >
-                <div className="notif-avatar">{notif.icon || "🔔"}</div>
+                <div className="notif-avatar">
+                  <EmojiSvg symbol={notif.icon || "🔔"} size={22} />
+                </div>
 
                 <div className="notif-body">
                   <div className="notif-meta">
@@ -682,7 +691,7 @@ export default function NotificationsPage() {
                         markAsRead(notif.id);
                       }}
                     >
-                      Buka Fitur ➔
+                      Buka Fitur <EmojiSvg symbol="➔" size={14} />
                     </Link>
                   )}
                 </div>
@@ -696,7 +705,7 @@ export default function NotificationsPage() {
                     deleteNotification(notif.id);
                   }}
                 >
-                  ✕
+                  <EmojiSvg symbol="✕" size={15} />
                 </button>
               </NotificationCard>
             ))}

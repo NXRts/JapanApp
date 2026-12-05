@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { useRouter } from "next/navigation";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useProgress } from "@/context/ProgressContext";
@@ -124,10 +125,6 @@ const AvatarTitle = styled.h3`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-
-  &::before {
-    content: "🎭";
-  }
 `;
 
 const AvatarPreviewArea = styled.div`
@@ -499,7 +496,7 @@ export default function EditProfilePage() {
   const [email, setEmail] = useState(profile?.email || "learner@japanapp.com");
   const [bio, setBio] = useState(
     profile?.bio ||
-      "Belajar bahasa Jepang untuk menguasai Kanji dan percakapan harian. Target lulus JLPT N5 tahun ini! 🎯",
+      "Belajar bahasa Jepang untuk menguasai Kanji dan percakapan harian. Target lulus JLPT N5 tahun ini!",
   );
   const [difficulty, setDifficulty] = useState(profile?.difficulty || "pemula");
   const [dailyGoal, setDailyGoal] = useState(profile?.dailyGoal || "50");
@@ -599,9 +596,13 @@ export default function EditProfilePage() {
           <Card>
             {/* SECTION 1: AVATAR / FOTO PROFIL */}
             <AvatarSection>
-              <AvatarTitle>Foto Profil / Avatar Kultural</AvatarTitle>
+              <AvatarTitle>
+                <EmojiSvg symbol="🎭" size={20} /> Foto Profil / Avatar Kultural
+              </AvatarTitle>
               <AvatarPreviewArea>
-                <AvatarPreview>{selectedAvatar}</AvatarPreview>
+                <AvatarPreview>
+                  <EmojiSvg symbol={selectedAvatar} size={48} />
+                </AvatarPreview>
 
                 <UploadZone onClick={handleCustomUploadSimulate}>
                   <svg
@@ -658,7 +659,7 @@ export default function EditProfilePage() {
                       onClick={() => handlePresetClick(preset.emoji)}
                       title={preset.label}
                     >
-                      {preset.emoji}
+                      <EmojiSvg symbol={preset.emoji} size={26} />
                     </PresetItem>
                   ))}
                 </PresetGrid>
@@ -670,7 +671,7 @@ export default function EditProfilePage() {
             {/* SECTION 2: DETAIL PROFIL */}
             <div>
               <AvatarTitle style={{ marginBottom: "1.25rem" }}>
-                Informasi Pribadi
+                <EmojiSvg symbol="👤" size={20} /> Informasi Pribadi
               </AvatarTitle>
               <FormGrid>
                 <FormGroup>
@@ -730,7 +731,7 @@ export default function EditProfilePage() {
             {/* SECTION 3: PREFERENSI BELAJAR */}
             <div>
               <AvatarTitle style={{ marginBottom: "1.25rem" }}>
-                Target & Preferensi Belajar
+                <EmojiSvg symbol="🎯" size={20} /> Target &amp; Preferensi Belajar
               </AvatarTitle>
               <FormGrid>
                 <FormGroup>
@@ -833,7 +834,9 @@ export default function EditProfilePage() {
               exit={{ opacity: 0, y: 20, x: "-50%" }}
               transition={{ duration: 0.2 }}
             >
-              <span className="emoji">🎉</span>
+              <span className="emoji">
+                <EmojiSvg symbol="🎉" size={20} />
+              </span>
               Profil berhasil disimpan! Mengalihkan...
             </Toast>
           )}

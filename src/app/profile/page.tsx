@@ -9,6 +9,18 @@ import {
   TargetIcon,
   TrophyIcon,
 } from "@/components/icons/AppIcons";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
+import {
+  CrownSvg,
+  GemSvg,
+  GiftBoxSvg,
+  HeartSvg,
+  LeagueEmblemSvg,
+  MedalSvg,
+  ShieldFreezeSvg,
+  StreakFireSvg,
+  TrophyColoredSvg,
+} from "@/components/icons/GamificationIcons";
 import { LeaderboardModal } from "@/components/modals/DuolingoModals";
 import { useProgress } from "@/context/ProgressContext";
 import { grammarLessons, totalSections } from "@/data/grammarLessons";
@@ -3050,19 +3062,25 @@ export default function ProfilePage() {
           {/* User Profile Card */}
           <ProfileCard>
             <ProfileTop>
-              <ProfileAvatar>{progress.profile?.avatar || "🌳"}</ProfileAvatar>
+              <ProfileAvatar>
+                <EmojiSvg symbol={progress.profile?.avatar || "🌳"} size={36} />
+              </ProfileAvatar>
               <div>
                 <ProfileName>
                   {progress.profile?.username ||
                     progress.profile?.displayName ||
                     "stjp225"}{" "}
                   <span className="crown" title="VIP Student">
-                    ♛
+                    <CrownSvg size={16} />
                   </span>
                 </ProfileName>
                 <ProfileMeta>
-                  <span>🕐 {studiedTimeStr}</span>
-                  <span>👥 0 friends</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                    <EmojiSvg symbol="🕐" size={13} /> {studiedTimeStr}
+                  </span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                    <EmojiSvg symbol="👥" size={13} /> 0 friends
+                  </span>
                 </ProfileMeta>
               </div>
             </ProfileTop>
@@ -3162,10 +3180,12 @@ export default function ProfilePage() {
                 onClick={() => setShowDiscord(false)}
                 title="Close Banner"
               >
-                ✕
+                <EmojiSvg symbol="✕" size={14} />
               </span>
               <div className="banner-header">
-                <div className="discord-icon">🎮</div>
+                <div className="discord-icon">
+                  <EmojiSvg symbol="🎮" size={24} />
+                </div>
                 <div className="banner-text">
                   <div className="title">Join our New Discord Community</div>
                   <div className="sub">
@@ -3205,7 +3225,10 @@ export default function ProfilePage() {
             <div className="stat-item">
               <div className="stat-label">Streak</div>
               <div className="stat-value">
-                {progress.streak || 0} <span className="emoji">🔥</span>
+                {progress.streak || 0}{" "}
+                <span className="emoji">
+                  <StreakFireSvg size={18} />
+                </span>
               </div>
               <div className="stat-sub">
                 {progress.streak === 1 ? "day" : "days"}
@@ -3232,13 +3255,18 @@ export default function ProfilePage() {
                       ? grammarStats.points
                       : conjStats.attempts}{" "}
                 <span className="emoji">
-                  {activeTab === "kana"
-                    ? "✏️"
-                    : activeTab === "vocab"
-                      ? "📚"
-                      : activeTab === "grammar"
-                        ? "📌"
-                        : "🔄"}
+                  <EmojiSvg
+                    symbol={
+                      activeTab === "kana"
+                        ? "✏️"
+                        : activeTab === "vocab"
+                          ? "📚"
+                          : activeTab === "grammar"
+                            ? "📌"
+                            : "🔄"
+                    }
+                    size={17}
+                  />
                 </span>
               </div>
               <div className="stat-sub">
@@ -3276,7 +3304,9 @@ export default function ProfilePage() {
                         ? "文"
                         : "活"}
                 </span>{" "}
-                <span className="emoji">⭐</span>
+                <span className="emoji">
+                  <EmojiSvg symbol="⭐" size={17} />
+                </span>
               </div>
               <div className="stat-sub">
                 {activeTab === "kana"
@@ -3351,9 +3381,15 @@ export default function ProfilePage() {
           <MasterCard>
             <h2>Master Kanas First</h2>
             <p>
-              {masterKanaStats.isFullyMastered
-                ? "🎉 Congratulations! You have mastered both Hiragana and Katakana. All vocabulary and grammar lessons are fully unlocked!"
-                : "You need to master both Hiragana and Katakana before unlocking vocabulary and grammar lessons."}
+              {masterKanaStats.isFullyMastered ? (
+                <>
+                  <EmojiSvg symbol="🎉" size={16} style={{ marginRight: 6 }} />
+                  Congratulations! You have mastered both Hiragana and Katakana.
+                  All vocabulary and grammar lessons are fully unlocked!
+                </>
+              ) : (
+                "You need to master both Hiragana and Katakana before unlocking vocabulary and grammar lessons."
+              )}
             </p>
 
             <Link href="/kana" style={{ textDecoration: "none" }}>
@@ -3687,7 +3723,10 @@ export default function ProfilePage() {
                   }}
                 >
                   <span className="tag-ico">
-                    {activeTab === "vocab" ? "📘" : "📌"}
+                    <EmojiSvg
+                      symbol={activeTab === "vocab" ? "📘" : "📌"}
+                      size={15}
+                    />
                   </span>{" "}
                   {activeTab === "vocab" ? "VOCABULARY" : "GRAMMAR"}
                 </div>
@@ -4145,7 +4184,10 @@ export default function ProfilePage() {
             <ConjPanel>
               <div>
                 <div className="conj-panel-head">
-                  <span className="tag-ico">🔄</span> CONJUGATION
+                  <span className="tag-ico">
+                    <EmojiSvg symbol="🔄" size={15} />
+                  </span>{" "}
+                  CONJUGATION
                 </div>
               </div>
 
@@ -4257,9 +4299,14 @@ export default function ProfilePage() {
                         color: "var(--text-secondary)",
                       }}
                     >
-                      {goalPercent >= 100
-                        ? "🎉 Daily goal achieved! You're amazing."
-                        : `Only ${targetGoal - dailyGoalCurrent} EXP left to hit your daily target!`}
+                      {goalPercent >= 100 ? (
+                        <>
+                          <EmojiSvg symbol="🎉" size={15} style={{ marginRight: 4 }} />
+                          Daily goal achieved! You&apos;re amazing.
+                        </>
+                      ) : (
+                        `Only ${targetGoal - dailyGoalCurrent} EXP left to hit your daily target!`
+                      )}
                     </p>
                   </GoalCard>
                 </GridTwoCol>
@@ -4292,7 +4339,7 @@ export default function ProfilePage() {
                         boxShadow: "0 4px 12px rgba(0, 0, 0, 0.2)",
                       }}
                     >
-                      {leagueInfo.icon}
+                      <LeagueEmblemSvg leagueId={leagueInfo.id} size={28} />
                       <span
                         style={{
                           position: "absolute",
@@ -4315,7 +4362,7 @@ export default function ProfilePage() {
                           ? "!"
                           : rankInfo.zone === "promotion"
                             ? "▲"
-                            : "✓"}
+                            : <EmojiSvg symbol="✓" size={11} color="#ffffff" />}
                       </span>
                     </div>
 
@@ -4365,18 +4412,29 @@ export default function ProfilePage() {
                 <InventoryGrid>
                   <InventoryItemCard>
                     <span className="inv-label">Permata (Gems)</span>
-                    <span className="inv-val" style={{ color: "#3b82f6" }}>
-                      💎 {progress.gems !== undefined ? progress.gems : 100}
+                    <span
+                      className="inv-val"
+                      style={{ color: "#3b82f6", display: "inline-flex", alignItems: "center", gap: 6 }}
+                    >
+                      <GemSvg size={18} />{" "}
+                      {progress.gems !== undefined ? progress.gems : 100}
                     </span>
                   </InventoryItemCard>
 
                   <InventoryItemCard>
                     <span className="inv-label">Nyawa (Hearts)</span>
-                    <span className="inv-val" style={{ color: "#ef4444" }}>
-                      ❤️{" "}
-                      {progress.isSuper
-                        ? "Tak Terbatas ♾️"
-                        : `${progress.hearts !== undefined ? progress.hearts : 7} / 7`}
+                    <span
+                      className="inv-val"
+                      style={{ color: "#ef4444", display: "inline-flex", alignItems: "center", gap: 6 }}
+                    >
+                      <HeartSvg size={18} />{" "}
+                      {progress.isSuper ? (
+                        <>
+                          Tak Terbatas <EmojiSvg symbol="♾️" size={16} color="#fbbf24" />
+                        </>
+                      ) : (
+                        `${progress.hearts !== undefined ? progress.hearts : 7} / 7`
+                      )}
                     </span>
                   </InventoryItemCard>
 
@@ -4388,23 +4446,49 @@ export default function ProfilePage() {
                         color: progress.isSuper
                           ? "#a855f7"
                           : "var(--foreground)",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 6,
                       }}
                     >
-                      {progress.isSuper ? "Super Member 👑" : "Standar 👤"}
+                      {progress.isSuper ? (
+                        <>
+                          Super Member <CrownSvg size={17} />
+                        </>
+                      ) : (
+                        <>
+                          Standar <EmojiSvg symbol="👤" size={16} />
+                        </>
+                      )}
                     </span>
                   </InventoryItemCard>
 
                   <InventoryItemCard>
                     <span className="inv-label">Pelindung Streak</span>
-                    <span className="inv-val" style={{ color: "#10b981" }}>
-                      {progress.hasStreakFreeze ? "Freeze 🛡️" : "Belum Ada ⚪"}
+                    <span
+                      className="inv-val"
+                      style={{ color: "#10b981", display: "inline-flex", alignItems: "center", gap: 6 }}
+                    >
+                      {progress.hasStreakFreeze ? (
+                        <>
+                          Freeze <ShieldFreezeSvg size={17} />
+                        </>
+                      ) : (
+                        <>
+                          Belum Ada <EmojiSvg symbol="⚪" size={14} />
+                        </>
+                      )}
                     </span>
                   </InventoryItemCard>
 
                   <InventoryItemCard>
                     <span className="inv-label">Misi Selesai</span>
-                    <span className="inv-val" style={{ color: "#eab308" }}>
-                      🎁 {(progress.claimedQuests || []).length} Klaim
+                    <span
+                      className="inv-val"
+                      style={{ color: "#eab308", display: "inline-flex", alignItems: "center", gap: 6 }}
+                    >
+                      <GiftBoxSvg size={18} />{" "}
+                      {(progress.claimedQuests || []).length} Klaim
                     </span>
                   </InventoryItemCard>
                 </InventoryGrid>
@@ -4416,7 +4500,9 @@ export default function ProfilePage() {
                 <AchievementsStackCard>
                   <AchievementRow>
                     <LevelBadgeBox $bg="linear-gradient(135deg, #ef4444 0%, #dc2626 100%)">
-                      <span className="main-icon">🔥</span>
+                      <span className="main-icon">
+                        <StreakFireSvg size={28} />
+                      </span>
                       <span className="level-tag">LEVEL 9</span>
                     </LevelBadgeBox>
                     <div
@@ -4458,7 +4544,9 @@ export default function ProfilePage() {
 
                   <AchievementRow>
                     <LevelBadgeBox $bg="linear-gradient(135deg, #22c55e 0%, #16a34a 100%)">
-                      <span className="main-icon">🧙‍♂️</span>
+                      <span className="main-icon">
+                        <EmojiSvg symbol="🧙‍♂️" size={28} color="#ffffff" />
+                      </span>
                       <span className="level-tag">LEVEL 10</span>
                     </LevelBadgeBox>
                     <div
@@ -4500,7 +4588,9 @@ export default function ProfilePage() {
 
                   <AchievementRow>
                     <LevelBadgeBox $bg="linear-gradient(135deg, #eab308 0%, #ca8a04 100%)">
-                      <span className="main-icon">🪶</span>
+                      <span className="main-icon">
+                        <EmojiSvg symbol="🪶" size={28} color="#ffffff" />
+                      </span>
                       <span className="level-tag">LEVEL 10</span>
                     </LevelBadgeBox>
                     <div
@@ -4540,8 +4630,9 @@ export default function ProfilePage() {
                         gap: "0.5rem",
                       }}
                     >
-                      <span>
-                        🏆 {unlockedCount} / {allAchievementsList.length} Badge
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                        <TrophyColoredSvg size={20} /> {unlockedCount} /{" "}
+                        {allAchievementsList.length} Badge
                       </span>
                       {readyToClaimCount > 0 && (
                         <span
@@ -4559,7 +4650,8 @@ export default function ProfilePage() {
                             boxShadow: "0 0 10px rgba(245, 158, 11, 0.3)",
                           }}
                         >
-                          🎁 {readyToClaimCount} Siap Diklaim
+                          <GiftBoxSvg size={14} /> {readyToClaimCount} Siap
+                          Diklaim
                         </span>
                       )}
                     </span>
@@ -4612,37 +4704,43 @@ export default function ProfilePage() {
                     onClick={() => setActiveAchievementTab("all")}
                   >
                     Semua ({allAchievementsList.length})
-                    {readyToClaimCount > 0 && " 🎁"}
+                    {readyToClaimCount > 0 && (
+                      <GiftBoxSvg size={14} style={{ marginLeft: 4 }} />
+                    )}
                   </AchievementTabBtn>
                   <AchievementTabBtn
                     $active={activeAchievementTab === "streak"}
                     onClick={() => setActiveAchievementTab("streak")}
                   >
-                    Streak 🔥
+                    Streak <StreakFireSvg size={14} style={{ marginLeft: 4 }} />
                   </AchievementTabBtn>
                   <AchievementTabBtn
                     $active={activeAchievementTab === "mastery"}
                     onClick={() => setActiveAchievementTab("mastery")}
                   >
-                    Penguasaan ⛩️
+                    Penguasaan{" "}
+                    <EmojiSvg symbol="⛩️" size={14} style={{ marginLeft: 4 }} />
                   </AchievementTabBtn>
                   <AchievementTabBtn
                     $active={activeAchievementTab === "accuracy"}
                     onClick={() => setActiveAchievementTab("accuracy")}
                   >
-                    Akurasi 🎯
+                    Akurasi{" "}
+                    <EmojiSvg symbol="🎯" size={14} style={{ marginLeft: 4 }} />
                   </AchievementTabBtn>
                   <AchievementTabBtn
                     $active={activeAchievementTab === "level"}
                     onClick={() => setActiveAchievementTab("level")}
                   >
-                    Level 🏆
+                    Level{" "}
+                    <TrophyColoredSvg size={14} style={{ marginLeft: 4 }} />
                   </AchievementTabBtn>
                   <AchievementTabBtn
                     $active={activeAchievementTab === "quests"}
                     onClick={() => setActiveAchievementTab("quests")}
                   >
-                    Quests ⚔️
+                    Quests{" "}
+                    <EmojiSvg symbol="⚔️" size={14} style={{ marginLeft: 4 }} />
                   </AchievementTabBtn>
                 </AchievementCategoryBar>
 
@@ -4672,21 +4770,43 @@ export default function ProfilePage() {
                         onClick={() => setSelectedAchievement(a)}
                       >
                         <TierPill $tier={a.tier}>
-                          {a.tier === "bronze" && "🥉 Bronze"}
-                          {a.tier === "silver" && "🥈 Silver"}
-                          {a.tier === "gold" && "🥇 Gold"}
-                          {a.tier === "diamond" && "💎 Diamond"}
+                          {a.tier === "bronze" && (
+                            <>
+                              <MedalSvg tier="bronze" size={13} /> Bronze
+                            </>
+                          )}
+                          {a.tier === "silver" && (
+                            <>
+                              <MedalSvg tier="silver" size={13} /> Silver
+                            </>
+                          )}
+                          {a.tier === "gold" && (
+                            <>
+                              <MedalSvg tier="gold" size={13} /> Gold
+                            </>
+                          )}
+                          {a.tier === "diamond" && (
+                            <>
+                              <GemSvg size={13} /> Diamond
+                            </>
+                          )}
                         </TierPill>
 
-                        <div className="icon-box">{a.icon}</div>
+                        <div className="icon-box">
+                          <EmojiSvg symbol={a.icon} size={28} />
+                        </div>
                         <h3>{a.title}</h3>
                         <p>{a.desc}</p>
 
                         {a.unlocked ? (
                           isClaimed ? (
-                            <span className="unlocked-tag">✓ Terbuka</span>
+                            <span className="unlocked-tag">
+                              <EmojiSvg symbol="✓" size={12} /> Terbuka
+                            </span>
                           ) : (
-                            <span className="claim-tag">🎁 Klaim Hadiah</span>
+                            <span className="claim-tag">
+                              <GiftBoxSvg size={13} /> Klaim Hadiah
+                            </span>
                           )
                         ) : (
                           <div style={{ width: "100%", marginTop: "0.2rem" }}>
@@ -5055,7 +5175,7 @@ export default function ProfilePage() {
                         cursor: "pointer",
                       }}
                     >
-                      Reset Data 🗑️
+                      Reset Data <EmojiSvg symbol="🗑️" size={15} />
                     </button>
                   </Card>
                 </GridTwoCol>
@@ -5078,17 +5198,35 @@ export default function ProfilePage() {
               className="close-btn"
               onClick={() => setSelectedAchievement(null)}
             >
-              ✕
+              <EmojiSvg symbol="✕" size={16} />
             </button>
 
             <TierPill $tier={selectedAchievement.tier}>
-              {selectedAchievement.tier === "bronze" && "🥉 Tier Perunggu"}
-              {selectedAchievement.tier === "silver" && "🥈 Tier Perak"}
-              {selectedAchievement.tier === "gold" && "🥇 Tier Emas"}
-              {selectedAchievement.tier === "diamond" && "💎 Tier Berlian"}
+              {selectedAchievement.tier === "bronze" && (
+                <>
+                  <MedalSvg tier="bronze" size={14} /> Tier Perunggu
+                </>
+              )}
+              {selectedAchievement.tier === "silver" && (
+                <>
+                  <MedalSvg tier="silver" size={14} /> Tier Perak
+                </>
+              )}
+              {selectedAchievement.tier === "gold" && (
+                <>
+                  <MedalSvg tier="gold" size={14} /> Tier Emas
+                </>
+              )}
+              {selectedAchievement.tier === "diamond" && (
+                <>
+                  <GemSvg size={14} /> Tier Berlian
+                </>
+              )}
             </TierPill>
 
-            <div className="badge-icon">{selectedAchievement.icon}</div>
+            <div className="badge-icon">
+              <EmojiSvg symbol={selectedAchievement.icon} size={44} />
+            </div>
             <h2>{selectedAchievement.title}</h2>
             <p>{selectedAchievement.desc}</p>
 
@@ -5112,9 +5250,17 @@ export default function ProfilePage() {
                       transition: "all 0.3s ease",
                     }}
                   >
-                    {isClaimed
-                      ? `✓ Hadiah Terklaim: ${selectedAchievement.reward}`
-                      : `🎁 Hadiah XP: ${selectedAchievement.reward}`}
+                    {isClaimed ? (
+                      <>
+                        <EmojiSvg symbol="✓" size={14} /> Hadiah Terklaim:{" "}
+                        {selectedAchievement.reward}
+                      </>
+                    ) : (
+                      <>
+                        <GiftBoxSvg size={15} /> Hadiah XP:{" "}
+                        {selectedAchievement.reward}
+                      </>
+                    )}
                   </div>
 
                   <div style={{ width: "100%", textAlign: "left" }}>
@@ -5219,7 +5365,8 @@ export default function ProfilePage() {
                             "0 6px 22px -2px rgba(245, 158, 11, 0.5)";
                         }}
                       >
-                        🎁 Klaim Hadiah (+{selectedAchievement.expReward} XP)
+                        <GiftBoxSvg size={18} /> Klaim Hadiah (+
+                        {selectedAchievement.expReward} XP)
                       </button>
                     ) : (
                       <button
@@ -5243,7 +5390,8 @@ export default function ProfilePage() {
                           boxShadow: "0 4px 15px rgba(16, 185, 129, 0.35)",
                         }}
                       >
-                        ✓ Hadiah Sudah Diklaim
+                        <EmojiSvg symbol="✓" size={16} color="#ffffff" /> Hadiah
+                        Sudah Diklaim
                       </button>
                     )
                   ) : (

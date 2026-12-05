@@ -5,6 +5,7 @@ import styled, { keyframes } from "styled-components";
 import Link from "next/link";
 import { KanaCard } from "@/components/Card/KanaCard";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const gridFadeIn = keyframes`
   from {
@@ -242,7 +243,9 @@ export function KanaGrid() {
           current="Kana Library"
         />
         <HeaderSection>
-          <Title>Kana Learning 🔤</Title>
+          <Title style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+            Kana Learning <EmojiSvg symbol="🔤" size={32} />
+          </Title>
           <Subtitle>
             Memuat pustaka karakter Kana bahasa Jepang...
           </Subtitle>

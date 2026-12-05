@@ -17,6 +17,7 @@ import { TestResultStats } from "@/components/jlpt/TestResultStats";
 import { PostLessonFlow } from "@/components/modals/DuolingoPostLessonModals";
 import { useProgress } from "@/context/ProgressContext";
 import { playJapaneseAudio } from "@/lib/audio";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 // --- Types ---
 interface Question {
@@ -979,7 +980,9 @@ function MiniTestContent() {
           <SessionHeader>
             <SessionBadgeGroup>
               <LevelTag>{setupLevel}</LevelTag>
-              <CategoryTag>🎯 Mini Test</CategoryTag>
+              <CategoryTag style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                <EmojiSvg symbol="🎯" size={14} /> Mini Test
+              </CategoryTag>
             </SessionBadgeGroup>
 
             <div
@@ -988,8 +991,8 @@ function MiniTestContent() {
               <ProgressCounter>
                 {currentIndex + 1} / {questions.length}
               </ProgressCounter>
-              <TimerDisplay $warning={timeLeft < 60}>
-                ⏱️ {formatTime(timeLeft)}
+              <TimerDisplay $warning={timeLeft < 60} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                <EmojiSvg symbol="⏱️" size={15} color="currentColor" /> {formatTime(timeLeft)}
               </TimerDisplay>
             </div>
           </SessionHeader>
@@ -1077,12 +1080,12 @@ function MiniTestContent() {
                           $active={isSelected}
                           onClick={() => handleTypeToggle(key)}
                         >
-                          <span className="desktop-text">
-                            {isSelected ? "✓ " : ""}
+                          <span className="desktop-text" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                            {isSelected && <EmojiSvg symbol="✓" size={14} color="currentColor" />}
                             {item.desktop}
                           </span>
-                          <span className="mobile-text">
-                            {isSelected ? "✓ " : ""}
+                          <span className="mobile-text" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                            {isSelected && <EmojiSvg symbol="✓" size={13} color="currentColor" />}
                             {item.mobile}
                           </span>
                         </OptionButton>
@@ -1155,8 +1158,9 @@ function MiniTestContent() {
               <HintToolbar>
                 <ToolIconButton
                   onClick={() => playJapaneseAudio(currentQ.prompt)}
+                  style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
                 >
-                  🔊 Suara Pelafalan
+                  <EmojiSvg symbol="🔊" size={16} color="currentColor" /> Suara Pelafalan
                 </ToolIconButton>
               </HintToolbar>
 

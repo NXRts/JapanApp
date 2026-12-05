@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { listeningExercises } from "@/data/listening";
 import { useProgress } from "@/context/ProgressContext";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 
 const Container = styled.div`
   display: flex;
@@ -184,7 +185,9 @@ export default function ListeningHub() {
 
       <ContentWrapper>
         <Header>
-          <Title>Listening Comprehension 🎧</Title>
+          <Title style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "0.6rem" }}>
+            Listening Comprehension <EmojiSvg symbol="🎧" size={40} />
+          </Title>
           <p
             style={{
               color: "var(--text-secondary)",
@@ -265,7 +268,9 @@ export default function ListeningHub() {
                     </span>
                   )}
                 </div>
-                <span style={{ fontSize: "1.2rem" }}>🔊</span>
+                <span style={{ display: "inline-flex", alignItems: "center" }}>
+                  <EmojiSvg symbol="🔊" size={22} />
+                </span>
               </ExerciseHeader>
               <ExerciseTitle>{exercise.title}</ExerciseTitle>
               <ScenarioText>{exercise.scenario}</ScenarioText>

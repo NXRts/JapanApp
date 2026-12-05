@@ -13,9 +13,8 @@ Dokumentasi terstruktur seluruh aset ikon **SVG** yang sudah aktif serta pemisah
 | Komponen SVG Gamifikasi & Jepang | **14** | Aktif (Baru) | `src/components/icons/GamificationIcons.tsx` |
 | Komponen SVG Kurikulum & Roadmap | **10** | Aktif | `src/components/home/LessonIcon.tsx` |
 | Pemeta Universal (`<EmojiSvg />`) | **215+** | Siap Pakai | `src/components/icons/EmojiSvg.tsx` (`lucide-react`) |
-| **Emoji Tuntas 100% ke SVG** | **30** | **Selesai Penuh** | 0 kemunculan emoji mentah tersisa di UI |
-| **Emoji Selesai di Modul Tahap 1** | **42** | **Parsial (Tahap 1)** | Selesai di Navigasi, Header, Modal, Quest, Liga, & Game |
-| **Emoji Antrean Tahap 2** | **143** | **Belum Dipasang** | Menunggu pemasangan di Profil, Studio Belajar, & Dialog |
+| **Emoji Tuntas / Terpasang di Tahap 1–2B** | **115+** | **Selesai (Tahap 1–2B)** | Navigasi, Header, Modal, Quest, Liga, Games, Profil, Practice Hub, Studio Belajar, & JLPT |
+| **Emoji Antrean Tahap 2C–2E** | **~100** | **Belum Dipasang** | Kamus, Roadmap, Settings, Halaman Sistem, & Avatar Dialog (`Choukai`/`Kaiwa`) |
 
 ---
 
@@ -64,24 +63,22 @@ Dokumentasi terstruktur seluruh aset ikon **SVG** yang sudah aktif serta pemisah
 | **`LessonIcon.tsx` (10 Ikon)** | `AlphabetIcon`, `VocabularyIcon`, `GrammarIcon`, `ConversationIcon`, `KanjiIcon`, `FinanceIcon`, `TravelIcon`, `TrophyIcon`, `LockIcon`, `CheckIcon` |
 | **Inline `<svg>` Fitur (30+)** | Navigasi (`Home`, `Lessons`, `Characters あ`, `JLPT`, `Quests`, `Practice`, `Quiz`, `Search`, `Settings`, `Bell`, `Help`, `Hamburger`, `More`), Games Hub (`Puzzle`, `Keyboard`, `Sentence`, `Conjugation`, `Cards`, `Daily`), Studio Kanvas (`Play`, `Grid 田`, `Undo`, `Trash`, `Speaker`, `Flip`) |
 
-### A5. Daftar Emoji yang Sudah Diimplementasikan ke SVG pada Tahap 1 (72 Ikon)
+### A5. Daftar Modul yang Sudah Diimplementasikan ke SVG (Tahap 1, 2A, & 2B)
 
-| Status Migrasi | Jumlah | Modul yang Sudah Bersih | Daftar Ikon |
-| :--- | :---: | :--- | :--- |
-| **Tuntas 100% di Seluruh Kode** *(tidak ada sisa emoji mentah)* | **30** | Navigasi, Footer, Modal, Quests, Leaderboard, Games Hub | 🎋 🎆 💚 💜 🥳 💯 🛍️ 🔷 🔴 🦪 🦉 💧 🕒 🍿 🤿 👩🏻‍🦰 🐼 🐯 🐰 🦁 🐨 🐸 🐻 🦄 🐵 😼 💩 🚧 🚪 🚫 |
-| **Sudah Selesai di Modul Tahap 1** *(masih ada kemunculan di halaman Tahap 2)* | **42** | Sudah SVG di `Navbar`, `RightSidebar`, `Modals`, `Quests`, `Leaderboard`, & `Games` *(sisa di `/profile`, `/practice`, `/study`)* | 🇯🇵 ⛩️ 🦊 🔥 ⚡ 💎 ❤️ 🛡️ ♾️ ⭐ ★ ☆ 🏆 🥇 🥈 🥉 👑 🎯 🚀 🎁 🎉 🟢 🎮 🧩 💪 📖 📚 📝 🔤 🈸 🎧 🗣️ 🔄 ⏱️ 😎 😢 👁️ ✨ 💡 ✓ ✅ ✕ |
+| Tahap Migrasi | Status | Modul & Komponen yang Sudah Bersih ke SVG |
+| :--- | :---: | :--- |
+| **Tahap 1 — Pondasi, Navigasi, Gamifikasi & Games** | **Selesai** | `GamificationIcons.tsx` (14 SVG), `EmojiSvg.tsx` (218+ mapping), `Navbar`, `Footer`, `RightSidebar`, `GamificationAlert`, `DuolingoModals`, `DuolingoPostLessonModals`, `DailyQuestsSection`, `MonthlyBadgesSidebar`, `MonthlyQuestHero`, `/leaderboard`, `/game`, `memory-match`, `speed-typing`, `sentence-builder`, `conjugation` |
+| **Tahap 2A — Profil, Avatar, Notifikasi & Sertifikat** | **Selesai** | `/profile`, `/profile/edit`, `/notifications`, `JlptCertificate.tsx` (termasuk motif 4 sudut `<SakuraSvg />`), `/stats`, `/sertifikat` |
+| **Tahap 2B — Practice Hub, Study Studio, Kuis & JLPT** | **Selesai** | `/practice`, `DailyDashboard`, `DailyFlashcard`, `IntegrativeQuiz`, `InteractiveStrokeWriter`, `KanjiGridPractice`, `KanjiWorksheetCard`, `/hafalan`, `/review`, `/study/*` (`grammar-drills`, `kana-flashcards`, `listening`, `smart-flashcards`, `speaking`, `vocabulary`, `reading`), `/daily-quiz`, `/quiz/writing`, `/jlpt/*` (`flashcards`, `practice`, `quiz`, `kanji-writer`, `mini-test`), `/jlpt-exam`, `KanjiDetailModal`, `KanjiCard`, `KanaGrid` |
 
 ---
 
-## BAGIAN B — BELUM DIIMPLEMENTASIKAN DI HALAMAN (ANTREAN TAHAP 2: 143 IKON)
+## BAGIAN B — BELUM DIIMPLEMENTASIKAN DI HALAMAN (ANTREAN TAHAP 2C–2E)
 
-> *Catatan: Seluruh 143 ikon di bawah ini **sudah memiliki mapping SVG siap pakai** di `src/components/icons/EmojiSvg.tsx`, sehingga pada Tahap 2 tinggal mengganti teks emoji di halaman terkait menjadi `<EmojiSvg symbol="..." />`.*
+> *Catatan: Seluruh ikon di bawah ini **sudah memiliki mapping SVG siap pakai** di `src/components/icons/EmojiSvg.tsx`, sehingga pada Tahap 2C–2E tinggal mengganti teks emoji di halaman terkait.*
 
-| No | Kategori Halaman Target (Tahap 2) | Jumlah | Daftar Emoji yang Belum Diganti di Halaman |
-| :-: | :--- | :---: | :--- |
-| 1 | **Identitas Jepang & Lencana Profil** (`/profile`, `/roadmap`, `/not-found`) | **15** | 🇮🇩 🇬🇧 🌸 💮 🎌 🏯 🗼 🗻 🏮 🎏 💔 🌟 🏁 📊 🟡 |
-| 2 | **Kuis, Tantangan, & Alat Tulis Kanvas** (`/practice`, `/study/*`, `/jlpt/*`, `/quiz`) | **22** | 🎴 🎲 ⚔️ 🏹 ♛ 🧠 📘 ✍️ ✏️ ✒️ 🖌️ 🧹 🛠️ 🔢 🉐 📐 🗂️ 📜 📄 📋 📌 🔖 |
-| 3 | **Audio TTS, Timer Ujian, & Dialog** (`/study/daily`, `/jlpt-exam`, `Choukai`/`Kaiwa`) | **12** | 🔊 💬 💭 🎶 🎬 🐢 ⏰ ⏳ ⌛ 📅 🕐 🤝 |
-| 4 | **Topik Pelajaran & Kosakata** (`lessonsData`, `roadmap`, `/materi`) | **30** | 🍱 🍣 ☕ 🏪 🏨 🏢 🏦 🏠 💼 👔 🎒 💴 💳 🚌 🚇 🚲 🚶 🧭 🗺️ 📦 📺 ⛰️ 🌋 ❄️ 🍃 🌱 🌳 🪶 🎭 👍 |
-| 5 | **Avatar Pembicara & Profil** (`speaking.ts`, `listening.ts`, `/profile/edit`) | **39** | 👤 👥 👦 👦🏻 👧🏻 👨🏻 👩🏻 👨🏻‍💼 👨‍💼 👩🏻‍💼 👨🏻‍🏫 👩🏻‍🏫 🧑🏻‍🎓 👨🏻‍🍳 👨‍🍳 👨🏻‍⚕️ 👮🏻‍♂️ 👨🏻‍✈️ 🧑🏻‍💻 👨🏻‍💻 🤵🏻 🧔🏻‍♂️ 👱🏻‍♀️ 👱🏼‍♂️ 👩‍🦰 👨🏻‍🦳 🕺 🧙‍♂️ 👹 🤖 🐱 🤔 😅 🤒 💤 👉 👆 |
-| 6 | **Kontrol Sistem, Kamus, & Error UI** (`Kamus`, `/settings`, `error.tsx`, `KanaKeyboard`) | **25** | ⚙️ 🔍 🌐 🔔 📷 📥 🖨️ 🏷️ 🗑️ 📧 📭 📱 🖥️ 🎨 🧪 ☀️ 🌞 🌙 🚨 ⚠️ ❓ ❌ ✗ ⚪ ➔ ➡️ ⌫ |
+| No | Kategori Halaman Target (Tahap 2C–2E) | Daftar File / Modul Target |
+| :-: | :--- | :--- |
+| 1 | **Tahap 2C — Kamus, Roadmap, & Halaman Sistem** | `DictionarySearchOverlay`, `KamusLightView`, `DictionaryFlashcardModal`, `/roadmap`, `/materi`, `/characters`, `/lesson`, `/learning`, `/grammar/*`, `/settings`, `/development/*`, `error.tsx`, `global-error.tsx`, `not-found.tsx`, `SplashLoader`, `KanaKeyboard` |
+| 2 | **Tahap 2D — Avatar Karakter Dialog (`Choukai` & `Kaiwa`)** | Ilustrasi SVG kustom untuk ~39 avatar pembicara di `speaking.ts`, `listening.ts`, dan `features/kanji-kaiwa/*` |
+| 3 | **Tahap 2E — Pembersihan Akhir & Design System** | Audit akhir seluruh file `.tsx` agar 0 emoji mentah tersisa di UI & pembaruan katalog ikon di `/design-system` |

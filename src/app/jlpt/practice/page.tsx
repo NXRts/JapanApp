@@ -1,6 +1,7 @@
 "use client";
 
 import { Breadcrumbs } from "@/components/common/Breadcrumbs";
+import { EmojiSvg } from "@/components/icons/EmojiSvg";
 import { playJapaneseAudio } from "@/lib/audio";
 import {
   allGrammar,
@@ -1293,9 +1294,17 @@ function PracticeContent() {
           <SessionHeader>
             <SessionBadgeGroup>
               <LevelTag>{setupLevel}</LevelTag>
-              <CategoryTag>
+              <CategoryTag style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
                 {setupCategory} •{" "}
-                {practiceMode === "flashcard" ? "🎴 Flashcard" : "🎯 Drill"}
+                {practiceMode === "flashcard" ? (
+                  <>
+                    <EmojiSvg symbol="🎴" size={14} /> Flashcard
+                  </>
+                ) : (
+                  <>
+                    <EmojiSvg symbol="🎯" size={14} /> Drill
+                  </>
+                )}
               </CategoryTag>
             </SessionBadgeGroup>
 
@@ -1322,19 +1331,23 @@ function PracticeContent() {
                     $active={practiceMode === "flashcard"}
                     onClick={() => handleModeChange("flashcard")}
                   >
-                    <span className="desktop-text">
-                      🎴 Flashcard Mastery (Flip Card)
+                    <span className="desktop-text" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                      <EmojiSvg symbol="🎴" size={17} color={practiceMode === "flashcard" ? "#ffffff" : undefined} /> Flashcard Mastery (Flip Card)
                     </span>
-                    <span className="mobile-text">🎴 Flashcard</span>
+                    <span className="mobile-text" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                      <EmojiSvg symbol="🎴" size={15} color={practiceMode === "flashcard" ? "#ffffff" : undefined} /> Flashcard
+                    </span>
                   </OptionButton>
                   <OptionButton
                     $active={practiceMode === "drill"}
                     onClick={() => handleModeChange("drill")}
                   >
-                    <span className="desktop-text">
-                      🎯 Interactive Drill (Pilihan Ganda)
+                    <span className="desktop-text" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                      <EmojiSvg symbol="🎯" size={17} color={practiceMode === "drill" ? "#ffffff" : undefined} /> Interactive Drill (Pilihan Ganda)
                     </span>
-                    <span className="mobile-text">🎯 Kuis Drill</span>
+                    <span className="mobile-text" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                      <EmojiSvg symbol="🎯" size={15} color={practiceMode === "drill" ? "#ffffff" : undefined} /> Kuis Drill
+                    </span>
                   </OptionButton>
                 </OptionGrid>
               </div>
@@ -1446,12 +1459,12 @@ function PracticeContent() {
               <PracticeCard>
                 <InstructionBanner>
                   <div>
-                    <div className="text">
-                      💡 Tebak Cara Baca & Arti Kata Berikut
+                    <div className="text" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                      <EmojiSvg symbol="💡" size={18} /> Tebak Cara Baca & Arti Kata Berikut
                     </div>
                     <div className="sub">
                       Gunakan tombol bantuan Furigana/Audio jika diperlukan,
-                      lalu klik "Buka Jawaban".
+                      lalu klik &quot;Buka Jawaban&quot;.
                     </div>
                   </div>
                 </InstructionBanner>
@@ -1461,8 +1474,9 @@ function PracticeContent() {
                   <ToolIconButton
                     onClick={() => playAudio(getDisplayMain(currentItem))}
                     title="Dengar Suara"
+                    style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
                   >
-                    🔊 Suara
+                    <EmojiSvg symbol="🔊" size={16} color="currentColor" /> Suara
                   </ToolIconButton>
 
                   {currentItem.reading && (
@@ -1586,28 +1600,34 @@ function PracticeContent() {
                         $type="hard"
                         onClick={() => handleSelfAssessment("hard")}
                       >
-                        <span className="desktop-text">
-                          ❌ Perlu Diulang (Hard)
+                        <span className="desktop-text" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                          <EmojiSvg symbol="❌" size={16} /> Perlu Diulang (Hard)
                         </span>
-                        <span className="mobile-text">❌ Hard</span>
+                        <span className="mobile-text" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                          <EmojiSvg symbol="❌" size={14} /> Hard
+                        </span>
                       </SelfAssessButton>
                       <SelfAssessButton
                         $type="good"
                         onClick={() => handleSelfAssessment("good")}
                       >
-                        <span className="desktop-text">
-                          🤔 Cukup Paham (Good)
+                        <span className="desktop-text" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                          <EmojiSvg symbol="🤔" size={16} /> Cukup Paham (Good)
                         </span>
-                        <span className="mobile-text">🤔 Good</span>
+                        <span className="mobile-text" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                          <EmojiSvg symbol="🤔" size={14} /> Good
+                        </span>
                       </SelfAssessButton>
                       <SelfAssessButton
                         $type="easy"
                         onClick={() => handleSelfAssessment("easy")}
                       >
-                        <span className="desktop-text">
-                          ✅ Sudah Kuasai (Easy)
+                        <span className="desktop-text" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                          <EmojiSvg symbol="✅" size={16} /> Sudah Kuasai (Easy)
                         </span>
-                        <span className="mobile-text">✅ Easy</span>
+                        <span className="mobile-text" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                          <EmojiSvg symbol="✅" size={14} /> Easy
+                        </span>
                       </SelfAssessButton>
                     </ActionGrid>
                   </RevealBox>
@@ -1630,8 +1650,8 @@ function PracticeContent() {
               <PracticeCard>
                 <InstructionBanner>
                   <div>
-                    <div className="text">
-                      🎯 Pilih Arti Kata / Tata Bahasa yang Paling Tepat
+                    <div className="text" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                      <EmojiSvg symbol="🎯" size={18} /> Pilih Arti Kata / Tata Bahasa yang Paling Tepat
                     </div>
                     <div className="sub">
                       Klik salah satu dari 4 opsi di bawah. Penjelasan instan
@@ -1684,9 +1704,15 @@ function PracticeContent() {
                           <strong>{String.fromCharCode(65 + idx)}.</strong>{" "}
                           {optIndex}
                         </span>
-                        {isSubmitted && isCorrect && <span>✅</span>}
+                        {isSubmitted && isCorrect && (
+                          <span style={{ display: "inline-flex" }}>
+                            <EmojiSvg symbol="✅" size={18} />
+                          </span>
+                        )}
                         {isSubmitted && isSelected && !isCorrect && (
-                          <span>❌</span>
+                          <span style={{ display: "inline-flex" }}>
+                            <EmojiSvg symbol="❌" size={18} />
+                          </span>
                         )}
                       </DrillOptionCard>
                     );
@@ -1699,10 +1725,16 @@ function PracticeContent() {
                     <ExplanationBanner
                       $isCorrect={selectedOption === currentItem.meaning}
                     >
-                      <div className="header">
-                        {selectedOption === currentItem.meaning
-                          ? "🎉 Jawaban Benar!"
-                          : "💡 Penjelasan Jawaban"}
+                      <div className="header" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                        {selectedOption === currentItem.meaning ? (
+                          <>
+                            <EmojiSvg symbol="🎉" size={18} /> Jawaban Benar!
+                          </>
+                        ) : (
+                          <>
+                            <EmojiSvg symbol="💡" size={18} /> Penjelasan Jawaban
+                          </>
+                        )}
                       </div>
                       <div className="body">
                         <strong>{getDisplayMain(currentItem)}</strong> (
@@ -1742,7 +1774,9 @@ function PracticeContent() {
         {/* --- COMPLETED SUMMARY --- */}
         {sessionState === "completed" && (
           <PracticeCard style={{ animation: `${slideInRight} 0.5s ease-out` }}>
-            <div style={{ fontSize: "3.5rem", marginBottom: "1rem" }}>🎉</div>
+            <div style={{ marginBottom: "1rem", display: "flex", justifyContent: "center" }}>
+              <EmojiSvg symbol="🎉" size={56} />
+            </div>
             <h2 style={{ fontSize: "2rem", fontWeight: 850 }}>
               Sesi Latihan Selesai!
             </h2>
@@ -1784,9 +1818,9 @@ function PracticeContent() {
                   setStats({ easy: 0, good: 0, hard: 0 });
                   setSessionState("practicing");
                 }}
-                style={{ flex: 1, minWidth: "160px" }}
+                style={{ flex: 1, minWidth: "160px", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px" }}
               >
-                Ulangi Sesi Ini 🔄
+                Ulangi Sesi Ini <EmojiSvg symbol="🔄" size={17} color="#ffffff" />
               </PrimaryButton>
               <BaseButton
                 onClick={() => setSessionState("setup")}
@@ -1796,9 +1830,13 @@ function PracticeContent() {
                   border: "1.5px solid var(--border)",
                   flex: 1,
                   minWidth: "160px",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "6px",
                 }}
               >
-                Pengaturan Baru ⚙️
+                Pengaturan Baru <EmojiSvg symbol="⚙️" size={17} color="currentColor" />
               </BaseButton>
             </div>
           </PracticeCard>
